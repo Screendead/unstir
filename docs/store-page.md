@@ -14,7 +14,7 @@ Store Connect and the hosted pages, never into a tracked file. The same goes for
 `{{DEVELOPER_NAME}}`.
 
 What it is true to: `master` on 2026-11-18, built for release with its tracked defaults (no analytics and iCloud sync
-off, Game Center on): four tiers of 27 levels, the daily with its frost days, endless, the daily archive and the
+off, Game Center on): five tiers of 30 levels, 150 free, Charybdis the fifth (Jack, 2026-11-28), the daily with its frost days, endless, the daily archive and the
 supporter mark that any purchase opens, and the three packs as built, Lens's 25 panels, Escapement's 30 problems and
 Prism's 30 specimens, with Triptych I. First Stir is out of v1 and compiled out of Release. Built but off in v1, so left
 out of the copy: iCloud sync of bests (`ICLOUD = NO`); turning it on changes the description's last line and the
