@@ -286,9 +286,9 @@ final class PlayLayoutTests: XCTestCase {
         window.isHidden = false
         host.view.layoutIfNeeded()
         RunLoop.main.run(until: Date(timeIntervalSinceNow: seconds))
-        // Then on, a tenth of a second at a time, until `settled` says so, for at most two seconds more.
+        // Then on, a tenth of a second at a time, until `settled` says so, for at most three seconds more.
         if let settled {
-            for _ in 0 ..< 20 where !settled() { RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1)) }
+            for _ in 0 ..< 30 where !settled() { RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1)) }
         }
         window.isHidden = true
     }
@@ -422,7 +422,7 @@ final class PlayLayoutTests: XCTestCase {
     /// where no card came up.
     @MainActor private func measuredCard(_ env: [String: String], _ phone: Phone, type: DynamicTypeSize)
         -> (card: CGFloat, room: CGFloat, fit: PlayLayout.Finished, times: Int)? {
-        final class Box: @unchecked Sendable { var last: (CGFloat, CGFloat, PlayLayout.Finished)?; var times = 0 }
+        final class Box: @unchecked Sendable { var last: (CGFloat, CGFloat, PlayLayout.Finished)?; var times = 0; var seen = 0; var still = 0 }
         // A harness solve marks its level started for the launch, as registered defaults, which no later test may see.
         let registered = UserDefaults.standard.volatileDomain(forName: UserDefaults.registrationDomain)
         defer { UserDefaults.standard.setVolatileDomain(registered, forName: UserDefaults.registrationDomain) }
@@ -431,8 +431,13 @@ final class PlayLayoutTests: XCTestCase {
                               onOffer: { _ in })
             .environment(\.finishedMeasured) { box.last = ($0, $1, $2); box.times += 1 }
             .dynamicTypeSize(type)
-        // Past the card's arrival, which the shrink keeps time with.
-        host(level, window: phone.window, insets: phone.insets, seconds: 1)
+        // The measure is the layout's, not the shrink's animation, so it comes with the card's first layout: until one
+        // has come and no other for 0.3 s.
+        host(level, window: phone.window, insets: phone.insets, seconds: 0.1) {
+            defer { box.seen = box.times }
+            box.still = box.times > 0 && box.times == box.seen ? box.still + 1 : 0
+            return box.still >= 3
+        }
         return box.last.map { ($0.0, $0.1, $0.2, box.times) }
     }
 
@@ -466,10 +471,9 @@ final class PlayLayoutTests: XCTestCase {
             .environment(\.finishedMeasured) { box.last = ($0, $1, $2) }
             .environment(\.cardPlaced) { box.frame = $0 }
             .dynamicTypeSize(type)
-        // Past the card's arrival and the tank's shrink, until the card stops moving: its frame the same for half a
-        // second, longer than the shrink's 0.3 s delay, in which a card that has just come up on a slow runner stands
-        // still at its place before the lift.
-        host(level, window: screen.window, insets: screen.insets, fold: screen.fold, seconds: 1) {
+        // Until the card has come and stopped moving: its frame the same for half a second, longer than the shrink's
+        // 0.3 s delay, in which a card that has just come up stands still at its place before the lift.
+        host(level, window: screen.window, insets: screen.insets, fold: screen.fold, seconds: 0.1) {
             defer { box.seen = box.frame }
             box.still = box.frame != nil && box.frame == box.seen ? box.still + 1 : 0
             return box.still >= 5
@@ -531,9 +535,10 @@ final class PlayLayoutTests: XCTestCase {
 
     /// The cards that could be the tallest a player reaches, each with the progress it needs: what the card says grows
     /// with the solve's line, its best's, a completion's, its buttons and a way up.
-    private var candidates: [(what: String, env: [String: String], store: () -> Void)] {
-        let maelstromLast = Tier.maelstrom.levels.last!.id, plugholeLast = "\(Level.plughole.count)"
-        return [
+    private typealias Candidate = (what: String, env: [String: String], store: () -> Void)
+    private var candidates: [Candidate] {
+        let last = Tier.allCases.last!, end = last.levels.last!.id, number = "\(last.levels.count)", plugholeLast = "\(Level.plughole.count)"
+        let free: [Candidate] = [
             ("plughole's last replayed at par against +6", ["UNSTIR_SCREEN": "clean", "UNSTIR_LEVEL": plugholeLast, "UNSTIR_CLOCK": "0"],
              storeTheFullestCard),
             ("plughole's last replayed over par against +6", ["UNSTIR_SCREEN": "result", "UNSTIR_LEVEL": plugholeLast, "UNSTIR_CLOCK": "0"],
@@ -554,21 +559,26 @@ final class PlayLayoutTests: XCTestCase {
                                        "UNSTIR_TRIED": Level.dailyID(Date())], {}),
             ("the daily with undos", ["UNSTIR_SCREEN": "result", "UNSTIR_MODE": "daily", "UNSTIR_NOW": "17:00"], {}),
             ("the daily clean", ["UNSTIR_SCREEN": "clean", "UNSTIR_MODE": "daily", "UNSTIR_NOW": "17:00"], {}),
-            // Over the grid, which the card never reads: a halftone panel's bake, some 40 s on every core in a Debug
-            // build, runs on past the test whenever Caches holds no bake from this build, as on every CI run, and
-            // stalls the next test's render until it lands.
-            ("Lens 25 completing Lens on a replay", ["UNSTIR_PACK": "lens", "UNSTIR_LEVEL": "25", "UNSTIR_SCREEN": "clean",
-                                                     "UNSTIR_OWNED": "first-stir,lens", "UNSTIR_CLOCK": "0",
-                                                     "UNSTIR_TRIED": Level.lensFace.id, "UNSTIR_PICTURE": "grid"],
-             { for level in Pack.lens.levels where level != Level.lensFace { Best(over: 0, seconds: 60).save(level.id) } }),
-            ("maelstrom's last unstirring every tier on a replay", ["UNSTIR_SCREEN": "clean", "UNSTIR_TIER": "maelstrom",
-                                                                "UNSTIR_LEVEL": "\(Level.maelstrom.count)", "UNSTIR_OWNED": "first-stir",
-                                                                "UNSTIR_CLOCK": "0", "UNSTIR_TRIED": maelstromLast],
-             { for level in Tier.allCases.flatMap(\.levels) where level.id != maelstromLast { Best(over: 0, seconds: 60).save(level.id) } }),
-            ("maelstrom's last against +6", ["UNSTIR_SCREEN": "clean", "UNSTIR_TIER": "maelstrom", "UNSTIR_LEVEL": "\(Level.maelstrom.count)",
-                                         "UNSTIR_OWNED": "first-stir", "UNSTIR_CLOCK": "0"],
-             { Best(over: 6, seconds: 60).save(maelstromLast) }),
+            ("the last tier's last level unstirring every tier on a replay",
+             ["UNSTIR_SCREEN": "clean", "UNSTIR_TIER": last.rawValue, "UNSTIR_LEVEL": number, "UNSTIR_OWNED": "first-stir",
+              "UNSTIR_CLOCK": "0", "UNSTIR_TRIED": end, "UNSTIR_PLAYED": SolverTests.charybdisLines.last!],
+             { for level in Tier.allCases.flatMap(\.levels) where level.id != end { Best(over: 0, seconds: 60).save(level.id) } }),
+            ("the last tier's last level against +6", ["UNSTIR_SCREEN": "clean", "UNSTIR_TIER": last.rawValue, "UNSTIR_LEVEL": number,
+                                                       "UNSTIR_OWNED": "first-stir", "UNSTIR_CLOCK": "0", "UNSTIR_PLAYED": SolverTests.charybdisLines.last!],
+             { Best(over: 6, seconds: 60).save(end) }),
         ]
+        // Each sold pack completed on a replay of its first level, so the card offers next: the line naming the pack and
+        // its count, and Escapement's want of marks, are all a pack changes on the card. Over the grid, which the card never reads: a halftone panel's
+        // bake, some 40 s on every core in a Debug build, runs on past the test whenever Caches holds no bake from this
+        // build, as on every CI run, and stalls the next test's render until it lands.
+        let packs: [Candidate] = Pack.bundled.map { pack in
+            let first = pack.levels[0]
+            let env = ["UNSTIR_PACK": pack.rawValue, "UNSTIR_LEVEL": "1", "UNSTIR_SCREEN": "clean", "UNSTIR_OWNED": "first-stir,\(pack.rawValue)",
+                       "UNSTIR_CLOCK": "0", "UNSTIR_TRIED": first.id, "UNSTIR_PICTURE": "grid"]
+            return ("\(pack.rawValue) 01 completing it on a replay", env,
+                    { for level in pack.levels where level != first { Best(over: 0, seconds: 60).save(level.id) } })
+        }
+        return free + packs
     }
 
     private typealias Tallest = (what: String, env: [String: String], store: () -> Void,
