@@ -109,6 +109,13 @@ at rest.
   bake. On the 13 Pro Max (2026-11-27) the screen drew at 60 Hz, slowing to 48, through three of the swipe's rests
   and for about a second after launch: each time the trace's commits were GameOverlayUI's alone (Game Center's
   overlay, which shows its welcome banner after sign-in), none the app's.
+- **A level's first open.** The first level a launch opens built the level screen's SwiftUI types, compiled the
+  glass's and its picture's shaders and made the stored map's Metal pipeline on the tap. `OpenWarm` does that once a
+  process as the launch's art starts baking, while the scene is unseen and before any finger: the shaders
+  (`Shader.compile`, iOS 18 on) and the Metal pipeline off the main thread, the level screen measured on the main
+  thread in a hosting controller never put in a window. `UNSTIR_OPENWARM=0` leaves it out. `OpenProbe` (Debug, or
+  `PROBES=YES`) logs each open's ms from the pick to the level's init, first body pass, `onAppear` and the display
+  link's first frames ("open probe n").
 - **A named bead** bakes its three lines on a tap, off the main thread, and shows them as they land.
 - **The model's read** runs on the main thread at launch and on each return from a level. The archive's ring deals
   thirty past dailies, which took 0.3 s in a Debug build on the simulator, so `RingsModel` keeps each daily as dealt
@@ -141,9 +148,10 @@ All four are probes: a Debug build reads them, and a Release build only with `PR
 - `UNSTIR_MENU=rings` makes the rings the menu and stores it (`menu.rings`), so the phone's home screen keeps
   opening them; any other value clears it, as does a harnessed launch without the variable and the test host. It
   leaves the launch a plain one, as `UNSTIR_UNLOCK` does. `scripts/run-ios.sh` passes it on.
-- `UNSTIR_RINGSTOUR=swipe|open|pick|speak|renew|rest` moves the menu with no finger, once a launch, three seconds after its art
+- `UNSTIR_RINGSTOUR=swipe|open|reopen|pick|speak|renew|rest` moves the menu with no finger, once a launch, three seconds after its art
   is in: `swipe` glides down through every ring and back by the scroll view's own animation; `open` taps the
-  middle, so its level opens; `pick` names a bead and lets it go; `rest` waits six seconds. The flight log gets
+  middle, so its level opens; `reopen` opens the middle's level, leaves it, opens it again, then the last tier's first level, three seconds in each
+  and back, each open timed by `OpenProbe`; `pick` names a bead and lets it go; `rest` waits six seconds. The flight log gets
   "tour swipe, ground drawn 0" as it starts, "tour ends, ground drawn 0" as it ends (the marks the trace readers in
   use already expect) and a line of `RingsCount`'s counts between them with the art's size. `swipe` also logs
   "tour glide 2→3 (vortex)" as each glide starts and "tour arrive 3 (vortex)" as UIKit reports it ended. The flight

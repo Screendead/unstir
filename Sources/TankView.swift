@@ -1162,6 +1162,8 @@ struct LevelView: View {
             if phase == .active { Analytics.shared.resumed(); game.resumeClock(); if knocks { Knock.warm(hold: false) } }
         }
         .onAppear {
+            // Drawn once off screen at launch (`OpenWarm`): nothing of a real open.
+            guard !OpenWarm.drawing else { return }
             let rules = game.level.run.map { "tank \($0.tank) brim \($0.brim)" } ?? "par \(game.par)"
             var pack = ""
             if let p = game.level.pack {

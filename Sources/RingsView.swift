@@ -426,6 +426,8 @@ final class RingsView: UIView, UIScrollViewDelegate {
                 guard !Task.isCancelled else { return }
                 self?.landed(all, pieces)
             }
+            // While the launch's art bakes off the main thread and the scene is unseen, never under a finger.
+            Task { OpenWarm.run() }
         }
     }
 

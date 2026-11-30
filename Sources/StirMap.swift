@@ -215,6 +215,9 @@ enum StirMap {
                    context: CIContext(mtlDevice: device, options: [.workingColorSpace: NSNull(), .outputColorSpace: NSNull(), .cacheIntermediates: false]))
     }()
 
+    /// Makes the device, queue and pipeline ahead of the first map (`OpenWarm`).
+    nonisolated static func warm() { _ = gpu }
+
     private static let drawing = DispatchQueue(label: "stir map", qos: .userInitiated)
 
     /// The map's image, two texels a device pixel, drawn by the GPU straight into a surface the image then stands
