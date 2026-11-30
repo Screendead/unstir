@@ -112,8 +112,8 @@ at rest.
 - **A level's first open.** The first level a launch opens built the level screen's SwiftUI types, compiled the
   glass's and its picture's shaders and made the stored map's Metal pipeline on the tap. `OpenWarm` does that once a
   process as the launch's art starts baking, while the scene is unseen and before any finger: the shaders
-  (`Shader.compile`, iOS 18 on) and the Metal pipeline off the main thread, the level screen measured on the main
-  thread in a hosting controller never put in a window. `UNSTIR_OPENWARM=0` leaves it out. `OpenProbe` (Debug, or
+  (`Shader.compile`, iOS 18 on) and the Metal pipeline off the main thread, the level screen drawn once on the main
+  thread by an `ImageRenderer`, its appear handler held off. `UNSTIR_OPENWARM=0` leaves it out. `OpenProbe` (Debug, or
   `PROBES=YES`) logs each open's ms from the pick to the level's init, first body pass, `onAppear` and the display
   link's first frames ("open probe n").
 - **A named bead** bakes its three lines on a tap, off the main thread, and shows them as they land.

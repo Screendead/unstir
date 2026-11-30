@@ -1565,8 +1565,8 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   place of `MenuView` when `RingsFlag.on`.
 - **OpenWarm.swift** and **OpenProbe.swift**: a launch's first level open paid on the tap for the level screen's first
   SwiftUI build, its shaders' compile and the stored map's Metal pipeline. `OpenWarm.run`, once a process as the rings'
-  launch art starts baking, builds the level screen off screen on an inert game (nothing stored, no appear handlers)
-  on the main thread, and compiles the glass's, murk's and the live pictures' stitchables (`Shader.compile`, iOS 18
+  launch art starts baking, draws the level screen once off screen with an `ImageRenderer` on an inert game (nothing
+  stored, its appear handler held off) on the main thread, and compiles the glass's, murk's and the live pictures' stitchables (`Shader.compile`, iOS 18
   on) and makes `StirMap`'s pipeline off it. `UNSTIR_OPENWARM=0` leaves it out; `OpenProbe` (Debug, or `PROBES=YES`)
   times each open from the pick, and `UNSTIR_RINGSTOUR=reopen` opens three levels in one launch (`docs/rings.md`).
 - **Pictures.swift** bakes plughole's neon pictures once per size. They are designed so that "up" is readable inside
