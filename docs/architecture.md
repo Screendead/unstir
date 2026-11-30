@@ -546,8 +546,10 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   past M18, and the finales M28–M30, which also leave more decoys on the optimal line than M27) miss par by every rule of thumb however its ties go, and the rest are fair, the park rule reaching par
   however its ties go; the test pins which is which. Jack dropped the promise that a sensible player always reaches par
   (2026-11-12). Charybdis (C) is the last free tier: keys on Mineral's four pictures (`Level.wards`, above), quad, pent
-  and hex, no knob seized, with a `fixedPar` that counts what the keys cost: the `KeySolver`'s optimum, over every
-  count on its small levels and the bounded optimum on the rest (`testCharybdisParIsTheOptimum`), dealt by
+  and hex, no knob seized, with a `fixedPar` that counts what the keys cost: the `KeySolver`'s bounded optimum: its default
+  counts, which every count from -12 to +12 agrees with, on C1 to C5, and the deep search on the rest (C6 on; the
+  default mode didn't finish there). `testCharybdisLinesPlayAtPar` replays a stored line at par for each on a real
+  `Game` in CI, and `testCharybdisParIsTheOptimum` (slow) proves the optimum. Dealt by
   `scripts/charybdis-levels.py` on its own seeds. Its bed is maelstrom's until it has one. `scripts/maelstrom-levels.sh` measures the table and deals candidates. Past quad, the park
   rule never goes more than a third of par, plus one, without a turn (`testMaelstromKeepsTheTankTurning`), so the
   seized knobs stay in the way. Daily and endless come from a `SplitMix64`-seeded generator, and count as plughole. The generator is ported draw for draw from an earlier
@@ -1896,8 +1898,9 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   admissible heuristic (each rod whose entries don't sum to 0 needs a turn; a key off a mark a ward still needs, one
   more). `exhaustive` tries every count from -12 to +12, a proof to that range; by default it tries the counts that
   cancel an entry, overshoot onto another of its rod, bring a key to a mark or a knob home, and +-1; `deep` tries only
-  whole entries off and keys to their marks, maelstrom's bounded standard, which reaches hex at 30 entries in
-  milliseconds. It prints untwisting under the wards, the first moves that reach the optimum, the steps of its line
+  whole entries off and keys to their marks, maelstrom's bounded standard, which proves most of Charybdis's hex levels in
+  well under a second and the slowest (C29) in 10 s. Its heuristic counts, for a key with no entry, a turn to each
+  mark a ward still needs and one home. It prints untwisting under the wards, the first moves that reach the optimum, the steps of its line
   where one move alone keeps par and the moves tried there that lose it, and the deepest stack along the line. Keys
   whose disc overlaps their ward's leave the deep search no line, so the levels pair knobs whose discs don't touch.
 

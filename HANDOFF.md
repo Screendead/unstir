@@ -58,8 +58,8 @@ session on `packs/treble`; its draft PR is the claim.
   `UNSTIR_SLOW_TESTS`.
 - **Fifth chapter: Charybdis (C), keys on Mineral's pictures, 30 levels** (Jack, 2026-11-28). Built on
   `chapter5/mineral` (`docs/fifth-chapter.md`): `Level.wards`, the keys' look and VoiceOver, `Tier.charybdis` last,
-  `KeySolver` behind `scripts/solve.sh ... keys=`, levels dealt by `scripts/charybdis-levels.py`. Its PR waits on the
-  others' 30-level counts (`levels/thirty`). Open: a bed of its own (maelstrom's for now), an
+  `KeySolver` behind `scripts/solve.sh ... keys=`, levels dealt by `scripts/charybdis-levels.py`. Its PR is #316,
+  on master with every chapter at 30. Open: a bed of its own (maelstrom's for now), an
   achievement for finishing it (a new permanent id), and the orbits, still reserved.
 - **Prism's buried white stir** (Jack's call, 2026-11-28): built on `packs/prism-white`, off `packs/treble`.
   Specimens 76, 77, 79, 82, 87 and 88 give the white rod a second stir mid-stack, each proven at par and as hard or

@@ -655,7 +655,7 @@ struct Level: Hashable, Sendable {
 
     /// Charybdis's keys on Mineral's pictures (Jack, 2026-11-28): a warded knob turns only while its key stands on the
     /// mark, so par counts what the keys cost, the bounded optimum `scripts/solve.sh ... keys=` proves
-    /// (`testCharybdisParIsTheOptimum`). Dealt by scripts/charybdis-levels.py on its own seeds, never the frozen
+    /// (`testCharybdisParIsTheOptimum`, slow; `testCharybdisLinesPlayAtPar` replays a line at par). Dealt by scripts/charybdis-levels.py on its own seeds, never the frozen
     /// generator's. Level 1 teaches without words: the only stirred rod is the ward.
     static let charybdis: [Level] = ([
         (.quad, "2:+4", "2:0@3", 3, .strata,
