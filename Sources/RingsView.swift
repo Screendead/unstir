@@ -692,18 +692,18 @@ final class RingsView: UIView, UIScrollViewDelegate {
         let ring = model.rings[at]
         switch hit {
         case .settings:
-            Sound.shared.play(.tap)
+            Sound.shared.play(.ringTap)
             onSettings()
         case .daily:
             guard let daily = model.daily else { return }
-            Sound.shared.play(.tap)
+            Sound.shared.play(.ringOpen)
             onPick(daily.level)
         case let .cover(i):
-            Sound.shared.play(.tap)
+            Sound.shared.play(.ringTap)
             Log.write("card \(model.covers[i].offer.key) shown")
             onOffer(model.covers[i].offer)
         case let .bead(i):
-            guard ring.open else { return Sound.shared.play(.seized) }
+            guard ring.open else { return Sound.shared.play(.ringLocked) }
             if i == picked ?? ring.way { open(ring.spots[i]) } else { pick(i) }
         case .middle:
             guard ring.open else { return }
@@ -719,8 +719,8 @@ final class RingsView: UIView, UIScrollViewDelegate {
     }
 
     private func open(_ spot: RingsModel.Spot) {
-        guard spot.shut == nil else { return Sound.shared.play(.seized) }
-        Sound.shared.play(.tap)
+        guard spot.shut == nil else { return Sound.shared.play(.ringLocked) }
+        Sound.shared.play(.ringOpen)
         onPick(spot.anew ? .endless(Run(seed: .random(in: .min ... .max))) : spot.level)
     }
 
@@ -730,7 +730,7 @@ final class RingsView: UIView, UIScrollViewDelegate {
         guard rings.indices.contains(at) else { return }
         let layers = rings[at], tap = ResetArm.tap(now: .now, armedAt: armedAt, played: true, held: UIAccessibility.isVoiceOverRunning)
         armedAt = tap.armedAt
-        Sound.shared.play(.tap)
+        Sound.shared.play(tap.reset ? .ringOpen : .ringTap)
         guard tap.reset else {
             Log.write("rings new run armed")
             fade(layers.renew, to: 0)
@@ -756,7 +756,7 @@ final class RingsView: UIView, UIScrollViewDelegate {
     private func pick(_ i: Int) {
         guard let model, let plan, rings.indices.contains(at) else { return }
         let ring = model.rings[at], spot = ring.spots[i], layers = rings[at], index = at
-        Sound.shared.play(.tap)
+        Sound.shared.play(.ringTap)
         picked = i
         let cue = Self.pickCue(spot, plan)
         let m = Self.middle(word: ring.word, spot, under: plan.large ? spot.brief ?? spot.facts : spot.facts, cue: cue, plan: plan)
