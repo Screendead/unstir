@@ -4,7 +4,7 @@
 hold=5 shot lens-plus "Lens: tri, rod 0 a lens, 0:+3: the top core magnified x8 at its centre inside a crisp rim, its dots swollen against the screen's pitch outside; the knob carries an iris. Pins the sign: a positive step, a drag up, magnifies." \
   PACK=lens LEVEL=1 BESTS=lens:0 STACK=0:+3
 hold=5 shot lens-minus "Lens: the same at 0:-2: the top core shrunk to x0.25, its dots fine and close inside the rim." PACK=lens LEVEL=1 BESTS=lens:0 STACK=0:-2
-for n in $(seq -w 1 75); do
+for n in $(seq -w 1 90); do
   hold=5 shot "lens-$n" "Lens $n as dealt, on its halftone panel (docs/lens-tables.md), the pack owned." PACK=lens LEVEL=$n OWNED=lens \
     $([[ $n == 01 ]] && echo BESTS=lens:0)
 done
@@ -14,8 +14,8 @@ for clue in $(scripts/lens-art-sheet.py clues); do
   hold=5 shot "lens-${clue%%=*}-clue" "Lens ${clue%%=*}'s panel drawn clean, only its lenses magnified (${clue#*=}): what is seen through each." \
     PACK=lens LEVEL=${clue%%=*} OWNED=lens BESTS=lens:0 STACK=${clue#*=} CLEAN=1
 done
-# The levels that zoom out (from 62) drawn clean, each lens at what it nets as dealt: whether a zoom out reads as one.
-for net in $(scripts/lens-levels.py nets 62 75); do
+# The levels that zoom out (62 on) drawn clean, each lens at what it nets as dealt: whether a zoom out reads as one.
+for net in $(scripts/lens-levels.py nets 62 90); do
   hold=5 shot "lens-${net%%=*}-net" "Lens ${net%%=*}'s panel drawn clean, each lens at what it nets as dealt (${net#*=})." \
     PACK=lens LEVEL=${net%%=*} OWNED=lens BESTS=lens:0 STACK=${net#*=} CLEAN=1
 done
