@@ -854,6 +854,8 @@ import XCTest
         XCTAssertLessThan(Self.offPlate(0xD8, 0x40, 0x2A).off, 1)
         XCTAssertGreaterThan(Self.offPlate(0x80, 0x80, 0x80).off, 6)
         XCTAssertGreaterThan(Self.offPlate(0x23, 0x46, 0x6B).off, 6)
+        // A plate holds a few thousand colours over some 100,000 pixels sampled, so each colour's mix is worked once.
+        var mixes: [UInt32: (off: Double, second: Double)] = [:]
         for level in Level.escapement {
             guard let drawn = EscapementArt.plate(level.plate) else { continue }
             XCTAssertEqual(drawn.second, EscapementArt.vermilion, level.id)
@@ -868,7 +870,9 @@ import XCTest
             for j in stride(from: 0, to: w, by: 2) {
                 for i in stride(from: 0, to: w, by: 2) where (Double(i) - r) * (Double(i) - r) + (Double(j) - r) * (Double(j) - r) < r * r {
                     let k = 4 * (j * w + i), (red, green, blue) = (Int(plate.px[k]), Int(plate.px[k + 1]), Int(plate.px[k + 2]))
-                    let mix = Self.offPlate(red, green, blue)
+                    let key = UInt32(red) << 16 | UInt32(green) << 8 | UInt32(blue)
+                    let mix: (off: Double, second: Double)
+                    if let kept = mixes[key] { mix = kept } else { mix = Self.offPlate(red, green, blue); mixes[key] = mix }
                     worst = max(worst, mix.off)
                     darkest = min(darkest, red)
                     glass += 1
