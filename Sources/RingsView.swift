@@ -214,6 +214,9 @@ final class RingsView: UIView, UIScrollViewDelegate {
     override func didMoveToWindow() {
         super.didMoveToWindow()
         setNeedsLayout()
+        #if PROBES || DEBUG
+        if window != nil { Self.shown = self }
+        #endif
     }
 
     override func safeAreaInsetsDidChange() {

@@ -7,7 +7,8 @@ import UIKit
 /// through every ring and back, by the pager's own glide, the path a finger's release takes), `open` (the middle
 /// tapped, so its level opens), `pick` (a bead named in the middle and let go), `speak` (what VoiceOver reads, logged,
 /// before and after the middle steps to the next ring), `renew` (endless's new run tapped twice, a run saved) or `rest`
-/// (six seconds untouched).
+/// (six seconds untouched), or `reopen` (the middle's level opened, left, opened again, then another tier's first level,
+/// each timed by `OpenProbe`).
 /// Each is marked in the flight log as the trace's reader expects ("tour swipe" ... "tour ends"), with what the main
 /// thread did meanwhile on a line of its own.
 /// UNSTIR_RINGSPOSE holds a still for a shot: `ring:2`, that ring in front; `place:1.5`, a swipe stopped there;
@@ -19,6 +20,8 @@ extension RingsView {
     private static var toured = false
     /// The glides begun, so a glide's timer knows whether it is still the one under way.
     private static var glides = 0
+    /// The menu up now: the root builds a new one on each return from a level, and `reopen` taps that one.
+    static weak var shown: RingsView?
 
     func tour() {
         guard !Self.toured, Self.touring != nil || Self.pose != nil else { return }
@@ -52,6 +55,14 @@ extension RingsView {
             case "open":
                 act(.middle)
                 await rest(2)
+            case "reopen":
+                for n in 0 ..< 3 {
+                    guard let menu = Self.shown else { break }
+                    if n < 2 { menu.act(.middle) } else if let other = Tier.allCases.last?.levels.first { menu.onPick(other) }
+                    await rest(3)
+                    OpenProbe.leave?()
+                    await rest(3)
+                }
             case "renew":
                 // Endless's new run tapped twice inside its window, with a run saved: the second deals a new one.
                 go(to: model.rings.count - 1, animated: false)
