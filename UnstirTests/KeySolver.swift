@@ -80,11 +80,13 @@ final class KeySolver {
         }.values)
         let loose = net.values.filter { $0 != 0 }.count + marks.count
         guard deep else { return loose }
-        // A key with no entry, off a mark a ward still needs, pushes one that a later turn takes off.
-        let pushes = Set(wards.filter { w, k in
+        // A key with no entry, off marks wards still need, pushes one entry: a turn to each mark (the later ones merge
+        // into it) and one home, which takes it off.
+        let needed = Set(wards.filter { w, k in
             s.stack.contains { $0.rod == w } && !s.stack.contains { $0.rod == k.key } && !k.open(stack: s.stack, dealt: dealt)
         }.values)
-        return max(loose, s.stack.count + 2 * pushes.count)
+        let keys = Set(needed.map(\.key))
+        return max(loose, s.stack.count + needed.count + keys.count)
     }
 
     /// The counts tried on `rod` from stack `stack`.
