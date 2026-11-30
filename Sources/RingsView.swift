@@ -110,6 +110,8 @@ final class RingsView: UIView, UIScrollViewDelegate {
 
     enum Hit: Equatable {
         case settings, daily, cover(Int), bead(Int), middle, renew, nothing
+        /// A chevron: the ring over (-1) or under (1) the one in front.
+        case step(Int)
     }
 
     var onPick: (Level) -> Void = { _ in }
@@ -323,6 +325,11 @@ final class RingsView: UIView, UIScrollViewDelegate {
             if !plan.large {
                 for text in Self.cues(model, i, radius: 163 * plan.k) { seat(.text(text), .zero, in: made.words) }
             }
+            // The steps to the rings a swipe away, between their names and the middle; they fade with the ring's words.
+            if i > 0 { seat(.chevron(model.rings[i - 1].hue, up: true), CGPoint(x: 0, y: Self.chevron(plan, -1)), in: made.words) }
+            if i + 1 < model.rings.count {
+                seat(.chevron(model.rings[i + 1].hue, up: false), CGPoint(x: 0, y: Self.chevron(plan, 1)), in: made.words)
+            }
             if ring.open, let lead = ring.lead {
                 made.words.addSublayer(made.rest)
                 made.words.addSublayer(made.pick)
@@ -526,17 +533,30 @@ final class RingsView: UIView, UIScrollViewDelegate {
                   wrap: plan.large && spot.shut != nil ? 270 * plan.k : nil)
     }
 
+    /// Where the chevron to the ring over (-1) or under (1) stands from the ring's middle: inside the ring, between
+    /// the middle and that ring's name. Under accessibility type the names go and the down one stands outside the
+    /// ring, over the middle cover, as a shut ring's wrapped words reach the horizon.
+    private static func chevron(_ plan: RingsPlan, _ by: Int) -> CGFloat {
+        (by < 0 ? plan.large ? -156 : -143 : plan.large ? 226 : 143) * plan.k
+    }
+
+    /// A chevron's target from the ring's middle, 120 by 44 points round it and the name beyond it.
+    private static func stepTarget(_ plan: RingsPlan, _ by: Int) -> CGRect {
+        let y = by > 0 && plan.large ? chevron(plan, by) : CGFloat(by) * 148 * plan.k
+        return CGRect(x: -60, y: y - 22, width: 120, height: 44)
+    }
+
     /// The rings a swipe away, named over the sun and under it.
     private static func cues(_ model: RingsModel, _ i: Int, radius: CGFloat) -> [RingsText] {
         var out: [RingsText] = []
         if i > 0 {
             let up = model.rings[i - 1]
-            out.append(RingsText("\u{2191} " + up.word, .data, 11, .hue(up.hue), .medium, tracking: 1, finish: .shadowed,
+            out.append(RingsText(up.word, .data, 11, .hue(up.hue), .medium, tracking: 1, finish: .shadowed,
                                  arc: .init(radius: radius, angle: -.pi / 2)))
         }
         if i + 1 < model.rings.count {
             let down = model.rings[i + 1]
-            out.append(RingsText("\u{2193} " + down.word, .data, 11, .hue(down.hue), .medium, tracking: 1, finish: .shadowed,
+            out.append(RingsText(down.word, .data, 11, .hue(down.hue), .medium, tracking: 1, finish: .shadowed,
                                  arc: .init(radius: radius, angle: .pi / 2, inward: false)))
         }
         return out
@@ -641,12 +661,13 @@ final class RingsView: UIView, UIScrollViewDelegate {
     func hit(_ point: CGPoint) -> Hit {
         guard let plan, let model else { return .nothing }
         if hypot(point.x - plan.settings.x, point.y - plan.settings.y) < 26 { return .settings }
+        let v = CGPoint(x: point.x - plan.centre.x, y: point.y - plan.centre.y), r = hypot(v.x, v.y)
+        for by in [-1, 1] where rings.indices.contains(at + by) && Self.stepTarget(plan, by).contains(v) { return .step(by) }
         let foot = RingsPaint.coverWidth / 2
         for i in model.covers.indices {
             let c = plan.cover(i, of: model.covers.count)
             if abs(point.x - c.x) < foot + 10, point.y > c.y - foot - 6, point.y < c.y + foot + (plan.large ? 80 : 50) { return .cover(i) }
         }
-        let v = CGPoint(x: point.x - plan.centre.x, y: point.y - plan.centre.y), r = hypot(v.x, v.y)
         if model.daily != nil, plan.large ? abs(point.x - plan.daily.x) < 200 && point.y > plan.daily.y - 30 && point.y < plan.daily.y + 110
             : abs(r - plan.orbit) < 28 && v.y < 0 && abs(atan2(v.x, -v.y)) < 0.72 { return .daily }
         guard rings.indices.contains(at) else { return .nothing }
@@ -689,6 +710,9 @@ final class RingsView: UIView, UIScrollViewDelegate {
             if let i = picked { open(ring.spots[i]) } else if let lead = ring.lead { open(lead) }
         case .renew:
             renew()
+        case let .step(by):
+            // From the ring the pager is bound for, so a second tap mid-glide goes one further.
+            go(to: landing + by)
         case .nothing:
             unpick()
         }
@@ -812,6 +836,12 @@ final class RingsView: UIView, UIScrollViewDelegate {
             [weak self] in self?.act(.middle)
         }
         middle.step = { [weak self] by in self?.step(by) }
+        for by in [-1, 1] where model.rings.indices.contains(at + by) {
+            let word = model.rings[at + by].word
+            let label = by < 0 ? String(localized: "Back: \(word)", comment: "VoiceOver: the rings' chevron to the ring over this one, by its name")
+                : String(localized: "Next: \(word)", comment: "VoiceOver: the rings' chevron to the ring under this one, by its name")
+            element(label, nil, Self.stepTarget(plan, by).offsetBy(dx: plan.centre.x, dy: plan.centre.y)) { [weak self] in self?.step(by) }
+        }
         if ring.renews {
             element(String(localized: "New run", comment: "VoiceOver: starts a new endless run"), nil,
                     around(CGPoint(x: plan.centre.x + rings[at].cueAt.x, y: plan.centre.y + rings[at].cueAt.y), 180, 40)) { [weak self] in self?.act(.renew) }
@@ -836,6 +866,19 @@ final class RingsView: UIView, UIScrollViewDelegate {
         element(String(localized: "settings", comment: "VoiceOver: the rings' settings, the motes at the foot"), nil,
                 around(plan.settings, 52, 52)) { [weak self] in self?.act(.settings) }
         return (out, middle)
+    }
+
+    /// VoiceOver's three-finger swipe: up brings the next ring, as a finger's swipe up does.
+    override func accessibilityScroll(_ direction: UIAccessibilityScrollDirection) -> Bool {
+        let by = switch direction {
+        case .up, .next: 1
+        case .down, .previous: -1
+        default: 0
+        }
+        guard by != 0, let model, model.rings.indices.contains(at + by) else { return false }
+        step(by)
+        UIAccessibility.post(notification: .pageScrolled, argument: Self.said(model.rings[at].word))
+        return true
     }
 
     /// A line as VoiceOver should say it: the drawn lines' middle dots read as pauses.

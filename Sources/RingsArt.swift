@@ -137,6 +137,8 @@ enum RingsPiece: Hashable, Sendable {
     case wordmark
     /// The middle's play mark.
     case play
+    /// The step to the ring over (`up`) or under this one, in that ring's colour.
+    case chevron(RingsHue, up: Bool)
     case text(RingsText)
 }
 
@@ -261,6 +263,7 @@ enum RingsPaint {
         case .settings: settings(scale: scale)
         case .wordmark: wordmark(scale: scale)
         case .play: play(scale: scale)
+        case let .chevron(hue, up): chevron(hue, up: up, scale: scale)
         case let .text(text): words(text, scale: scale)
         }
     }
@@ -653,6 +656,32 @@ enum RingsPaint {
             ctx.addLine(to: CGPoint(x: 11, y: 23))
             ctx.closePath()
             ctx.drawPath(using: .fillStroke)
+        }
+    }
+
+    /// A neon chevron, its glow in the hue.
+    static func chevron(_ hue: RingsHue, up: Bool, scale: CGFloat) -> RingsBitmap? {
+        let w: CGFloat = 44, h: CGFloat = 28, rgb = RingsLook.rgb(hue)
+        return raster(w, h, scale: scale) { ctx in
+            let tip: CGFloat = up ? h / 2 - 4.5 : h / 2 + 4.5, feet: CGFloat = up ? h / 2 + 4.5 : h / 2 - 4.5
+            func path() {
+                ctx.move(to: CGPoint(x: w / 2 - 12, y: feet))
+                ctx.addLine(to: CGPoint(x: w / 2, y: tip))
+                ctx.addLine(to: CGPoint(x: w / 2 + 12, y: feet))
+            }
+            ctx.setLineCap(.round)
+            ctx.setLineJoin(.round)
+            ctx.saveGState()
+            ctx.setShadow(offset: .zero, blur: 6 * scale, color: colour(rgb, 0.95))
+            ctx.setStrokeColor(colour(rgb))
+            ctx.setLineWidth(3)
+            path()
+            ctx.strokePath()
+            ctx.restoreGState()
+            ctx.setStrokeColor(colour((1, 1, 1), 0.7))
+            ctx.setLineWidth(1)
+            path()
+            ctx.strokePath()
         }
     }
 

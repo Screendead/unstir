@@ -14,7 +14,8 @@ The mock-up is the source of truth for the look: `design/negative-space/world/ri
 - **The sun is the stage.** A 300 pt banded sun sets inside the ring on a horizon 100 pt under its centre. On it,
   dark: the tier's name, "14/27 · 11 at par", the level the middle plays (the first without a best, else the first
   short of par, else 01) and a play mark. A shut tier's sun is down: a dusk disc rimmed in the tier's colour, with
-  what opens it in light type. The rings a swipe away are named over and under the sun ("↑ plughole", "↓ vortex").
+  what opens it in light type. The rings a swipe away are named over and under the sun ("plughole", "vortex"), each
+  with a neon chevron in its colour between its name and the middle, pointing at the name.
 - **Beads.** At par: filled in the tier's colour with a yellow rim. Solved over par: a lit rim round dark glass.
   Not solved: dark glass and a faint rim. The way on: larger, white-hot, its rim split into cyan and magenta.
 - **A swipe** up brings the next tier's ring forward and down the one before, by scale and fade alone: nothing
@@ -31,6 +32,14 @@ The mock-up is the source of truth for the look: `design/negative-space/world/ri
   second tap, or one on the middle, plays it. A tap anywhere else lets it go. This is the mock's, and it is built so
   for now. Jack's earlier rule was that a tap on a level opens it at once; which holds is his call, not yet made. The
   other way is one line: `RingsView.act`'s `.bead(i)` case opens `ring.spots[i]` without naming it first.
+- **The chevrons** step a ring as a swipe does: a tap on one, or on the name beyond it (a target 120 by 44 points
+  round both, `RingsView.stepTarget`), glides the pager to the next ring or the one before through `go(to:)`, the
+  tour's path, with the same sound and frame rate, from the ring the pager is bound for, so a second tap mid-glide
+  goes one further. They are baked like the rest (`RingsPiece.chevron`) and sit in a ring's words, so they fade with
+  it and the first ring has no up chevron, the last no down one. Under accessibility type the names go but the
+  chevrons stay, the down one outside the ring over the middle cover, as a shut ring's wrapped words reach the
+  horizon (`RingsView.chevron`). Added 2026-11-30, after Jack tried the rings on the
+  phone, for a control to see and tap besides the swipe.
 - **The archive's ring** (today) stands above plughole once the daily shows: a bead for each past daily, no
   numerals, gold at par, and on its sun "today", "30 past dailies · 3 at par" and today's date with a play mark, which
   plays today's daily. A bead names its day, its best and par; a second tap plays it from the archive. It is shut, its
@@ -188,7 +197,8 @@ as the old dock's do (`Marks.line`).
 - **VoiceOver.** `RingsView` is a container of elements made only when VoiceOver asks (`speak`): the daily, the
   middle, each bead of the ring in front, endless's "New run", the covers and settings. The middle is adjustable: a
   swipe up or down brings the next ring or the one before at once and moves focus to its middle, which reads the
-  ring's count and the level it plays. A bead opens at once under VoiceOver; naming it first is for the eye. The drawn
+  ring's count and the level it plays. The chevrons are buttons, "Back: plughole" and "Next: vortex", which step the
+  same way, and a three-finger swipe up or down does too (`accessibilityScroll`). A bead opens at once under VoiceOver; naming it first is for the eye. The drawn
   lines' " · " is read as a pause. `UNSTIR_RINGSTOUR=speak` logs every element's label and value, steps once and logs
   them again.
 - **Reduce Motion.** The rings only cross-fade: a ring keeps its size, the ground stands still (`apply`), and the
