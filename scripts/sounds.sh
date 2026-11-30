@@ -314,6 +314,15 @@ SWIPES="
 swipe-down swipeWarmFoldDown -24
 swipe-up swipeWarmFoldUp -24
 "
+# The rings' tap on a bead, a level opening and a locked bead, on the swipes' patch: take A ships as ring-<name>.caf,
+# take B renders to build/sounds/rings for listening only. Their loudest 400 ms sit under the swipes' -24: the open
+# -26, the tap and the locked knock -29, beside the bed's -29 integrated. RINGS_LISTEN=<dir> writes every take as
+# m4a there, alone and placed 2 s into 6 s of the bed, each at its own level.
+RINGS="
+tap ringTap -29
+open ringOpen -26
+locked ringLocked -29
+"
 
 echo "rendering"
 pids=()
@@ -342,6 +351,14 @@ while read -r name ins target; do
     synth "$ins" 1.6 "$B/raw/$name.wav" &
     pids+=($!)
 done <<<"$SWIPES"
+mkdir -p "$B/rings"
+while read -r name ins target; do
+    [ -z "$name" ] && continue
+    for take in A B; do
+        synth "$ins$take" 2.0 "$B/raw/ring-$name-$take.wav" &
+        pids+=($!)
+    done
+done <<<"$RINGS"
 for pid in "${pids[@]}"; do wait "$pid"; done
 # Csound 6 ends a clean run with "0 errors in performance", Csound 7 with "end of Performance" alone.
 for log in "$B"/raw/*.log; do
@@ -407,6 +424,28 @@ while read -r name _ target; do
     read -r m _ p < <(loud "$B/raw/$name-cut.wav")
     "$TOOL" finish "$B/raw/$name-cut.wav" "$OUT/$name.caf" "$(gain "$m" "$target" "$p")" trim
 done <<<"$SWIPES"
+while read -r name _ target; do
+    [ -z "$name" ] && continue
+    for take in A B; do
+        ffmpeg -hide_banner -nostdin -v error -y -i "$B/raw/ring-$name-$take.wav" \
+            -af "atrim=start_sample=912,asetpts=N/SR/TB" -c:a pcm_f32le "$B/raw/ring-$name-$take-cut.wav"
+        read -r m _ p < <(loud "$B/raw/ring-$name-$take-cut.wav")
+        "$TOOL" finish "$B/raw/ring-$name-$take-cut.wav" "$B/rings/ring-$name-$take.caf" "$(gain "$m" "$target" "$p")" trim
+    done
+    cp "$B/rings/ring-$name-A.caf" "$OUT/ring-$name.caf"
+done <<<"$RINGS"
+if [ -n "${RINGS_LISTEN:-}" ]; then
+    mkdir -p "$RINGS_LISTEN"
+    for f in "$B"/rings/ring-*.caf; do
+        n=$(basename "$f" .caf)
+        afconvert -f WAVE -d LEF32 "$f" "$B/rings/$n.wav"
+        afconvert -f m4af -d aac -b 256000 "$B/rings/$n.wav" "$RINGS_LISTEN/$n.m4a"
+        ffmpeg -hide_banner -nostdin -v error -y -i "$B/wav/menu.wav" -i "$B/rings/$n.wav" -filter_complex \
+            "[0]atrim=0:6,asetpts=N/SR/TB[b];[1]adelay=2000:all=1[e];[b][e]amix=inputs=2:normalize=0:duration=first" \
+            -c:a pcm_f32le "$B/rings/$n-bed.wav"
+        afconvert -f m4af -d aac -b 256000 "$B/rings/$n-bed.wav" "$RINGS_LISTEN/$n-over-bed.m4a"
+    done
+fi
 
 # Layers: each pack's kept layer (Jack's call SOUNDSK: Lens B, Escapement B, Prism A) from sound-src/sketches.csd, at
 # its 20 s sketch's gain (-30 LUFS integrated, under the ceiling, as listen sets it), so the app plays it as Jack heard
@@ -507,6 +546,9 @@ row() {  # file, mono
 }
 while read -r name _; do [ -n "$name" ] && row "$OUT/$name.caf" 1; done <<<"$EFFECTS"
 while read -r name _; do [ -n "$name" ] && row "$OUT/$name.caf" 0; done <<<"$SWIPES"
+for f in "$B"/rings/ring-*.caf; do row "$f" 0; done
+echo "spectral centroid and 95% roll-off (Hz), the swipes against the rings' takes"
+python3 scripts/centroid.py "$OUT"/swipe-*.caf "$B"/rings/ring-*.caf | sed "s|.*/||; s|^|  |"
 bed() { ls "$OUT/$1".m4a "$OUT/$1".caf 2>/dev/null; }
 while read -r name _; do [ -n "$name" ] && row "$(bed "$name")" 0; done <<<"$BEDS"
 row "$OUT/menu.m4a" 0
