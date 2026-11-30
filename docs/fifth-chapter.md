@@ -160,6 +160,7 @@ last.
 - Achievements: only `unstirred` ("every level of every tier at par") reads every tier; it gets harder, keeps its
   meaning, and a player who has earned it keeps it (`due` reports only rises). The per-tier ones open whirlpool,
   vortex and maelstrom; opening the fifth would be a new achievement, a new id with its points, title and shot.
+  Finishing the fifth has one: Past Charybdis, 25 points, every charybdis level solved (Jack, 2026-11-30, option A).
 - Daily and endless: untouched; neither reads `Tier` (`testDailyVectors`, `testEndlessVectors` pin them).
 - Escapement's tie to maelstrom is its cover's "new" mark once maelstrom is open (`Pack.fits`), not a lock and not
   "the last tier", so it stays as it is.

@@ -14,6 +14,7 @@ enum Achievement: String, CaseIterable, Sendable {
     case downThePlughole = "down_the_plughole"
     case intoTheVortex = "into_the_vortex"
     case theMaelstrom = "the_maelstrom"
+    case pastCharybdis = "past_charybdis"
     case unstirred
     case noWake = "no_wake"
     case turnOfTheTide = "turn_of_the_tide"
@@ -35,6 +36,7 @@ enum Achievement: String, CaseIterable, Sendable {
         case .downThePlughole: "Down the Plughole"
         case .intoTheVortex: "Into the Vortex"
         case .theMaelstrom: "The Maelstrom"
+        case .pastCharybdis: "Past Charybdis"
         case .unstirred: "Unstirred"
         case .noWake: "No Wake"
         case .turnOfTheTide: "Turn of the Tide"
@@ -57,6 +59,7 @@ enum Achievement: String, CaseIterable, Sendable {
         case .downThePlughole: "Solve every Plughole level."
         case .intoTheVortex: "Solve every Whirlpool level."
         case .theMaelstrom: "Solve every Vortex level."
+        case .pastCharybdis: "Solve every Charybdis level."
         case .unstirred: "Reach par on every level of every tier."
         case .noWake: "Solve a daily clean: at par on the first try, with no undo or reset."
         case .turnOfTheTide: "Turn the tank."
@@ -78,6 +81,7 @@ enum Achievement: String, CaseIterable, Sendable {
         case .downThePlughole: "Solved every Plughole level."
         case .intoTheVortex: "Solved every Whirlpool level."
         case .theMaelstrom: "Solved every Vortex level."
+        case .pastCharybdis: "Solved every Charybdis level."
         case .unstirred: "Every level of every tier at par."
         case .noWake: "Solved a daily clean."
         case .turnOfTheTide: "Turned the tank."
@@ -99,7 +103,7 @@ enum Achievement: String, CaseIterable, Sendable {
         case .noWake, .aWeekOfTanks, .brim: 10
         case .downThePlughole: 15
         case .intoTheVortex, .inFocus, .timeWellSpent, .whiteLight: 20
-        case .theMaelstrom: 25
+        case .theMaelstrom, .pastCharybdis: 25
         case .wholeShelf: 30
         case .unstirred: 50
         }
@@ -132,6 +136,7 @@ enum Achievement: String, CaseIterable, Sendable {
         case .downThePlughole: return done(open(.whirlpool))
         case .intoTheVortex: return done(open(.vortex))
         case .theMaelstrom: return done(open(.maelstrom))
+        case .pastCharybdis: return done(Tier.charybdis.solved(r.best).allSatisfy { $0 })
         case .unstirred: return done(Tier.allCases.allSatisfy { $0.atPar(r.best).allSatisfy { $0 } })
         case .noWake: return done(r.clean)
         case .turnOfTheTide: return done(r.tankTurned)
