@@ -671,6 +671,11 @@ enum RingsPaint {
             }
             ctx.setLineCap(.round)
             ctx.setLineJoin(.round)
+            // A dusk edge under the tube, so a pale hue still reads where it crosses a bright sun.
+            ctx.setStrokeColor(colour((40 / 255, 6 / 255, 80 / 255), 0.55))
+            ctx.setLineWidth(6)
+            path()
+            ctx.strokePath()
             ctx.saveGState()
             ctx.setShadow(offset: .zero, blur: 6 * scale, color: colour(rgb, 0.95))
             ctx.setStrokeColor(colour(rgb))

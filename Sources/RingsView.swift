@@ -662,7 +662,12 @@ final class RingsView: UIView, UIScrollViewDelegate {
         guard let plan, let model else { return .nothing }
         if hypot(point.x - plan.settings.x, point.y - plan.settings.y) < 26 { return .settings }
         let v = CGPoint(x: point.x - plan.centre.x, y: point.y - plan.centre.y), r = hypot(v.x, v.y)
-        for by in [-1, 1] where rings.indices.contains(at + by) && Self.stepTarget(plan, by).contains(v) { return .step(by) }
+        // A chevron's target gives way to a bead's own 44 points, and wins over a cover's padding.
+        if rings.indices.contains(at) {
+            let n = model.rings[at].spots.count
+            let onBead = (0 ..< n).contains { let b = plan.bead($0, of: n); return hypot(v.x - b.x, v.y - b.y) < 22 }
+            for by in [-1, 1] where !onBead && rings.indices.contains(at + by) && Self.stepTarget(plan, by).contains(v) { return .step(by) }
+        }
         let foot = RingsPaint.coverWidth / 2
         for i in model.covers.indices {
             let c = plan.cover(i, of: model.covers.count)

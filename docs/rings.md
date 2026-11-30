@@ -159,8 +159,8 @@ All four are probes: a Debug build reads them, and a Release build only with `PR
   log's clock is the phone's, which can sit a second or more off the trace's: line the marks up by the first glide's
   frames.
 - `UNSTIR_RINGSPOSE=ring:2`, `place:1.5` or `pick:9` holds a still for a shot, comma-separated in turn. It makes
-  the launch a harnessed one. Rings count from the top: with the daily showing, 0 is the archive's, 1 to 4 the
-  tiers and 5 endless's.
+  the launch a harnessed one. Rings count from the top: with the daily showing, 0 is the archive's, 1 to 5 the
+  tiers and 6 endless's.
 - `UNSTIR_CADEBUG=CA_COLOR_OFFSCREEN,CA_PRINT_OFFSCREENS` (any of Core Animation's `CA_COLOR_*` and `CA_PRINT_*`
   debug names) turns those options on in the render server as the tour or pose starts, as the Simulator's Debug
   menu would: offscreen layers tinted yellow in a shot, and each frame's offscreen passes printed in the
