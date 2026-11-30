@@ -12,7 +12,7 @@ first-launch-pointer.png  The same, its note at rest after 4 s, the knob lesson'
 menu-after-01.png  Menu with 01 solved: next: 02 · Drip over the list.
 menu-modes-new.png  Menu on whirlpool with every plughole level at par: the daily and endless rows appear under today, one line each, each marked new, under next: 01.
 menu-daily-run.png  The same with today's daily and the three before it solved: its marks at the daily row's right as on every row and 4 days running under its title, neither row new any more.
-menu-all-done.png  Menu with every tier's levels solved, plughole's clean and the rest at par, the daily run four days and endless's best 9: all four tiers open, three marks on every plughole row.
+menu-all-done.png  Menu with every tier's levels solved, plughole's clean and the rest at par, the daily run four days and endless's best 9: all five tiers open, three marks on every plughole row.
 menu-daily-frost.png  Menu on whirlpool, today a frost day (2026-10-15, two knobs frozen): the daily's row says frost day under its title.
 menu-daily-plain.png  The same on a plain day (2026-10-01): the daily's row one line, as on any day before a run.
 menu-daily-frost-large.png  The frost day at accessibility type (accessibility3), on plughole with every level at par so the list lands at its top: frost day under the title, which keeps the row's width.
@@ -117,8 +117,8 @@ result-undone.png  Level 06 (city) solved at par with a stir undone on the way: 
 result-again-best.png  Level 05 result card over par against a stored best of +6: the line new best, was +6, and again beside next.
 result-fullest.png  Plughole 30 replayed at par with a stir undone against a stored best of +6, every other plughole level at par: the new best's line, again, and up a notch to WHIRLPOOL, the fullest card a tier level shows.
 result-pack-complete.png  Lens 25 solved, Lens 01 to 24 solved before: Lens complete · 25 panels under the facts, and under it a quiet try Escapement (First Stir and Lens owned, so the first unowned pack on a Debug shelf is Escapement, as on Release's).
-result-every-tier.png  Maelstrom 30 solved, every other free level at par: every tier unstirred under the facts, and a quiet try Lens (First Stir owned, as Release doesn't sell it).
-result-ladder-end.png  Maelstrom 30 solved, the rest of the ladder short: no completion, and once, a quiet more puzzles in the packs, opening Lens's card (First Stir owned, as Release doesn't sell it).
+result-every-tier.png  Charybdis 30 solved, every other free level at par: every tier unstirred under the facts, and a quiet try Lens (First Stir owned, as Release doesn't sell it).
+result-ladder-end.png  Charybdis 30 solved, the rest of the ladder short: no completion, and once, a quiet more puzzles in the packs, opening Lens's card (First Stir owned, as Release doesn't sell it).
 tier-up.png  Vortex 30 result card, maelstrom open: the card's one button, its whole width, up a notch to MAELSTROM in maelstrom's sweep, glowing.
 tier-up-locked.png  The same with maelstrom still closed, no other vortex level solved (as levels open in order, plain play never reaches this): as bright, with a lock, saying how many vortex levels are unsolved; it opens the menu on maelstrom's gate.
 tier-up-midway.png  Plughole 05 solved at par, the last plughole level without a best: its card goes up a notch to WHIRLPOOL, though 05 is not the tier's last.
@@ -311,6 +311,56 @@ lens-22.png  Lens 22 as dealt, on its halftone panel (docs/lens-tables.md), the 
 lens-23.png  Lens 23 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
 lens-24.png  Lens 24 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
 lens-25.png  Lens 25 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-26.png  Lens 26 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-27.png  Lens 27 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-28.png  Lens 28 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-29.png  Lens 29 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-30.png  Lens 30 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-31.png  Lens 31 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-32.png  Lens 32 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-33.png  Lens 33 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-34.png  Lens 34 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-35.png  Lens 35 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-36.png  Lens 36 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-37.png  Lens 37 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-38.png  Lens 38 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-39.png  Lens 39 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-40.png  Lens 40 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-41.png  Lens 41 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-42.png  Lens 42 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-43.png  Lens 43 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-44.png  Lens 44 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-45.png  Lens 45 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-46.png  Lens 46 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-47.png  Lens 47 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-48.png  Lens 48 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-49.png  Lens 49 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-50.png  Lens 50 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-51.png  Lens 51 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-52.png  Lens 52 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-53.png  Lens 53 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-54.png  Lens 54 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-55.png  Lens 55 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-56.png  Lens 56 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-57.png  Lens 57 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-58.png  Lens 58 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-59.png  Lens 59 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-60.png  Lens 60 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-61.png  Lens 61 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-62.png  Lens 62 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-63.png  Lens 63 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-64.png  Lens 64 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-65.png  Lens 65 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-66.png  Lens 66 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-67.png  Lens 67 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-68.png  Lens 68 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-69.png  Lens 69 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-70.png  Lens 70 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-71.png  Lens 71 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-72.png  Lens 72 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-73.png  Lens 73 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-74.png  Lens 74 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-75.png  Lens 75 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
 lens-01-clue.png  Lens 01's panel drawn clean, only its lenses magnified (0:+2): what is seen through each.
 lens-02-clue.png  Lens 02's panel drawn clean, only its lenses magnified (0:+1): what is seen through each.
 lens-03-clue.png  Lens 03's panel drawn clean, only its lenses magnified (0:+2): what is seen through each.
@@ -336,6 +386,56 @@ lens-22-clue.png  Lens 22's panel drawn clean, only its lenses magnified (0:+2,2
 lens-23-clue.png  Lens 23's panel drawn clean, only its lenses magnified (0:+2): what is seen through each.
 lens-24-clue.png  Lens 24's panel drawn clean, only its lenses magnified (2:+2,3:+2): what is seen through each.
 lens-25-clue.png  Lens 25's panel drawn clean, only its lenses magnified (0:+2,1:+2,3:+2,5:+2): what is seen through each.
+lens-26-clue.png  Lens 26's panel drawn clean, only its lenses magnified (0:+2,2:+2): what is seen through each.
+lens-27-clue.png  Lens 27's panel drawn clean, only its lenses magnified (2:+2,3:+2): what is seen through each.
+lens-28-clue.png  Lens 28's panel drawn clean, only its lenses magnified (1:+2,4:+2): what is seen through each.
+lens-29-clue.png  Lens 29's panel drawn clean, only its lenses magnified (0:+2,2:+2): what is seen through each.
+lens-30-clue.png  Lens 30's panel drawn clean, only its lenses magnified (0:+2,3:+2): what is seen through each.
+lens-31-clue.png  Lens 31's panel drawn clean, only its lenses magnified (1:+2,3:+2): what is seen through each.
+lens-32-clue.png  Lens 32's panel drawn clean, only its lenses magnified (1:+2,2:+2,3:+2): what is seen through each.
+lens-33-clue.png  Lens 33's panel drawn clean, only its lenses magnified (2:+2,6:+2): what is seen through each.
+lens-34-clue.png  Lens 34's panel drawn clean, only its lenses magnified (0:+2,3:+2): what is seen through each.
+lens-35-clue.png  Lens 35's panel drawn clean, only its lenses magnified (3:+2,5:+2): what is seen through each.
+lens-36-clue.png  Lens 36's panel drawn clean, only its lenses magnified (2:+2,3:+2): what is seen through each.
+lens-37-clue.png  Lens 37's panel drawn clean, only its lenses magnified (1:+2,3:+2,5:+2): what is seen through each.
+lens-38-clue.png  Lens 38's panel drawn clean, only its lenses magnified (1:+2,2:+2): what is seen through each.
+lens-39-clue.png  Lens 39's panel drawn clean, only its lenses magnified (0:+2,2:+2,5:+2): what is seen through each.
+lens-40-clue.png  Lens 40's panel drawn clean, only its lenses magnified (0:+2,1:+2,4:+2): what is seen through each.
+lens-41-clue.png  Lens 41's panel drawn clean, only its lenses magnified (2:+2,4:+2,6:+2): what is seen through each.
+lens-42-clue.png  Lens 42's panel drawn clean, only its lenses magnified (1:+2,3:+2,6:+2): what is seen through each.
+lens-43-clue.png  Lens 43's panel drawn clean, only its lenses magnified (0:+2,3:+2,6:+2): what is seen through each.
+lens-44-clue.png  Lens 44's panel drawn clean, only its lenses magnified (1:+2,2:+2,4:+2): what is seen through each.
+lens-45-clue.png  Lens 45's panel drawn clean, only its lenses magnified (0:+2,1:+2,3:+2): what is seen through each.
+lens-46-clue.png  Lens 46's panel drawn clean, only its lenses magnified (2:+2,4:+2,5:+2): what is seen through each.
+lens-47-clue.png  Lens 47's panel drawn clean, only its lenses magnified (2:+2,3:+2,6:+2): what is seen through each.
+lens-48-clue.png  Lens 48's panel drawn clean, only its lenses magnified (0:+2,2:+2,4:+2,5:+2): what is seen through each.
+lens-49-clue.png  Lens 49's panel drawn clean, only its lenses magnified (1:+2,2:+2,4:+2,5:+2): what is seen through each.
+lens-50-clue.png  Lens 50's panel drawn clean, only its lenses magnified (2:+2,3:+2,5:+2,6:+2): what is seen through each.
+lens-51-clue.png  Lens 51's panel drawn clean, only its lenses magnified (1:+2,2:+2,3:+2,4:+2,5:+2,6:+2): what is seen through each.
+lens-52-clue.png  Lens 52's panel drawn clean, only its lenses magnified (0:+2,1:+2,3:+2,4:+2): what is seen through each.
+lens-53-clue.png  Lens 53's panel drawn clean, only its lenses magnified (1:+2,3:+2,4:+2,6:+2): what is seen through each.
+lens-54-clue.png  Lens 54's panel drawn clean, only its lenses magnified (0:+2,1:+2,2:+2,4:+2): what is seen through each.
+lens-55-clue.png  Lens 55's panel drawn clean, only its lenses magnified (1:+2,2:+2,3:+2,5:+2,6:+2): what is seen through each.
+lens-56-clue.png  Lens 56's panel drawn clean, only its lenses magnified (0:+2,3:+2,4:+2,6:+2): what is seen through each.
+lens-57-clue.png  Lens 57's panel drawn clean, only its lenses magnified (1:+2,2:+2,4:+2,5:+2,6:+2): what is seen through each.
+lens-58-clue.png  Lens 58's panel drawn clean, only its lenses magnified (1:+2,2:+2,3:+2,4:+2): what is seen through each.
+lens-59-clue.png  Lens 59's panel drawn clean, only its lenses magnified (1:+2,3:+2,4:+2,5:+2,6:+2): what is seen through each.
+lens-60-clue.png  Lens 60's panel drawn clean, only its lenses magnified (0:+2,1:+2,2:+2,4:+2): what is seen through each.
+lens-61-clue.png  Lens 61's panel drawn clean, only its lenses magnified (2:+2,3:+2,5:+2,6:+2): what is seen through each.
+lens-62-clue.png  Lens 62's panel drawn clean, only its lenses magnified (1:+2,2:+2,3:+2,5:+2): what is seen through each.
+lens-63-clue.png  Lens 63's panel drawn clean, only its lenses magnified (1:+2,2:+2,3:+2,4:+2,6:+2): what is seen through each.
+lens-64-clue.png  Lens 64's panel drawn clean, only its lenses magnified (0:+2,1:+2,3:+2,6:+2): what is seen through each.
+lens-65-clue.png  Lens 65's panel drawn clean, only its lenses magnified (2:+2,3:+2,4:+2,5:+2,6:+2): what is seen through each.
+lens-66-clue.png  Lens 66's panel drawn clean, only its lenses magnified (0:+2,2:+2,4:+2,5:+2): what is seen through each.
+lens-67-clue.png  Lens 67's panel drawn clean, only its lenses magnified (0:+2,1:+2,4:+2,5:+2): what is seen through each.
+lens-68-clue.png  Lens 68's panel drawn clean, only its lenses magnified (1:+2,2:+2,3:+2,4:+2,5:+2): what is seen through each.
+lens-69-clue.png  Lens 69's panel drawn clean, only its lenses magnified (0:+2,1:+2,2:+2,5:+2): what is seen through each.
+lens-70-clue.png  Lens 70's panel drawn clean, only its lenses magnified (0:+2,3:+2,5:+2,6:+2): what is seen through each.
+lens-71-clue.png  Lens 71's panel drawn clean, only its lenses magnified (1:+2,2:+2,3:+2,5:+2,6:+2): what is seen through each.
+lens-72-clue.png  Lens 72's panel drawn clean, only its lenses magnified (1:+2,2:+2,4:+2,5:+2,6:+2): what is seen through each.
+lens-73-clue.png  Lens 73's panel drawn clean, only its lenses magnified (1:+2,3:+2,4:+2,5:+2,6:+2): what is seen through each.
+lens-74-clue.png  Lens 74's panel drawn clean, only its lenses magnified (0:+2,1:+2,2:+2,4:+2): what is seen through each.
+lens-75-clue.png  Lens 75's panel drawn clean, only its lenses magnified (1:+2,2:+2,3:+2,4:+2,6:+2): what is seen through each.
 lens-01-last.png  Lens 01 one move from solved: only 0:+2 left on its panel.
 lens-02-last.png  Lens 02 one move from solved: only 0:+1 left on its panel.
 lens-03-last.png  Lens 03 one move from solved: only 1:-2 left on its panel.
@@ -361,6 +461,56 @@ lens-22-last.png  Lens 22 one move from solved: only 1:+3 left on its panel.
 lens-23-last.png  Lens 23 one move from solved: only 3:+4 left on its panel.
 lens-24-last.png  Lens 24 one move from solved: only 0:+4 left on its panel.
 lens-25-last.png  Lens 25 one move from solved: only 2:+3 left on its panel.
+lens-26-last.png  Lens 26 one move from solved: only 1:+3 left on its panel.
+lens-27-last.png  Lens 27 one move from solved: only 0:-4 left on its panel.
+lens-28-last.png  Lens 28 one move from solved: only 0:-5 left on its panel.
+lens-29-last.png  Lens 29 one move from solved: only 3:-3 left on its panel.
+lens-30-last.png  Lens 30 one move from solved: only 2:+5 left on its panel.
+lens-31-last.png  Lens 31 one move from solved: only 3:+1 left on its panel.
+lens-32-last.png  Lens 32 one move from solved: only 0:-5 left on its panel.
+lens-33-last.png  Lens 33 one move from solved: only 2:+2 left on its panel.
+lens-34-last.png  Lens 34 one move from solved: only 2:-5 left on its panel.
+lens-35-last.png  Lens 35 one move from solved: only 3:+1 left on its panel.
+lens-36-last.png  Lens 36 one move from solved: only 0:-3 left on its panel.
+lens-37-last.png  Lens 37 one move from solved: only 1:+1 left on its panel.
+lens-38-last.png  Lens 38 one move from solved: only 3:-4 left on its panel.
+lens-39-last.png  Lens 39 one move from solved: only 5:+1 left on its panel.
+lens-40-last.png  Lens 40 one move from solved: only 0:+1 left on its panel.
+lens-41-last.png  Lens 41 one move from solved: only 4:+2 left on its panel.
+lens-42-last.png  Lens 42 one move from solved: only 5:+1 left on its panel.
+lens-43-last.png  Lens 43 one move from solved: only 5:+5 left on its panel.
+lens-44-last.png  Lens 44 one move from solved: only 2:+1 left on its panel.
+lens-45-last.png  Lens 45 one move from solved: only 6:+2 left on its panel.
+lens-46-last.png  Lens 46 one move from solved: only 3:-1 left on its panel.
+lens-47-last.png  Lens 47 one move from solved: only 4:+5 left on its panel.
+lens-48-last.png  Lens 48 one move from solved: only 6:-4 left on its panel.
+lens-49-last.png  Lens 49 one move from solved: only 5:+1 left on its panel.
+lens-50-last.png  Lens 50 one move from solved: only 1:-3 left on its panel.
+lens-51-last.png  Lens 51 one move from solved: only 0:+5 left on its panel.
+lens-52-last.png  Lens 52 one move from solved: only 5:-1 left on its panel.
+lens-53-last.png  Lens 53 one move from solved: only 5:-4 left on its panel.
+lens-54-last.png  Lens 54 one move from solved: only 5:+3 left on its panel.
+lens-55-last.png  Lens 55 one move from solved: only 1:+1 left on its panel.
+lens-56-last.png  Lens 56 one move from solved: only 1:-2 left on its panel.
+lens-57-last.png  Lens 57 one move from solved: only 3:-1 left on its panel.
+lens-58-last.png  Lens 58 one move from solved: only 6:-4 left on its panel.
+lens-59-last.png  Lens 59 one move from solved: only 0:+2 left on its panel.
+lens-60-last.png  Lens 60 one move from solved: only 6:-1 left on its panel.
+lens-61-last.png  Lens 61 one move from solved: only 4:+1 left on its panel.
+lens-62-last.png  Lens 62 one move from solved: only 5:+1 left on its panel.
+lens-63-last.png  Lens 63 one move from solved: only 4:+1 left on its panel.
+lens-64-last.png  Lens 64 one move from solved: only 6:+1 left on its panel.
+lens-65-last.png  Lens 65 one move from solved: only 0:-1 left on its panel.
+lens-66-last.png  Lens 66 one move from solved: only 5:+2 left on its panel.
+lens-67-last.png  Lens 67 one move from solved: only 3:+5 left on its panel.
+lens-68-last.png  Lens 68 one move from solved: only 0:-5 left on its panel.
+lens-69-last.png  Lens 69 one move from solved: only 6:-2 left on its panel.
+lens-70-last.png  Lens 70 one move from solved: only 2:+1 left on its panel.
+lens-71-last.png  Lens 71 one move from solved: only 5:+1 left on its panel.
+lens-72-last.png  Lens 72 one move from solved: only 5:+1 left on its panel.
+lens-73-last.png  Lens 73 one move from solved: only 5:+1 left on its panel.
+lens-74-last.png  Lens 74 one move from solved: only 4:+1 left on its panel.
+lens-75-last.png  Lens 75 one move from solved: only 2:+1 left on its panel.
 lens-over.png  Lens: 1:+2,0:+2, the lens newest: its rim whole, rod 1's lines cut dead at it.
 lens-result.png  Lens 02's result card over par: in the pack's magenta, LENS small above the title, the way out reading ‹ levels.
 lens-under.png  Lens: 0:+2,1:+2, the twist newest: the lens's rim dragged into rod 1's swirl.
@@ -1224,7 +1374,7 @@ duo-tabletop-lesson-count.png  Duo tabletop: whirlpool 25 with knobs 2 and 5 sei
 duo-tabletop-lens-long.png  Duo tabletop: Lens 01's top lens held turned nine steps up (UNSTIR_LIVE, a held turn, not a drag), past the pane's top: the lens stops at +7, the last step its track shows inside the pane (d3-lenscap = B), its count and dashes clear of the fold.
 duo-phone-lens-long.png  A phone, for comparison: the same held turn of nine steps up in the column, which caps nothing, so the lens zooms all nine.
 duo-tabletop-ending.png  Duo tabletop: the night forwards 1 s in, its lines (the beat, the time, tap to skip) at the foot of the upright half, where unstirred. stands, as the glass fills the lower half.
-duo-tabletop-ladder-end-ax5.png  Duo tabletop at the largest accessibility text size: maelstrom 30 over par, its more puzzles in the packs line at that size, the card whole above unstirred. and the fold.
+duo-tabletop-ladder-end-ax5.png  Duo tabletop at the largest accessibility text size: the last tier's last level over par, its more puzzles in the packs line at that size, the card whole above unstirred. and the fold.
 duo-open-menu.png  Duo open: the menu with plughole 01 to 09 at par, the list and its dock at a phone's width in the leading half, the trailing half empty until a card opens.
 duo-open-card.png  Duo open: Prism's card from the dock, in the trailing half beside the list, which stays live, the dock's covers still turning; its way out reads ✕ close, as the menu is in sight (d4-menuback = B).
 duo-open-card-gate.png  Duo open: Lens 04 opened past the taste, its card beside the list, scrolled to buying under you've played the free three.
@@ -1252,7 +1402,7 @@ duo-beside-gate.png  Duo open: Lens 03 solved, Lens 04 picked past the taste: th
 duo-beside-archive.png  Duo open: whirlpool 11 beside the menu, the archive opened 1.5 s in as its row opens it (UNSTIR_PICK=archive), over the trailing half, Lens owned.
 duo-beside-live-solve.png  Duo open: plughole 19 solved live at par (UNSTIR_MOVES), whirlpool's up a notch on the card over the menu.
 duo-beside-ax3.png  Duo open at accessibility3: plughole 30's fullest card over the menu at that size, the chrome round the tank fixed in size.
-duo-beside-ax5.png  Duo open at the largest accessibility size: maelstrom 30 over par, its more puzzles in the packs line at that size, the card whole over the menu, the chrome round the tank as at every size.
+duo-beside-ax5.png  Duo open at the largest accessibility size: the last tier's last level over par, its more puzzles in the packs line at that size, the card whole over the menu, the chrome round the tank as at every size.
 duo-beside-pack-complete.png  Duo open: Lens 25 solved, Lens complete and its pointer on the card over the menu.
 duo-beside-lost.png  Duo open: Escapement 02 out of ticks beside the menu: the lost card over the trailing half on the level's paper, the stamp on the glass.
 duo-beside-pointer.png  Duo open: a fresh install's first screen, plughole 01 beside the menu, its note at rest and no settings line under it: the gear is beside the menu's title.
@@ -1319,3 +1469,81 @@ ach-todays-tank.png  Achievement Today's Tank: the daily of 15 November 2026.
 ach-a-week-of-tanks.png  Achievement A Week of Tanks: the daily of 1 October 2026.
 ach-brim.png  Achievement Brim: endless with 5 of the brim's 8 notches.
 ach-over-the-lip.png  Achievement Over the Lip: endless's brim pouring over the rim, 1.1 s into the spill.
+mineral-strata.png  plughole 14 on strata, as dealt.
+mineral-strata-rest.png  The same with nothing stirred.
+mineral-strata-deep.png  plughole 27 on strata, as dealt.
+mineral-agate.png  whirlpool 9 on agate, as dealt.
+mineral-agate-rest.png  The same with nothing stirred.
+mineral-agate-deep.png  whirlpool 27 on agate, as dealt.
+mineral-lamellae.png  vortex 5 on lamellae, as dealt.
+mineral-lamellae-rest.png  The same with nothing stirred.
+mineral-lamellae-deep.png  vortex 27 on lamellae, as dealt.
+mineral-columns.png  maelstrom 5 on columns, as dealt.
+mineral-columns-rest.png  The same with nothing stirred.
+mineral-columns-deep.png  maelstrom 27 on columns, as dealt.
+menu-charybdis.png  Menu on charybdis with every row unlocked (UNSTIR_UNLOCK).
+menu-charybdis-locked.png  Menu looking at charybdis, maelstrom not yet solved: its gate line in charybdis's ink.
+charybdis01-open.png  Charybdis 01 with its key turned to the notch: the keyhole lit, both rings glowing.
+charybdis01-ax5.png  Charybdis 01 at the largest accessibility type: the title, count and buttons whole, the tank scaled.
+charybdis01.png  Charybdis level 01 as dealt.
+charybdis01-solved.png  Charybdis level 01 solved at par along the solver's line: 0:+3,2:-4,0:-3.
+charybdis02.png  Charybdis level 02 as dealt.
+charybdis02-solved.png  Charybdis level 02 solved at par along the solver's line: 0:-2,2:-4,0:-3.
+charybdis03.png  Charybdis level 03 as dealt.
+charybdis03-solved.png  Charybdis level 03 solved at par along the solver's line: 1:+3,3:-4,1:-3,0:+6,2:-2,0:-6.
+charybdis04.png  Charybdis level 04 as dealt.
+charybdis04-solved.png  Charybdis level 04 solved at par along the solver's line: 3:+2,1:-5,3:-2,2:-3,3:-4.
+charybdis05.png  Charybdis level 05 as dealt.
+charybdis05-solved.png  Charybdis level 05 solved at par along the solver's line: 4:-4,2:-1,4:+4,0:-2,4:+8,2:-2,4:-8.
+charybdis06.png  Charybdis level 06 as dealt.
+charybdis06-solved.png  Charybdis level 06 solved at par along the solver's line: 3:+2,1:+2,3:+4,4:-4,2:+6,3:+7,2:+9,0:+3,4:+7,0:+7,2:-9.
+charybdis07.png  Charybdis level 07 as dealt.
+charybdis07-solved.png  Charybdis level 07 solved at par along the solver's line: 1:+7,3:+5,1:-2,2:+7,4:-5,5:+2,4:-7,2:-10,0:-7,1:-3,2:+10,4:-5,2:-10,0:-5,5:-6,2:-2,4:+3,2:-2.
+charybdis08.png  Charybdis level 08 as dealt.
+charybdis08-solved.png  Charybdis level 08 solved at par along the solver's line: 0:+2,5:+2,1:-5,3:+3,1:-2,5:+4,6:-6,0:-3,2:-6,5:-4,1:+2,3:-6,1:+5,5:-3,0:+2,5:-4,4:-2,0:+7,5:+7,1:+7,3:+3,1:-7,5:-9,6:+4,4:-3.
+charybdis09.png  Charybdis level 09 as dealt.
+charybdis09-solved.png  Charybdis level 09 solved at par along the solver's line: 0:-5,1:+3,0:+7,1:-5,0:+5,3:-7,5:-2,6:-9,3:+7,4:+7,2:-3,3:+5,6:+9,5:-5,6:+5,5:+5,3:-7,1:+7,2:-6,1:+3,0:+2,6:+10,4:-7,6:-4,0:+6,6:+4,3:-3,4:+2,6:-4,1:+6.
+charybdis10.png  Charybdis level 10 as dealt.
+charybdis10-solved.png  Charybdis level 10 solved at par along the solver's line: 3:-7,4:+3,3:-6,0:-4,4:+5,1:-5,4:-9,0:-2,4:+9,1:+7,0:+5,2:+3,0:-5,1:+7,0:+5,2:-6,0:-5,1:-6,4:-6,3:+5,0:+5,2:+5,0:-2,4:+6,1:-5,4:-6,0:+2,3:-7,2:-3,3:-3,2:-2,0:-5.
+charybdis11.png  Charybdis level 11 as dealt.
+charybdis11-solved.png  Charybdis level 11 solved at par along the solver's line: 6:+1,3:+5,6:-1,2:-7,0:+4,2:+7,0:-3,1:-2,6:+2,4:-2,6:-2,5:-5,0:-5,5:-4,1:-4,0:-7,2:+6,1:+4,2:+2,1:+2,6:+1,3:-2,6:+1,4:+5,6:-9,5:+3,6:+9,4:+4,6:-11,2:-2,1:-3.
+charybdis12.png  Charybdis level 12 as dealt.
+charybdis12-solved.png  Charybdis level 12 solved at par along the solver's line: 1:-9,4:+4,1:+9,2:+6,1:-9,4:+2,3:-5,4:-2,1:+9,2:+6,1:+3,4:+5,3:-3,4:-5,1:+5,2:-5,1:+7,4:+5,1:-10,0:+4,1:-2,3:+7,4:+7,1:+2,2:-8,1:-2,4:-11,0:-6,4:+5,3:-5,4:+6,2:+2,4:-6,0:+6.
+charybdis13.png  Charybdis level 13 as dealt.
+charybdis13-solved.png  Charybdis level 13 solved at par along the solver's line: 1:+1,3:-4,6:+5,4:-5,6:-5,5:+3,3:-5,1:+5,0:-2,6:+5,4:+4,6:-8,5:+3,2:+5,1:+7,3:+2,2:-2,5:-5,6:-4,4:+7,6:-1,0:+7,5:+2,6:+4,3:+7.
+charybdis14.png  Charybdis level 14 as dealt.
+charybdis14-solved.png  Charybdis level 14 solved at par along the solver's line: 1:+7,3:+6,1:+4,4:+2,1:-11,0:+4,1:+11,4:-5,1:-11,2:+2,0:-2,1:+2,2:+4,1:+5,3:-5,1:+4,4:+3,1:-9,2:-6,0:+4,1:+5,3:+8,1:-8,4:-5,0:+7,4:+6,1:-2,0:+7,1:+2,4:+7,1:+3.
+charybdis15.png  Charybdis level 15 as dealt.
+charybdis15-solved.png  Charybdis level 15 solved at par along the solver's line: 3:-5,6:+6,1:+3,6:-2,3:+5,2:-2,3:+7,6:-5,5:-6,3:-7,0:-2,3:-5,6:+5,3:+5,2:+7,3:-2,4:+4,3:-3,6:-5,5:+4,6:+6,5:-4,1:-3,6:+2,1:-2,6:-3,2:+5,6:-2,3:+7,4:-5,0:-4,3:+5,6:-10,3:-2,2:-4,3:+2,6:+10,3:-2,0:-2.
+charybdis16.png  Charybdis level 16 as dealt.
+charybdis16-solved.png  Charybdis level 16 solved at par along the solver's line: 2:-5,3:-4,2:-1,0:+2,2:+7,0:+3,1:+3,2:+6,3:+4,2:+1,1:+3,0:-4,1:+5,0:-4,2:-1,3:+6,2:+8,1:-4,2:-8,3:-2,2:+8,0:-5,1:+5,0:-5,1:-5.
+charybdis17.png  Charybdis level 17 as dealt.
+charybdis17-solved.png  Charybdis level 17 solved at par along the solver's line: 1:+10,4:+6,1:-10,0:+2,2:+7,1:+10,4:+4,1:-10,0:-2,1:+10,4:+7,3:+2,4:-2,1:-10,0:+2,2:+2,0:+4,1:-7,0:+8,2:+6,0:-8,1:+5,3:+2,4:-4,1:-7,0:+8,3:+3,2:+6,3:-2,0:-2,1:+7,4:-7,3:+5,1:-7.
+charybdis18.png  Charybdis level 18 as dealt.
+charybdis18-solved.png  Charybdis level 18 solved at par along the solver's line: 2:+2,4:-5,2:+1,1:-3,0:+7,1:-4,2:+11,4:-7,2:-8,0:+7,2:-4,4:+9,6:+3,4:-9,2:+4,0:+5,1:+6,2:+8,4:+2,1:+5,5:+6,1:-5,4:+7,6:+3,4:-2,2:-3,1:+5,5:-5,1:-5,0:+3,2:+3,4:-3,2:-6.
+charybdis19.png  Charybdis level 19 as dealt.
+charybdis19-solved.png  Charybdis level 19 solved at par along the solver's line: 4:-4,0:+10,3:-4,0:-10,4:+2,0:-2,3:+1,0:+2,1:-5,0:-5,1:-7,0:-9,3:+2,2:+7,3:-2,0:+9,1:-7,0:+3,3:+6,0:+4,4:+7,0:-4,2:-4,3:-6,0:-1,1:+2,0:-11,3:-1,2:-2,3:-11,0:+11,1:-5,0:+1,3:+11,0:-1,4:-7,0:+1,2:-6,3:-3,0:+3.
+charybdis20.png  Charybdis level 20 as dealt.
+charybdis20-solved.png  Charybdis level 20 solved at par along the solver's line: 1:-2,6:-5,4:+4,0:-4,6:+4,4:+2,3:-2,5:+10,2:+3,5:-5,0:+6,1:+6,0:+4,6:-4,1:+6,4:+3,1:-6,0:+7,5:-7,2:-4,1:-6,5:+3,4:+7,3:-2,5:+6,4:-7,1:+6,6:-4,5:+3,1:-8,2:-6,5:-3,3:-3.
+charybdis21.png  Charybdis level 21 as dealt.
+charybdis21-solved.png  Charybdis level 21 solved at par along the solver's line: 1:+6,2:-2,4:+5,2:-3,3:-5,2:+9,0:+6,2:+6,4:-6,2:-8,3:+2,1:-7,2:+8,4:-6,2:-4,3:-7,2:+10,0:-7,2:-6,4:+4,2:+6,0:-4,2:-5,1:-2,2:+5,0:-6,2:-6,4:-2,2:+6,0:+4,2:+1,3:+6,1:+5,2:-7,4:+7,2:+6,0:+6,2:-2,3:-5.
+charybdis22.png  Charybdis level 22 as dealt.
+charybdis22-solved.png  Charybdis level 22 solved at par along the solver's line: 4:+5,2:+4,1:+2,6:-2,2:-6,4:-7,3:-6,4:+5,0:+2,3:+4,4:-10,6:-7,2:-9,4:+10,5:+4,4:+2,2:+9,4:-2,0:+7,4:+2,2:-9,6:+5,4:+2,5:-6,4:+10,2:+9,4:-10,3:-3,0:-5,4:-2,0:-5,3:-7,2:+3,5:+2,2:-3,0:+3,1:+4,2:+3,5:+3,2:+3,3:+3.
+charybdis23.png  Charybdis level 23 as dealt.
+charybdis23-solved.png  Charybdis level 23 solved at par along the solver's line: 1:+5,4:+2,1:-5,0:+9,2:+7,0:-7,1:+3,0:+7,3:-6,2:+3,0:-7,1:-2,0:+7,2:-6,0:-7,1:+4,4:+4,1:-1,0:+7,2:-3,0:-4,1:+1,4:+5,1:+3,0:+4,2:+2,3:+3,2:-5,0:-4,1:-6,0:-5,1:+3,4:+7,1:-8,0:-4.
+charybdis24.png  Charybdis level 24 as dealt.
+charybdis24-solved.png  Charybdis level 24 solved at par along the solver's line: 4:-2,0:+5,5:+8,3:+4,2:+3,3:+3,5:-8,2:+6,0:+4,5:+6,6:-2,5:+8,1:+7,5:-8,0:-4,5:+8,1:+3,5:-3,6:+3,4:-4,5:+3,1:-2,5:-6,4:-3,0:+7,3:-4,5:+6,2:+3,1:+5,2:+6,5:-6,6:+3,5:+6,1:-7,5:-6,3:-7.
+charybdis25.png  Charybdis level 25 as dealt.
+charybdis25-solved.png  Charybdis level 25 solved at par along the solver's line: 1:-3,4:-11,1:+3,2:-3,1:+9,4:+11,3:-2,4:+6,1:-9,0:-6,1:-3,4:-5,1:-2,2:-4,3:-6,0:-7,1:+2,2:+3,4:+6,0:-5,1:-3,0:-6,1:-9,4:-6,1:+9,2:+4,1:-9,4:+6,3:+3,4:-6,1:+9,2:+5,1:+3,4:+9,1:+4.
+charybdis26.png  Charybdis level 26 as dealt.
+charybdis26-solved.png  Charybdis level 26 solved at par along the solver's line: 1:-2,6:+5,1:+9,4:+3,5:-3,3:+7,4:-7,1:-9,0:-2,5:-7,6:+4,1:-3,6:+9,2:-6,6:-9,5:+7,4:+7,1:-7,6:-2,0:+7,1:+7,4:-6,1:-4,0:+4,6:+11,3:-2,2:+3,3:-6,6:-11,0:-5,6:+11,2:+5,6:-11,1:+4,4:+4,1:-4.
+charybdis27.png  Charybdis level 27 as dealt.
+charybdis27-solved.png  Charybdis level 27 solved at par along the solver's line: 1:-10,3:+6,5:+6,3:-6,1:+10,0:-7,6:+7,2:+2,1:+3,2:-1,4:-7,2:-4,0:-4,2:-4,1:+11,3:-7,1:-11,2:-6,1:+4,2:-7,0:+6,1:-5,3:+1,5:+3,3:-1,1:+5,0:-6,6:+6,1:-5,3:-6,2:+9,4:+3,2:-9,1:-1.
+charybdis28.png  Charybdis level 28 as dealt.
+charybdis28-solved.png  Charybdis level 28 solved at par along the solver's line: 0:-4,5:+7,1:+6,6:+2,3:+5,6:-9,4:-2,1:+6,5:-3,2:+2,5:-3,1:+2,6:+9,3:-7,6:-3,0:+2,5:-4,6:+3,3:+2,6:-3,0:+3,5:+4,1:-5,6:+2,5:-7,0:+5,5:-2,6:+1,2:-5,3:-7,6:-1,1:+7,2:-5,5:-3,0:+4,5:+5.
+charybdis29.png  Charybdis level 29 as dealt.
+charybdis29-solved.png  Charybdis level 29 solved at par along the solver's line: 5:+8,1:-6,5:-8,0:-7,4:-9,6:+6,2:-7,6:-6,4:+9,5:-4,0:-2,4:-9,6:+6,2:+3,6:-6,4:+9,5:-5,3:-5,0:+3,5:+5,1:+3,5:-5,4:+3,6:+6,2:+6,6:+1,4:+6,5:-2,4:+6,6:-7,5:+7,1:-5,5:-7,4:-9.
+charybdis30.png  Charybdis level 30 as dealt.
+charybdis30-solved.png  Charybdis level 30 solved at par along the solver's line: 6:-2,0:+4,4:+2,5:-6,6:+6,2:+6,6:-6,0:-5,1:+9,3:-2,1:-9,0:+7,6:+6,4:+3,5:+2,1:+6,6:+2,5:+7,1:-3,0:-2,6:+10,2:+6,6:-10,1:-7,5:+6,6:+5,5:-2,0:+2,1:+1,3:-5,4:+4,5:-4,1:-1,0:-6,6:+7,0:-5,6:-2,2:+4,6:+2.
+charybdis-curtain-large.png  The whole free game's curtain call after charybdis 30, at large type: five tiers' names, every tier unstirred, the credit.
+charybdis-curtain-accessibility5.png  The whole free game's curtain call after charybdis 30, at accessibility5 type: five tiers' names, every tier unstirred, the credit.

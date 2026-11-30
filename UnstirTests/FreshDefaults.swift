@@ -18,10 +18,14 @@ import XCTest
 }
 
 /// Every level's started flag, saved try and best, forgotten, so a test opens each level as its first try whatever ran
-/// before it.
+/// before it: those stored, and those a game that stores no progress registered for the process (`Best.fake`), which
+/// removing a key leaves standing.
 private func forgetProgress() {
     let prefixes = ["started.", "resume.", "best."]
     for key in UserDefaults.standard.dictionaryRepresentation().keys where prefixes.contains(where: key.hasPrefix) {
         UserDefaults.standard.removeObject(forKey: key)
     }
+    let registered = UserDefaults.standard.volatileDomain(forName: UserDefaults.registrationDomain)
+    let kept = registered.filter { key, _ in !prefixes.contains(where: key.hasPrefix) }
+    if kept.count != registered.count { UserDefaults.standard.setVolatileDomain(kept, forName: UserDefaults.registrationDomain) }
 }

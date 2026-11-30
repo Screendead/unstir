@@ -202,6 +202,8 @@ enum RingsLook {
         case .tier(.whirlpool): (198 / 255, 96 / 255, 1)
         case .tier(.vortex): (64 / 255, 132 / 255, 1)
         case .tier(.maelstrom): (1, 56 / 255, 96 / 255)
+        // Charybdis's jade (chartreuse to sea green), pushed to neon and kept clear of plughole's cyan-teal.
+        case .tier(.charybdis): (110 / 255, 1, 120 / 255)
         case .today: (1, 214 / 255, 64 / 255)
         case .endless: (1, 72 / 255, 208 / 255)
         }
