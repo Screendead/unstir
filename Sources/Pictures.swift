@@ -215,7 +215,10 @@ enum Picture: String, CaseIterable {
     }
 
     /// `fieldLinear` on a 65-by-65 grid over the tank, each oklch solved once.
-    private static let fieldGrid: [SIMD3<Double>] = (0..<65 * 65).map { fieldLinear(Double($0 % 65) / 32 - 1, Double($0 / 65) / 32 - 1) }
+    private static let fieldGrid: [SIMD3<Double>] = (0..<65 * 65).map { (i: Int) -> SIMD3<Double> in
+        let x: Double = Double(i % 65) / 32 - 1, y: Double = Double(i / 65) / 32 - 1
+        return fieldLinear(x, y)
+    }
 
     /// `fieldLinear`, read bilinearly off `fieldGrid`.
     private static func fieldNear(_ x: Double, _ y: Double) -> SIMD3<Double> {

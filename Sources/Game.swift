@@ -260,10 +260,10 @@ final class Game {
     /// The daily's share line, on its day; nil on any other level.
     var shareText: String? {
         guard !level.archived else { return nil }
-        return Share.day(of: level.id).map {
-            Share.text(day: $0, moves: moves, par: par, firstTry: firstTry, clean: clean, undos: undos, resets: resets,
-                       supporter: Store.shared.bought && Settings.supporter)
-        }
+        guard let day = Share.day(of: level.id) else { return nil }
+        let bought: Bool = Store.shared.bought, supporter: Bool = bought && Settings.supporter
+        return Share.text(day: day, moves: moves, par: par, firstTry: firstTry, clean: clean, undos: undos, resets: resets,
+                          supporter: supporter)
     }
 
     func slot(of knob: Int) -> Int { level.layout.slot(of: knob, at: position) }

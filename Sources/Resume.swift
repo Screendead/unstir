@@ -35,8 +35,9 @@ struct Resume: Codable, Equatable {
     }
 
     @MainActor init(of game: Game) {
+        let brim: Int? = game.level.run == nil ? nil : game.brim
         self.init(id: game.level.id, print: game.level.print, firstTry: game.firstTry, seconds: game.played(),
-                  actions: game.actions, run: game.level.run, brim: game.level.run == nil ? nil : game.brim)
+                  actions: game.actions, run: game.level.run, brim: brim)
     }
 
     static func key(_ id: String) -> String { "resume.\(id)" }
@@ -70,8 +71,9 @@ struct Resume: Codable, Equatable {
 
     /// Every id a save can belong to today.
     static var known: Set<String> {
-        Set(Tier.allCases.flatMap(\.levels).map(\.id) + Pack.allCases.flatMap(\.levels).map(\.id) + ["endless", Level.daily().id]
-            + Archive.days().map(Level.dailyID))
+        let tiers: [String] = Tier.allCases.flatMap(\.levels).map(\.id), packs: [String] = Pack.allCases.flatMap(\.levels).map(\.id)
+        let days: [String] = Archive.days().map(Level.dailyID)
+        return Set(tiers + packs + ["endless", Level.daily().id] + days)
     }
 
     /// UNSTIR_RESUME's line: UNSTIR_MOVES's `rod:steps`, rod -1 the tank and a ratchet's turn a wait, with `u` an undo
