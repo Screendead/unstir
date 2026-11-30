@@ -35,9 +35,8 @@ struct Resume: Codable, Equatable {
     }
 
     @MainActor init(of game: Game) {
-        let brim: Int? = game.level.run == nil ? nil : game.brim
         self.init(id: game.level.id, print: game.level.print, firstTry: game.firstTry, seconds: game.played(),
-                  actions: game.actions, run: game.level.run, brim: brim)
+                  actions: game.actions, run: game.level.run, brim: game.level.run == nil ? nil : game.brim)
     }
 
     static func key(_ id: String) -> String { "resume.\(id)" }
