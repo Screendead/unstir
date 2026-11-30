@@ -1471,8 +1471,8 @@ final class UnstirTests: XCTestCase {
 
     /// The menu stores the raw value, and declaration order is the ladder.
     func testTiers() {
-        XCTAssertEqual(Tier.allCases.map(\.rawValue), ["plughole", "whirlpool", "vortex", "maelstrom"])
-        XCTAssertEqual(Tier.allCases.map(\.below), [nil, .plughole, .whirlpool, .vortex])
+        XCTAssertEqual(Tier.allCases.map(\.rawValue), ["plughole", "whirlpool", "vortex", "maelstrom", "charybdis"])
+        XCTAssertEqual(Tier.allCases.map(\.below), [nil, .plughole, .whirlpool, .vortex, .maelstrom])
     }
 
     /// Plughole is always open. Each tier above opens exactly when every level of the tier just below has a best, at any
@@ -1936,13 +1936,14 @@ final class UnstirTests: XCTestCase {
         game.wait(on: 2)
         XCTAssertEqual(game.moves, 1)
         XCTAssertEqual(game.stack, .parse("0:+3,1:+2,2:-3", in: .quad))
-        // Every level today turns its tank exactly where a knob is seized, and only there counts the turns in par.
+        // Every level today turns its tank exactly where a knob is seized, and only there counts the turns in par; a
+        // Charybdis level's par counts what its keys cost instead.
         for level in Tier.allCases.flatMap(\.levels) + [.sandbox, .endless(Run(seed: 1))] {
             XCTAssertEqual(level.motion == .tank, !level.seized.isEmpty, level.id)
             XCTAssertNotEqual(level.motion, .crank, level.id)
             XCTAssertTrue(level.sockets.isEmpty && level.ratchets.isEmpty, level.id)
-            XCTAssertEqual(level.fixedPar == nil, level.seized.isEmpty, level.id)
-            if level.motion == .none { XCTAssertEqual(level.par, level.scramble.count, level.id) }
+            XCTAssertEqual(level.fixedPar == nil, level.seized.isEmpty && level.wards.isEmpty, level.id)
+            if level.fixedPar == nil { XCTAssertEqual(level.par, level.scramble.count, level.id) }
         }
     }
 
@@ -2207,7 +2208,7 @@ final class UnstirTests: XCTestCase {
     /// Whirlpool's prefix predates its name and stays, so the rename kept what was played; maelstrom's set replaced
     /// nightmare+'s, so its prefix moved off N+ and no old best lands on a new level.
     func testLevelIdsMatchTheirTier() {
-        XCTAssertEqual(Tier.allCases.map(\.prefix), ["L", "N", "V", "M"])
+        XCTAssertEqual(Tier.allCases.map(\.prefix), ["L", "N", "V", "M", "C"])
         for tier in Tier.allCases {
             XCTAssertEqual(tier.levels.map(\.id), tier.levels.indices.map { "\(tier.prefix)\($0 + 1)" })
             XCTAssertTrue(tier.levels.allSatisfy { $0.tier == tier }, tier.rawValue)

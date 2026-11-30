@@ -563,10 +563,10 @@ final class PlayLayoutTests: XCTestCase {
              { for level in Pack.lens.levels where level != Level.lensFace { Best(over: 0, seconds: 60).save(level.id) } }),
             ("the last tier's last level unstirring every tier on a replay",
              ["UNSTIR_SCREEN": "clean", "UNSTIR_TIER": last.rawValue, "UNSTIR_LEVEL": number, "UNSTIR_OWNED": "first-stir",
-              "UNSTIR_CLOCK": "0", "UNSTIR_TRIED": end],
+              "UNSTIR_CLOCK": "0", "UNSTIR_TRIED": end, "UNSTIR_KEYS": ""],
              { for level in Tier.allCases.flatMap(\.levels) where level.id != end { Best(over: 0, seconds: 60).save(level.id) } }),
             ("the last tier's last level against +6", ["UNSTIR_SCREEN": "clean", "UNSTIR_TIER": last.rawValue, "UNSTIR_LEVEL": number,
-                                                       "UNSTIR_OWNED": "first-stir", "UNSTIR_CLOCK": "0"],
+                                                       "UNSTIR_OWNED": "first-stir", "UNSTIR_CLOCK": "0", "UNSTIR_KEYS": ""],
              { Best(over: 6, seconds: 60).save(end) }),
         ]
     }
