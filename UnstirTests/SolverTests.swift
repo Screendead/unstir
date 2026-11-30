@@ -406,10 +406,10 @@ final class SolverTests: XCTestCase {
         }
     }
 
-    /// Each Charybdis level's par is its optimum (`KeySolver`): the solver's bounded optimum where the deal is small,
-    /// and otherwise the bounded optimum maelstrom's par is, whole entries off and keys to their marks
-    /// (`scripts/charybdis-levels.py table` checks each over more, optimised, in about a minute). Minutes in a Debug
-    /// build, so slow.
+    /// Each Charybdis level's par is its optimum (`KeySolver`): its default counts, which every count from -12 to +12
+    /// agrees with, where the deal has three entries or fewer, and otherwise the bounded optimum maelstrom's par is,
+    /// whole entries off and keys to their marks. 75 s on the simulator in a Debug build (an optimised
+    /// `scripts/charybdis-levels.py line` over all 30 takes about a minute), so slow.
     @MainActor func testCharybdisParIsTheOptimum() throws {
         try skipUnlessSlow()
         for level in Level.charybdis {
