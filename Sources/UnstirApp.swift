@@ -990,6 +990,7 @@ struct RootView: View {
     /// A level past its pack's taste that the player doesn't own shows the pack's card over the menu instead.
     /// `look`: the tier the menu opens on in place of the stored one, locked or not. `solved`: the level left is.
     private func show(_ next: Level?, keep: Bool = false, look: Tier? = nil, solved: Bool = false) {
+        if next != nil { OpenProbe.picked() }
         // Beside play, another level leaves the playing one through its own way out, which saves its try and lets go of
         // a finger, and then opens; the playing level itself opens nothing.
         if beside, let next, let level {
@@ -1091,6 +1092,7 @@ struct RootView: View {
                                                stores: !harnessed) : nil
         }
         covering = nil
+        OpenProbe.mark("show")
         // Together, so a menu a back swipe uncovered stays up as the level goes.
         withAnimation(.easeInOut(duration: 0.25)) {
             level = gate == nil && opens ? next : nil

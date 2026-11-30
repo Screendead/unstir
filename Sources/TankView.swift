@@ -391,6 +391,7 @@ struct LevelView: View {
          onOffer: @escaping (Pack) -> Void, onPeek: @escaping (Bool?) -> Void = { _ in }, besideMenu: Bool = false,
          switching: Level? = nil, onSwitch: @escaping (Level) -> Void = { _ in }, onMenu: @escaping (CGRect) -> Void = { _ in },
          onFinish: @escaping () -> Void = {}, onCover: @escaping (Bool) -> Void = { _ in }) {
+        OpenProbe.mark("init")
         self.besideMenu = besideMenu
         self.switching = switching
         self.onSwitch = onSwitch
@@ -510,10 +511,12 @@ struct LevelView: View {
         heldSwipe = harness?.backSwipe
         playsSwipe = harness?.backSwipeRun ?? false
         exitsBySwipe = harness?.exit == "swipe"
+        OpenProbe.mark("inited")
     }
 
     var body: some View {
         let _ = DragProbe.count(.level)
+        let _ = OpenProbe.bodyRan()
         let _ = Hand.broad ? hand.readAll() : ()
         screen
             .dynamicTypeSize(...PlayLayout.typeCap)
@@ -893,6 +896,7 @@ struct LevelView: View {
 
     private var screen: some View {
         GeometryReader { geo in
+            let _ = OpenProbe.mark("geo")
             let layout = playLayout(geo)
             let words: (words: CGFloat?, drop: CGFloat) = layout.kind == .column
                 ? PlayLayout.columnWords(over: titleGap ?? .infinity, side: layout.side, type: playType) : (layout.words, 0)
@@ -1158,6 +1162,8 @@ struct LevelView: View {
             if phase == .active { Analytics.shared.resumed(); game.resumeClock(); if knocks { Knock.warm(hold: false) } }
         }
         .onAppear {
+            // Drawn once off screen at launch (`OpenWarm`): nothing of a real open.
+            guard !OpenWarm.drawing else { return }
             let rules = game.level.run.map { "tank \($0.tank) brim \($0.brim)" } ?? "par \(game.par)"
             var pack = ""
             if let p = game.level.pack {
@@ -1165,6 +1171,10 @@ struct LevelView: View {
                 pack = " \(p.rawValue) \(Store.shared.state(p)), \(access)"
             }
             Log.write("level \(game.level.id) opens, \(rules)\(pack) \(game.stack)")
+            OpenProbe.appeared()
+            #if PROBES || DEBUG
+            OpenProbe.leave = { leave() }
+            #endif
             // Not in Game.init: SwiftUI reruns LevelView.init for a level it already shows, on a game it then drops.
             if knocks { Knock.warm() }
             if let today { game.refill(today: today) } else { game.refill() }
