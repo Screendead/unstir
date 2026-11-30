@@ -1368,8 +1368,8 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   sunrise from just after its first heal, which plays nothing, through its second). Every reel stays drawn,
   the idle ones clear, so a cut never waits on a bake. The dock keeps its covers' own loops (`PackTank`).
 - **Achievements.swift** and **GameCenter.swift** hold Game Center's achievements (Jack's call F5 = B, round 14: sign-in
-  and achievements, no leaderboards; the list is the pitch's 16, 255 points, awaiting his pick, its pressure flags kept
-  and marked `flagged`). `Achievement`'s raw value ends its id (`com.screendead.Unstir.achievement.first_drop`), and
+  and achievements, no leaderboards; the list is the pitch's 16, 255 points, its pressure flags kept and marked `flagged`, and
+  Past Charybdis, 25 points, for solving every level of the last tier, which opens none (Jack, 2026-11-30): 17, 280 points). `Achievement`'s raw value ends its id (`com.screendead.Unstir.achievement.first_drop`), and
   `AchievementTests` pins every id, title, point and hidden flag as literals: a live achievement can't be deleted nor
   its points changed, so never rename one. Each is earned from what the game already stores, read afresh
   (`Achievement.Record.stored()`: the bests, a daily's clean one (No Wake, "Solve a daily clean", daily-only; Jack, 2026-11-13), dailies with a best, `Best.tankTurned`, `swirled`,
@@ -1386,7 +1386,7 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   reports as every finish's card shows (`Carded.shown`, never at the solve) and on the first turn of the tank or the
   swirl. A report asked for before the sign-in lands sends nothing and needs no queue: the sign-in's own report reads
   the stored state afresh and sends everything due. It signs with Game Center's entitlement (`Config/*GameCenter.entitlements`,
-  picked with iCloud's and Declared Age Range's), and App Store Connect holds the 16 achievements, their images made by
+  picked with iCloud's and Declared Age Range's), and App Store Connect holds the 17 achievements, their images made by
   `scripts/achievement-art.sh`.
 - **Sync.swift** keeps the bests in step with the player's iCloud key-value store (Jack's call ICLOUD = A, round 16):
   bests, endless's best (`Best.tanks`) and the started flags (`Best.started`) (Jack's calls icloud-endless and
