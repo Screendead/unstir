@@ -30,7 +30,7 @@ and one more the first 25 met without saying: every lens is reached by a twist. 
 `scripts/lens-levels.py pick` drew to `scripts/lens-levels/plan.tsv` and proved at par with `scripts/solve.sh`
 (`scripts/lens-levels/picked.tsv` keeps its measures). `scripts/lens-levels.py table` measures any table's rows.
 
-Depth climbs from 13 at 26 to 36 by 53, nearly twice the first 25's slope, and holds at 33 to 36 from there to 75:
+Depth climbs from 13 at 26 to 36 by 53, nearly twice the first 25's slope, and holds at 33 to 36 from there to 90:
 past that a level is longer, not harder, and the free game's deepest is 26. Levels whose hub is a lens sit at 29 to
 32, as one proof at par on them past that takes the solver twenty minutes and more (a hub lens reaches every twist, and
 the detours the proof must rule out multiply). The rest of the climb is in how hard each
@@ -50,8 +50,10 @@ measures that move:
 | 44–49 Freeze frame | 29–34 | 7.0 | 0.26 | 0.98 | 3.3 | 0.27 | 0.08 | 1.00 | 1.00 |
 | 50–55 Split screen | 30–36 | 7.0 | 0.32 | 1.00 | 4.5 | 0.30 | 0.12 | 1.00 | 1.00 |
 | 56–61 Slow motion | 30–36 | 7.0 | 0.29 | 0.95 | 4.3 | 0.37 | 0.14 | 1.00 | 1.00 |
-| 62–67 Dolly zoom | 31–35 | 7.0 | 0.29 | 0.98 | 4.3 | 0.39 | 0.12 | 1.00 | 1.00 |
-| 68–75 Final cut | 31–36 | 7.0 | 0.30 | 0.94 | 4.6 | 0.41 | 0.21 | 1.00 | 1.00 |
+| 62–67 Dolly zoom | 31–35 | 7.0 | 0.37 | 0.96 | 4.3 | 0.26 | 0.73 | 1.00 | 1.00 |
+| 68–75 Final cut | 31–36 | 7.0 | 0.41 | 0.97 | 4.6 | 0.41 | 0.76 | 1.00 | 1.00 |
+| 76–82 Director's cut | 31–36 | 7.0 | 0.43 | 0.96 | 4.6 | 0.40 | 0.81 | 1.00 | 1.00 |
+| 83–90 Fade out | 29–36 | 7.0 | 0.45 | 0.95 | 4.5 | 0.43 | 0.75 | 1.00 | 1.00 |
 
 Lens share is lens entries over depth; buried, lens entries dealt under a twist that reaches the lens (a broken rim);
 stacked, lenses holding two or more entries, so the zoom shows their sum; faint twists, twists of one step, the least
@@ -76,7 +78,20 @@ deal the same way in two more chapters, Director's cut and Fade out, each on its
 twists, and on 86 and 89 the three twists never reach each other, so a chained deal puts a lens entry between every
 two twists and those two sit at 29 deep.
 
-CHAPTER_TABLE
+Re-dealt from 62, against the deals they replace (`scripts/lens-levels.py summary`; zoom-outs, the share of lens
+entries that zoom out):
+
+| Levels | Lens share | Faint twists | Lens steps of 2 or 3 | Zoom-outs | Right moves a step | Forced steps |
+|---|---|---|---|---|---|---|
+| 62–67, as they were | 0.29 | 0.39 | 0.12 | 0.00 | 1.00 | 1.00 |
+| 62–67, zooming both ways | 0.37 | 0.26 | 0.73 | 0.59 | 1.00 | 1.00 |
+| 68–75, as they were | 0.30 | 0.41 | 0.21 | 0.00 | 1.00 | 1.00 |
+| 68–75, zooming both ways | 0.41 | 0.41 | 0.76 | 0.47 | 1.00 | 1.00 |
+
+62's share, 0.24, is the lowest of the re-dealt, as it teaches with eight entries netting -3 on its four lenses; the
+rest of Dolly zoom sit at 0.34 to 0.44. Every deal is still a chain, one right move at each step, so the hardness
+that moved is in the reading: three lens entries in four now zoom by two steps or three, and none can be read off
+its lens's zoom alone.
 
 ## Table A: lenses on every rod size (`lens-levels-all`)
 
