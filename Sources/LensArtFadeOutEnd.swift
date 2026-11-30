@@ -86,7 +86,8 @@ extension LensArt {
         let at = P(-0.9 + 0.2 * i, -0.72 + 0.22 * j)
         guard abs(p.x - at.x) < 0.058, abs(p.y - at.y) < 0.075, at.y < 0.8, at.y > roofline(at.x) + 0.08 else { return nil }
         let n = Int(i) * 7 + Int(j) * 5 + Int(i) * Int(j) * 3
-        return (at, [0, 1, 0, 2, 1, 0, 0][n % 7])
+        // The detail's bake samples past the glass, where i and n go negative.
+        return (at, [0, 1, 0, 2, 1, 0, 0][(n % 7 + 7) % 7])
     }
 
     /// The roof's line: the tall block on the left, the low one from x 0.26.
