@@ -67,11 +67,13 @@ Claude's items for the launch, each its own later PR; this list records them. Ow
   ships); "runs smoothly on older iPhones" only once `scripts/gpu-bench.sh phone` on Jack's oldest phone shows it;
   "passed App Store review" only once that is verified (see "The Apple Developer account"). Due about 2026-12-11.
 - **The forever pass:** to-do 75. Waits on its price and product id (Jack's calls) and the menu remake landing.
-- **The share landing page.** A static page: the name, one looping clip, the App Store badge once the link exists, a
+- **The share landing page.** Open whether it is wanted at all (Jack, 2026-12-01: "I'm not sure there needs to be a
+  hosted share page?"); if it is, on Cloudflare Pages. A static page: the name, one looping clip, the App Store badge once the link exists, a
   line on the daily. Plus a launch-day branch that sets `Share.url` and `Share.firstDay` from one value, with a pinned
   test that day one numbers correctly (a stored value players' shares rest on). Waits on Jack choosing the host and
   the launch date. M2's tracked App Store link is the same line.
-- **Privacy policy page.** Rendered from `docs/privacy-policy.md` on the same static host. As of 2026-12-01 it is a
+- **Privacy policy page.** Done by Jack (2026-12-01): hosted on his own domain, `POLICY_URL` set. Its record as it
+  stood: rendered from `docs/privacy-policy.md` on the same static host. As of 2026-12-01 it is a
   draft marked "not for publishing yet", hosted nowhere this session could find, with five tokens unfilled:
   `{{DEVELOPER_NAME}}`, `{{CONTACT_ADDRESS}}`, `{{EMAIL_PROVIDER}}`, `{{EMAIL_PROVIDER_COUNTRY}}` and `{{WEB_HOST}}`,
   each filled only at publishing, off the repo (C17 = A); none can be filled from the repo. Its missing legal basis is
@@ -79,8 +81,8 @@ Claude's items for the launch, each its own later PR; this list records them. Ow
 - **Store copy counts.** `docs/store-page.md`, the StoreKit descriptions and every player-facing count. The store page
   still says Lens 25, Escapement 30, Prism 30, where `master` has 90 each and more are being added. Waits on the level
   agents finishing.
-- **iPad prototype**, on its own branch, to Jack as a call with before and after shots; not merged before he
-  decides, as it would reverse F6 (native iPad as the first big update after launch). It strengthens the pitch and
+- **iPad prototype** (Jack, 2026-12-01, "iPad prototype"): build it now, with before and after shots to Jack by
+  mid-December; it ships at launch only if impeccable by 8 January 2027, else as the first update (F6). It strengthens the pitch and
   featuring. Mac stays unpromised: pointer input needs a rethink.
 - **App Store Connect through the API**, once a key exists: create or verify the store metadata from
   `docs/store-page.md`, every in-app purchase including the pass, the TestFlight groups; upload with
@@ -139,30 +141,23 @@ The merges, the store media's retake and Jack's five answers of 2026-11-15 are c
 
 **Open for Jack:**
 
-- Still his own, in order (2026-12-01; the dates are in "Launch: Arcade pitch, then the App Store"). ICO
-  registration is done (Jack, 2026-12-01).
-  1. The account night: confirm the steps no session could verify and finish the rest ("The Apple Developer
-     account" lists each step's state): Xcode sign-in (Xcode, Settings, Accounts); the API key (App Store Connect,
-     Users and Access, Integrations, the `.p8` kept outside the repo); the app record; Declared Age Range on the App ID
-     (developer.apple.com, Certificates, Identifiers and Profiles); the Paid Apps agreement with tax and banking (App
-     Store Connect, Business); the in-app purchases unless the API creates them. Unblocks every upload, the API work
-     and selling.
-  2. The privacy policy: host it, or approve the prepared page and its host; fill the remaining tokens; set
-     `POLICY_URL` and `SUPPORT_ADDRESS` (shell or `Config/Local.xcconfig`, never a tracked file). Unblocks
-     `scripts/archive-ios.sh`'s upload and the store page's policy link.
-  3. The calls, on one Calls page made after this record by the session that builds the pieces: iPad before or
-     after launch; the pass's starting price and product id; whether the pitch names his town (`HANDOFF.private.md`); dropping the
-     pre-order (it would supersede F9's plan that the pre-order waits on Arcade's reply: to confirm); the landing
-     page's host; the launch date inside 18-29 January 2027. Unblocks the pass, the share page, the policy page and
-     the launch-day branch.
-  4. The Arcade form at developer.apple.com/apple-arcade ("Tell us about your game"), with the film and the
+- Still his own, in order (2026-12-01, after his calls page of that day; the dates are in "Launch: Arcade pitch, then
+  the App Store"). Done by his word on that page: ICO registration; the whole account night (membership, Xcode, the
+  API key, the app record, Declared Age Range, Paid Apps with tax and banking, the in-app purchases; details in
+  `HANDOFF.private.md`); the hosted policy and `POLICY_URL` and `SUPPORT_ADDRESS`; the trademark search (nothing found);
+  the GPU bench on his oldest phone (its results are on the Mac, unread); TestFlight's public link, which already
+  exists. Left:
+  1. Listen to the four social clips with sound before any post (`store-media-sound-280/social/`).
+  2. The Arcade form at developer.apple.com/apple-arcade ("Tell us about your game"), with the film and the
      paste-ready text, as soon as both exist, ideally in the first half of December.
-  5. The App Launch featuring nomination in App Store Connect, by Friday 2026-12-18.
-  6. TestFlight's public link, turned on only once the build is good enough for an Apple editor to see.
-  7. A trademark search on "Unstir".
-  8. The search results image replaced in App Store Connect with `store-header-282/search.png` (under "Next").
-  9. On Friday 2027-01-15: Arcade or the App Store. Then a press release inside the window.
-  10. After launch, the pass's price rises at 6 and at 9 packs in total.
+  3. The App Launch featuring nomination in App Store Connect, by Friday 2026-12-18, for the 18-29 January window as a
+     range (no launch date yet: it follows Arcade and featuring, Jack 2026-12-01).
+  4. On Friday 2027-01-15: Arcade or the App Store. Then a press release inside the window.
+  5. After launch, the pass's price rises at 6 and at 9 packs in total.
+- Back to Claude (2026-12-01): the search results image. Jack uploaded `store-header-282/search.png`, and App Store
+  Connect still cuts the tank off. Also: find the API key's `.p8` on the Mac (Jack: "It may be in the keychain";
+  its id is in `HANDOFF.private.md`), read the GPU bench's results there, and answer how TestFlight can inform the
+  pass's price (Jack asked).
 - Answered and closed (2026-11-21): the store media, the clips with sound, the layers in play rendered: moved word
   for word to `docs/history.md`, "Moved from HANDOFF on 2026-12-01".
 
@@ -1056,8 +1051,8 @@ Closed: moved word for word to `docs/history.md`.
     the logic that grants every current and future pack; a store card shown first; store copy; one pinned test that
     the entitlement loads under its stored key and unlocks a pack added after the purchase; then the App Store
     Connect product to add. Its price rises at 6 and at 9 packs in total (Jack triggers them after launch). The packs
-    and Complete keep their prices. Not started. Waits on the starting price and product id (Jack's calls; the
-    candidates are in `HANDOFF.private.md`) and the menu remake landing. Its strongest evidence for a higher start is
+    and Complete keep their prices. Not started. Its product id is `com.screendead.Unstir.everypack` (Jack, 2026-12-01); its price is set in
+    early January from TestFlight (candidates in `HANDOFF.private.md`). Waits on the menu remake landing. Its strongest evidence for a higher start is
     Complete's conversion on TestFlight (`docs/testflight.md`).
 76. Later packs (Jack, 2026-11-30): 6 to 12 over at least two years of support. Each gets a "New Content" featuring
     nomination at least 3 weeks before it ships, and the Texas notice ("The Apple Developer account"). Owner Claude,
@@ -1126,14 +1121,8 @@ TestFlight is ready, not earlier; that gives the first year the most selling tim
   `ASC_ISSUER_ID`); create the app record; give the App ID the Declared Age Range capability; accept the Paid Apps
   agreement with tax and banking; add the four in-app purchases; then the first archive and upload
   (`scripts/archive-ios.sh`), which needs `SUPPORT_ADDRESS` set.
-  State, 2026-12-01: Jack said on 2026-11-30 that the build has already passed App Store review; the membership's
-  state is in `HANDOFF.private.md`. No step could be verified from the cloud session that recorded this: it had no
-  `HANDOFF.private.md`, no API key (`ASC_KEY_PATH`, `ASC_KEY_ID`, `ASC_ISSUER_ID` unset), no `Config/Local.xcconfig`
-  and no archive or upload log, and the Mac was not reachable. So each step stays unverified until Jack confirms it
-  or a session with the key reads App Store Connect: membership; Xcode sign-in; the API key; the app record;
-  Declared Age Range on the App ID; Paid Apps with tax and banking; the in-app purchases (four, the pass to come);
-  the first archive and upload. A build that passed review implies the membership, a sign-in, the app record and an
-  upload, but nothing here shows which build or how it was signed.
+  State, 2026-12-01: every step is done, by Jack's word on his calls page that day; the build that passed review
+  is version 1.0, build 20261118.2202. Details in `HANDOFF.private.md`.
 - Declared Age Range's entitlement: `AGE_RANGE=YES` signs it in and `scripts/archive-ios.sh` sets it (2026-11-12).
   Still owed: the first signed archive shows the App ID takes it (the script refuses to export one without it); then
   make `AGE_RANGE` default to YES for phone builds too, without asking (Jack, 2026-11-15).
