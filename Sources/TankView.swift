@@ -723,7 +723,8 @@ struct LevelView: View {
         return Text(notice ?? (demoing ? toSkip : shown == nil ? game.counts ? game.caption : practice : opening)) // loc: verbatim localized here, by Game and by say
             .font(page.caption).opacity(captionOpacity)
             .multilineTextAlignment(.center)
-            .frame(maxWidth: .infinity, minHeight: Self.captionLines(paper: page.paper, type: playType), alignment: .top)
+            .frame(maxWidth: .infinity, minHeight: Self.captionLines(paper: page.paper, type: playType, lines: layout.captionLines),
+                   alignment: .top)
             .padding(.top, 14)
             .accessibilityHidden(showResult || ending)
             .modifier(SkipButton(on: demoing || shown != nil) { skip() })
@@ -758,9 +759,10 @@ struct LevelView: View {
 
     private var playType: DynamicTypeSize { min(typeSize, PlayLayout.typeCap) }
 
-    /// The caption's room: two lines of the note at `type`, in the paper's serif or the label role.
-    nonisolated static func captionLines(paper: Bool, type: DynamicTypeSize) -> CGFloat {
-        2 * TypeRole.label.line(at: type, design: paper ? .serif : .monospaced).height
+    /// The caption's room: `lines` of the note at `type` (`PlayLayout.captionLines`, two but in the split), in the
+    /// paper's serif or the label role.
+    nonisolated static func captionLines(paper: Bool, type: DynamicTypeSize, lines: Int = 2) -> CGFloat {
+        CGFloat(lines) * TypeRole.label.line(at: type, design: paper ? .serif : .monospaced).height
     }
 
     /// Only where colour can't carry the read, so for everyone else the read stays by colour.

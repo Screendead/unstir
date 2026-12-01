@@ -217,16 +217,24 @@ final class PlayLayoutTests: XCTestCase {
         }
     }
 
-    @MainActor func testEveryCaptionFitsTwoLinesInTheSplitsChromeHalf() {
-        // The caption holds two lines at the open Duo's trailing half: the note, or what stands in for it.
-        let width = layout(window: open.window, insets: open.insets).chromePane.width
+    @MainActor func testEveryCaptionFitsItsLinesInTheSplitsChromeHalf() {
+        // The note, or what stands in for it, fits the room the caption keeps in the open Duo's trailing half, open or
+        // folded like a book (the narrower, 350 pt): two lines at the default size, and at the type cap the three the
+        // split keeps, where about 28 characters a line wraps the longest notes (plughole 01's) to a third.
         XCTAssertEqual(TypeRole.label.points(at: .large), 15, "the label role")
-        for type in [DynamicTypeSize.large, .xxxLarge] {
-            captions(fit: width, type: type)
+        XCTAssertEqual(layout(window: se.window, insets: se.insets).captionLines, 2, "the column's two, as its reserve counts")
+        for fold in [nil, book] as [CGRect?] {
+            let l = layout(window: open.window, insets: open.insets, fold: fold)
+            XCTAssertEqual(l.kind, .split)
+            XCTAssertEqual(l.captionLines, 3)
+            XCTAssertEqual(l.chromePane.width, fold == nil ? 359.5 : 350, accuracy: 0.001)
+            captions(fit: l.chromePane.width, type: .large, lines: 2)
+            captions(fit: l.chromePane.width, type: PlayLayout.typeCap, lines: l.captionLines)
         }
     }
 
-    @MainActor private func captions(fit width: CGFloat, type: DynamicTypeSize, file: StaticString = #filePath, line: UInt = #line) {
+    @MainActor private func captions(fit width: CGFloat, type: DynamicTypeSize, lines most: Int,
+                                     file: StaticString = #filePath, line: UInt = #line) {
         let size = TypeRole.label.points(at: type)
         let mono = UIFont.monospacedSystemFont(ofSize: size, weight: .regular)
         let serif = UIFont.systemFont(ofSize: size).fontDescriptor.withDesign(.serif).map { UIFont(descriptor: $0, size: size) }!
@@ -237,17 +245,17 @@ final class PlayLayoutTests: XCTestCase {
         }
         let levels = Tier.allCases.flatMap(\.levels) + Pack.allCases.flatMap(\.levels) + [Level.daily(Self.plainDay), Level.daily(Self.frostDay), Level.endless(Run(seed: 7))]
         for level in levels {
-            XCTAssertLessThanOrEqual(lines(level.note, level.page.paper ? serif : mono), 2, "\(level.id) at \(type)", file: file, line: line)
+            XCTAssertLessThanOrEqual(lines(level.note, level.page.paper ? serif : mono), most, "\(level.id) at \(type)", file: file, line: line)
         }
         for text in [LevelView.refills,
                      "watch the stir \u{00B7} tap to skip", "the tank is full: undo or reset"] {
-            XCTAssertLessThanOrEqual(lines(text, mono), 2, "\(text) at \(type)", file: file, line: line)
+            XCTAssertLessThanOrEqual(lines(text, mono), most, "\(text) at \(type)", file: file, line: line)
         }
         for bank in [0, 1] {
             let words = Game(level: Level.escapement[1], bank: (undos: bank, refilled: nil), storesProgress: false).deadTickWords
-            XCTAssertLessThanOrEqual(lines(words, serif), 2, "\(words) at \(type)", file: file, line: line)
+            XCTAssertLessThanOrEqual(lines(words, serif), most, "\(words) at \(type)", file: file, line: line)
         }
-        XCTAssertLessThanOrEqual(lines(LevelView.demoWait, serif), 2, "\(LevelView.demoWait) at \(type)", file: file, line: line)
+        XCTAssertLessThanOrEqual(lines(LevelView.demoWait, serif), most, "\(LevelView.demoWait) at \(type)", file: file, line: line)
     }
 
     /// Lays `content` out in a window of `size` with `insets` as its safe area, as `UNSTIR_FRAME` does, for `seconds`.
