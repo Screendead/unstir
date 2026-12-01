@@ -1558,8 +1558,9 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   the menu opens centred on its row the same way (`PackCard.focus`), but a gate's card opens on buying
   (`arrived`), and `UNSTIR_CARDSCROLL` on the list: arrived first, then scrolled, then the row.
 - **RingsModel.swift, RingsArt.swift, RingsView.swift, RingsMenu.swift, RingsTour.swift** are the rings, the menu's
-  new look (Jack, 2026-11-27: "A, sun in the ring"), behind `UNSTIR_MENU=rings` until Jack signs them off; `MenuView`
-  stays the default, and stays the menu beside play on a wide window. `docs/rings.md` holds the design, the speed rule
+  new look (Jack, 2026-11-27: "A, sun in the ring"), the menu of every plain launch since Jack signed them off
+  (2026-12-01); `MenuView` stays the menu beside play on a wide window and of harnessed launches without
+  `UNSTIR_MENU=rings`, as the shots and films were drawn on it. `docs/rings.md` holds the design, the speed rule
   as built, the flags and what is left. In short: `RingsModel` reads what the menu shows once on the main actor, by the
   old menu's rules (the daily, and the archive's ring above the tiers and endless's below, by `MenuView.lead`; the
   archive's lock by `Archive.open`; endless's new run armed by `ResetArm`; the covers by `PackDock.shown` and `Offer.shelf`, only packs that

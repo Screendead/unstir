@@ -2,10 +2,10 @@
 
 import SwiftUI
 
-/// Whether the rings are the menu (docs/rings.md), until Jack signs them off as the default. A launch with
-/// UNSTIR_MENU=rings stores it and one with any other UNSTIR_MENU clears it, so the phone's home screen keeps
-/// opening it; a harnessed launch without the variable clears it too, as it does the developer unlock, and so does
-/// the test host. A probe: Debug holds it, and a Release build only with PROBES=YES.
+/// Whether the rings are the menu (docs/rings.md). They are, for every plain launch and in every build (Jack,
+/// 2026-12-01). Debug and PROBES builds keep a switch: a launch with UNSTIR_MENU=list stores the list as the menu and
+/// one with UNSTIR_MENU=rings the rings, so the phone's home screen keeps opening it. A harnessed launch without the
+/// variable stores the list, as the shots and films were drawn on it, and so does the test host.
 enum RingsFlag {
     static let key = "menu.rings"
 
@@ -14,16 +14,16 @@ enum RingsFlag {
 
     static var on: Bool {
         #if PROBES || DEBUG
-        UserDefaults.standard.bool(forKey: key)
+        UserDefaults.standard.object(forKey: key) as? Bool ?? true
         #else
-        false
+        true
         #endif
     }
 
     static func read(_ env: [String: String], harnessed: Bool) {
         #if PROBES || DEBUG
         if let menu = env["UNSTIR_MENU"] {
-            UserDefaults.standard.set(menu == "rings", forKey: key)
+            UserDefaults.standard.set(menu != "list", forKey: key)
         } else if harnessed || env["XCTestConfigurationFilePath"] != nil {
             UserDefaults.standard.set(false, forKey: key)
         }

@@ -2,7 +2,8 @@
 
 The menu Jack picked on 2026-11-27, after dropping the side-on shelf: "no look just restart from the ground up.
 including the design", then of three new designs "i like the rings design so far", then of two looks "A, sun in the
-ring". It is built behind a launch flag; the list (`MenuView`) stays the default until Jack signs the rings off.
+ring". Jack signed them off on 2026-12-01 ("Make the rings the menu"): they are the menu of every plain launch, in
+every build; the list (`MenuView`) is kept for the wide window beside play and for harnessed launches.
 
 The mock-up is the source of truth for the look: `design/negative-space/world/rings-outrun.js` on the branch
 `design/menu-rings`, look `a` (`world/rings-sun/index.html`). Geometry, colours and type here are taken from it.
@@ -29,9 +30,8 @@ The mock-up is the source of truth for the look: `design/negative-space/world/ri
   callback, and a pose for a shot is silent. Both are ordinary effects, decoded with the rest at launch.
 - **Taps.** A tap on the middle, or on the bead it names, opens that level at once. A tap on any other bead names
   it in the middle, with its best and par and "tap again to play" (or what opens it, "solve 08 to open"), and a
-  second tap, or one on the middle, plays it. A tap anywhere else lets it go. This is the mock's, and it is built so
-  for now. Jack's earlier rule was that a tap on a level opens it at once; which holds is his call, not yet made. The
-  other way is one line: `RingsView.act`'s `.bead(i)` case opens `ring.spots[i]` without naming it first.
+  second tap, or one on the middle, plays it. A tap anywhere else lets it go. This is the mock's, and Jack's call
+  (a ring's other beads are named first, then played) over his earlier rule that a tap on a level opens it at once.
 - **The chevrons** step a ring as a swipe does: a tap on one, or on the name beyond it (a target 120 by 44 points
   round both, `RingsView.stepTarget`), glides the pager to the next ring or the one before through `go(to:)`, the
   tour's path, with the same sound and frame rate, from the ring the pager is bound for, so a second tap mid-glide
@@ -154,9 +154,10 @@ at rest.
 
 All four are probes: a Debug build reads them, and a Release build only with `PROBES=YES`.
 
-- `UNSTIR_MENU=rings` makes the rings the menu and stores it (`menu.rings`), so the phone's home screen keeps
-  opening them; any other value clears it, as does a harnessed launch without the variable and the test host. It
-  leaves the launch a plain one, as `UNSTIR_UNLOCK` does. `scripts/run-ios.sh` passes it on.
+- `UNSTIR_MENU=list` makes the list the menu and stores it (`menu.rings` false), so the phone's home screen keeps
+  opening it; `UNSTIR_MENU=rings` stores the rings again. Unset, the rings are the menu, but a harnessed launch
+  without the variable stores the list, as the shots and films were drawn on it, and so does the test host. It leaves
+  the launch a plain one, as `UNSTIR_UNLOCK` does. `scripts/run-ios.sh` passes it on.
 - `UNSTIR_RINGSTOUR=swipe|open|reopen|pick|speak|renew|rest` moves the menu with no finger, once a launch, three seconds after its art
   is in: `swipe` glides down through every ring and back by the scroll view's own animation; `open` taps the
   middle, so its level opens; `reopen` opens the middle's level, leaves it, opens it again, then the last tier's first level, three seconds in each
