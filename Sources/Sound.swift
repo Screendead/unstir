@@ -138,6 +138,11 @@ final class Sound: @unchecked Sendable {
         case ratchet
         /// The nth heal since the level opened or was reset.
         case heal(Int)
+        /// The rings' swipe to a deeper ring, falling, and back to a shallower one, rising (Jack, 2026-11-28).
+        case deeper, shallower
+        /// The rings' tap on a bead or button, a level opening and a locked bead, on the swipes' patch and in the bed's
+        /// key (Jack, 2026-11-30); a level's own taps keep `tap` and `seized`.
+        case ringTap, ringOpen, ringLocked
     }
 
     /// The file an effect plays: the `n`th of a tap's or a tick's four, in turn, so quick ones don't ring alike.
@@ -153,6 +158,11 @@ final class Sound: @unchecked Sendable {
         case .undo: "undo"
         case .reset: "reset"
         case .tier: "switch"
+        case .deeper: "swipe-down"
+        case .shallower: "swipe-up"
+        case .ringTap: "ring-tap"
+        case .ringOpen: "ring-open"
+        case .ringLocked: "ring-locked"
         case .heal(let n): "heal-\(((n - 1) % 6 + 6) % 6 + 1)"
         }
     }
