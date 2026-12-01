@@ -156,8 +156,10 @@ The merges, the store media's retake and Jack's five answers of 2026-11-15 are c
   5. After launch, the pass's price rises at 6 and at 9 packs in total.
 - Back to Claude (2026-12-01): the search results image. Jack uploaded `store-header-282/search.png`, and App Store
   Connect still cuts the tank off. The file is right for the crop #278 measured (the glass whole and centred in the
-  file's top 67.7%), so App Store Connect now shows it some other way, or still holds the old file: waits on a
-  screenshot of what it shows now (asked 2026-12-01). Also: answer how TestFlight can inform the pass's price (Jack
+  file's top 67.7%), and Jack's Device Preview screenshots (2026-12-01, English (U.K.)) show the old one: the glass
+  about 990 px across, centred 0.72 down a 2.17:1 card with its rim on the card's foot, as #272's file sits; the new
+  file's 860 px glass sits centred. So the upload hasn't reached that slot (another localization, or not saved): Jack
+  uploads `store-header-282/search.png` again to the English (U.K.) Search Results image and saves. Also: answer how TestFlight can inform the pass's price (Jack
   asked). Done 2026-12-01: the `.p8` was gone, so Jack made a new API key (`HANDOFF.private.md`); the GPU bench's
   results are read (to-do 60).
 - Answered and closed (2026-11-21): the store media, the clips with sound, the layers in play rendered: moved word
