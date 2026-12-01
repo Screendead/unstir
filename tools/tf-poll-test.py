@@ -101,7 +101,7 @@ def check_poll(scratch, key):
     assert "groupBy=betaTesters" in seen[0][0] and "period=P365D" in seen[0][0], seen[0][0]
     assert all(auth.startswith("Bearer ") and auth.count(".") == 2 for _, auth in seen)
     rows = tf.load(path)
-    assert sorted(r["tester"] for r in rows) == sorted(d["dimensions"]["betaTesters"]["data"]
+    assert sorted(r["tester"] for r in rows) == sorted(tf.tester_id(d["dimensions"]["betaTesters"]["data"])
                                                        for d in sample["data"]), rows
     assert sum(int(r["sessions"]) for r in rows) == 9, rows
     assert {r["data_points"] for r in rows} == {"1"}, rows
@@ -129,7 +129,7 @@ def page(sessions, points=1):
     data = []
     for tester, total in sessions.items():
         shares = [total // points + (1 if i < total % points else 0) for i in range(points)]
-        data.append({"dimensions": {"betaTesters": {"data": tester}},
+        data.append({"dimensions": {"betaTesters": {"data": {"type": "betaTesters", "id": tester}}},
                      "dataPoints": [{"start": f"2026-01-{i + 1:02}T00:00:00Z", "end": f"2026-01-{i + 2:02}T00:00:00Z",
                                      "values": {"sessionCount": n, "crashCount": 0, "feedbackCount": 0}}
                                     for i, n in enumerate(shares)]})
