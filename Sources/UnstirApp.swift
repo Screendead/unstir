@@ -160,25 +160,15 @@ struct Harness {
     /// swipe played a second in by a drawn fingertip and let go.
     let backSwipe: Double?
     let backSwipeRun: Bool
-    /// UNSTIR_LOCKTAP=L8: on the menu, that locked row held as a tap leaves it, saying what opens it.
-    let lockTap: String?
     /// UNSTIR_PICK=L12: a second and a half in, that level (a tier's or a pack's, by id) picked as its row in the menu
-    /// picks it; beside play, the playing level leaves for it. The harness's other flags carry over to it.
-    /// UNSTIR_PICK=archive opens the archive then, as its row does.
+    /// picks it. The harness's other flags carry over to it.
     let pick: Level?
-    let pickArchive: Bool
     /// UNSTIR_FRESH=1: the launch takes a plain launch's first screen as a fresh install would, into plughole 01, and
     /// stores nothing of it.
     let fresh: Bool
     /// UNSTIR_TIER=whirlpool: the tier the menu opens on, locked or not, plughole when unset. Nil on a launch without
     /// the harness, which opens on the stored tier.
     let menuTier: Tier?
-    /// UNSTIR_TIERDEMO: the menu switches tiers on a timer, through the calls a finger makes.
-    let tierDemo: Bool
-    /// UNSTIR_TIERSPIN=angle[:fade]: the menu's list held mid-twist.
-    let tierSpin: (spin: Double, fade: Double)?
-    /// UNSTIR_ARCHIVE=1: the menu opens with the archive's calendar up.
-    let archive: Bool
     /// UNSTIR_SETTINGS=1: the menu opens with the gear's sheet up. UNSTIR_CONSENT is read by `Analytics.configure`.
     let settings: Bool
     /// UNSTIR_MUSIC=0, UNSTIR_SOUNDS=0, UNSTIR_HAPTICS=0 and UNSTIR_SUPPORTER=0: the sheet's switches off, with
@@ -236,8 +226,6 @@ struct Harness {
     let card: Offer?
     /// UNSTIR_CARDLEVELS=n: in Debug, the card lists n placeholder levels while its pack has none.
     let cardLevels: Int
-    /// UNSTIR_SHELFDEMO=1: the menu opens Lens's card from the dock and closes it, through the calls a finger makes.
-    let shelfDemo: Bool
     /// UNSTIR_CARDSCROLL=1: with UNSTIR_CARD, the card opens scrolled to its list of levels.
     let cardScroll: Bool
     /// UNSTIR_LANDS=s: with UNSTIR_CARD and the store's states set, the card's product is bought s seconds in.
@@ -264,8 +252,8 @@ struct Harness {
         // UNSTIR_UNLOCK on its own is for the phone: =1 stores the developer unlock, =0 clears it, and the launch is
         // otherwise a plain one. Alongside any other UNSTIR_ variable, unset clears it too, so no shot leaves the next
         // one unlocked. UNSTIR_ANALYTICS and UNSTIR_TAPS are for the phone too, and leave the launch a plain one.
-        // UNSTIR_MENU and UNSTIR_RINGSTOUR (`RingsFlag`) are too.
-        let harnessed = env.keys.contains { $0.hasPrefix("UNSTIR_") && !(["UNSTIR_UNLOCK", "UNSTIR_ANALYTICS", "UNSTIR_TAPS"] + RingsFlag.phone).contains($0) }
+        // UNSTIR_RINGSTOUR is too.
+        let harnessed = env.keys.contains { $0.hasPrefix("UNSTIR_") && !["UNSTIR_UNLOCK", "UNSTIR_ANALYTICS", "UNSTIR_TAPS", "UNSTIR_RINGSTOUR"].contains($0) }
         self.harnessed = harnessed
         if harnessed || env["UNSTIR_UNLOCK"] != nil { Best.unlocked = env["UNSTIR_UNLOCK"] == "1" }
         menuTier = harnessed ? tier : nil
@@ -292,11 +280,7 @@ struct Harness {
             Best.seeModes(store: false)
         }
         fresh = env["UNSTIR_FRESH"] == "1"
-        tierDemo = env["UNSTIR_TIERDEMO"] == "1"
-        let spin = env["UNSTIR_TIERSPIN"]?.split(separator: ":").compactMap { Double($0) } ?? []
-        tierSpin = spin.first.map { ($0, spin.count > 1 ? spin[1] : 0) }
         settings = env["UNSTIR_SETTINGS"] == "1"
-        archive = env["UNSTIR_ARCHIVE"] == "1"
         // UNSTIR_ARCHIVED=1:c,3:0,6:2,9:t: the daily that many days before today kept a best from the archive, clean,
         // that many over par, or only tried, for this launch only.
         for part in env["UNSTIR_ARCHIVED"]?.split(separator: ",") ?? [] {
@@ -329,8 +313,6 @@ struct Harness {
         wind = env["UNSTIR_WIND"].flatMap(Double.init).map { min(max($0, 0), 1) }
         tickAt = env["UNSTIR_TICKAT"].flatMap(Double.init)
         tour = env["UNSTIR_TOUR"] == "1"
-        lockTap = env["UNSTIR_LOCKTAP"]
-        pickArchive = env["UNSTIR_PICK"] == "archive"
         pick = env["UNSTIR_PICK"].flatMap { id in (Tier.allCases.flatMap(\.levels) + Pack.allCases.flatMap(\.levels)).first { $0.id == id } }
         exit = env["UNSTIR_EXIT"].flatMap { ["left", "solved", "up", "swipe"].contains($0) ? $0 : nil }
         backSwipe = env["UNSTIR_BACKSWIPE"].flatMap(Double.init).map { min(max($0, 0), 1) }
@@ -378,8 +360,7 @@ struct Harness {
         default: tier.levels[n - 1]
         }
         // UNSTIR_PACK=lens: that pack's level UNSTIR_LEVEL, a placeholder past the levels it has in Debug. Release opens
-        // only a sold pack's own levels, for shots of the build players get (the iPhone Duo's open screen shows the
-        // menu beside play); its harness owns no pack (`Pack.access`).
+        // only a sold pack's own levels, for shots of the build players get; its harness owns no pack (`Pack.access`).
         if let pack = env["UNSTIR_PACK"].flatMap(Pack.init(rawValue:)), Pack.sold().contains(pack) {
             let number = max(Int(env["UNSTIR_LEVEL"] ?? "") ?? 1, 1)
             if pack.levels.indices.contains(number - 1) {
@@ -499,7 +480,6 @@ struct Harness {
         promoted = env["UNSTIR_PROMOTED"].flatMap(Offer.init(name:))
         promo = env["UNSTIR_PROMO"].flatMap(Offer.init(name:))
         cardLevels = env["UNSTIR_CARDLEVELS"].flatMap(Int.init).map { min(max($0, 0), 30) } ?? 0
-        shelfDemo = env["UNSTIR_SHELFDEMO"] == "1"
         typeSize = env["UNSTIR_TYPESIZE"].flatMap { s in DynamicTypeSize.allCases.first { "\($0)" == s } }
         mute = (harnessed || env.keys.contains { $0.hasPrefix("XCTest") }) && env["UNSTIR_SOUND"] != "1"
     }
@@ -643,32 +623,14 @@ struct RootView: View {
     @State private var look: Tier?
     /// The menu's settings sheet; UNSTIR_SETTINGS=1 opens with it up.
     @State private var settings: Bool
-    /// The archive's calendar over the menu, kept while a past daily is played from it so leaving returns there.
-    @State private var archive: Bool
-    /// The row the next menu, or the pack's card over it, centres on (`MenuView.focus`).
+    /// The bead the next menu, or the pack's card over it, centres on.
     @State private var focus: Level?
     /// The level's saved try, replayed as it opens (Jack's call C2, round 13).
     @State private var resumed: Game?
     /// The menu is drawn under the level while a back swipe slides it off (Jack's call C19, round 13).
     @State private var peeking = false
-    /// The window splits, as the open Duo held like a book does: a level plays beside the menu, the tank and the level's
-    /// chrome in the leading half and the menu in the trailing half (Jack's calls D-layout = 3, DUOMENU = B and
-    /// s5-chrome = B, round 16).
-    @State private var wide = false
-    /// The trailing half as the playing level lays it out, the menu's beside it, in `Self.space`.
-    @State private var slot: CGRect?
-    /// The level whose result or lost card covers the menu beside it.
-    @State private var covering: String?
-    /// A level picked beside play, which the playing level leaves for through its own way out, saving its try, and
-    /// whether the harness carries over to it.
-    @State private var switching: Level?
-    @State private var keeping = false
-    /// Bumped by every level opened, left or finished, so a menu that stays up beside play reads afresh.
+    /// Bumped by every level opened, left or finished, so the menu reads its beads afresh.
     @State private var revision = 0
-    /// The card or the archive a level beside play was opened from, which would cover the list following the level: put
-    /// away while it plays, and back as it leaves, as on a phone they wait under the level.
-    @State private var parked: (card: Offer?, archive: Bool)?
-    @Environment(\.harnessFold) private var harnessFold
     /// Kept apart from `harness`, which a first move to another screen drops.
     private let harnessed: Bool
     /// The harness's one save, so a plain launch's left on the simulator never reaches a shot.
@@ -678,14 +640,10 @@ struct RootView: View {
     @Environment(\.scenePhase) private var phase
     @Environment(\.requestReview) private var requestReview
     private let mute: Bool
-    /// The rings are the menu (`RingsFlag`), read once at launch.
-    private let rings: Bool
 
     init() {
         let env = ProcessInfo.processInfo.environment
         let h = Harness(env)
-        RingsFlag.read(env, harnessed: h.harnessed)
-        rings = RingsFlag.on
         harnessed = h.harnessed
         harnessSave = h.resume
         Marks.stored = !h.harnessed
@@ -726,7 +684,6 @@ struct RootView: View {
         // A plain launch's level has no harness, so it stores what it plays.
         _harness = State(initialValue: welcoming ? nil : h)
         _settings = State(initialValue: welcome == nil && menu && h.settings)
-        _archive = State(initialValue: welcome == nil && (h.archive || h.level.archived && !menu))
         mute = h.mute
         // Triptych I's card opens, as from the dock, only while it is on offer, or as an owner's home.
         let card = h.card.flatMap { $0 != .complete || Store.shared.offersComplete || Store.shared.state(.complete) == .owned ? $0 : nil }
@@ -737,15 +694,12 @@ struct RootView: View {
         _typeSize = State(initialValue: h.typeSize)
     }
 
-    /// Where the menu and a level beside it measure from.
+    /// Where the menu and the level measure from.
     static let space = "root"
-
-    /// A level plays beside the menu.
-    private var beside: Bool { wide && level != nil }
 
     /// The menu is up with nothing over it: a card, the consent question, the settings sheet.
     private var calm: Bool {
-        level == nil && card == nil && !archive && !settings && !(Analytics.shared.asks && Analytics.shared.consent == .undecided)
+        level == nil && card == nil && !settings && !(Analytics.shared.asks && Analytics.shared.consent == .undecided)
     }
 
     var body: some View {
@@ -759,10 +713,8 @@ struct RootView: View {
                 PromoArt(offer: offer)
             } else {
                 // First, so the menu a back swipe uncovers is the one that stays up once the level has gone. Under the
-                // level it opens as leaving would open it, not on the harness's tier. Beside play it stays up, over the
-                // level, whose ground it leaves uncovered.
-                if rings, !wide, level == nil || peeking {
-                    // The list stays the menu beside play, until the rings have a layout for it.
+                // level it opens as leaving would open it, not on the harness's tier.
+                if level == nil || peeking {
                     RingsMenu(start: level == nil ? harness?.menuTier ?? look : nil, focus: focus, settings: $settings, card: $card,
                               clock: harness?.clock, day: harness?.day, placeholders: placeholders,
                               cardScroll: harness?.cardScroll ?? false, arrived: arrived, revision: revision,
@@ -772,63 +724,27 @@ struct RootView: View {
                     .allowsHitTesting(level == nil)
                     .accessibilityHidden(level != nil)
                     .transition(level == nil ? dip : .identity)
-                } else if level == nil || peeking || beside {
-                    MenuView(start: level == nil ? harness?.menuTier ?? look : nil, demo: harness?.tierDemo ?? false,
-                             frozen: harness?.tierSpin, settings: $settings, card: $card, archive: $archive, clock: harness?.clock, day: harness?.day,
-                             placeholders: placeholders, shelfDemo: harness?.shelfDemo ?? false,
-                             cardScroll: harness?.cardScroll ?? false, focus: focus, held: harness?.lockTap, arrived: arrived,
-                             run: Self.save("endless", harnessed: harnessed, harnessSave), peeking: level != nil && !beside,
-                             playing: beside ? level : nil, slot: slot, revision: revision,
-                             covered: beside && covering == level?.id) {
-                        show($0)
-                    }
-                    .allowsHitTesting(level == nil || beside)
-                    .accessibilityHidden(level != nil && !beside)
-                    .transition(level == nil ? dip : wide ? .opacity : .identity)
-                    .zIndex(beside ? 1 : 0)
                 }
                 if let level {
                     LevelView(level: level, harness: harness, resumed: resumed, storesResume: !harnessed,
                               onExit: { show(nil, solved: $0) },
-                              // Never through a switch beside the menu: the level is finished, so it sends no quit.
                               onNext: { proceed($0) },
                               onLook: { show(nil, look: $0) },
                               onOffer: { pack in
                                   card = .pack(pack)
-                                  // Beside the menu the card opens over the trailing half, the level under it.
-                                  if !beside { show(nil, solved: true) }
+                                  show(nil, solved: true)
                               },
                               onPeek: { solved in
                                   if let solved { focus = level.focus(solved: solved) }
                                   peeking = solved != nil
                               },
-                              besideMenu: wide, switching: switching,
-                              onSwitch: { next in
-                                  switching = nil
-                                  proceed(next, keep: keeping)
-                              },
-                              onMenu: { slot = $0 },
-                              onFinish: { revision += 1 },
-                              // Keyed by the level, so a level leaving after the next has shown its card never uncovers it.
-                              onCover: { covers in
-                                  if covers { covering = level.id } else if covering == level.id { covering = nil }
-                              })
+                              onFinish: { revision += 1 })
                         .id(level)
                         .transition(dip)
-                        // Heard before the menu beside it.
-                        .accessibilitySortPriority(beside ? 1 : 0)
                 }
             }
         }
         .coordinateSpace(.named(Self.space))
-        .onGeometryChange(for: Bool.self) {
-            MenuLayout.of(size: $0.size, insets: $0.safeAreaInsets, fold: PlayLayout.fold($0, harness: harnessFold)).splits
-        } action: { new in
-            // The phone opened mid-level: a card or the archive left under the level would cover the list beside it, so
-            // it goes, before the menu is drawn there, until the level leaves, as on a phone it waits under the level.
-            if new, level != nil, card != nil || archive { park() }
-            wide = new
-        }
         .background(Color.black)
         .buttonStyle(Sounding())
         .modifier(TypeSize(size: typeSize))
@@ -869,20 +785,6 @@ struct RootView: View {
             Sound.shared.bed(level?.bed ?? .menu)
             Sound.shared.layer(level?.layer)
             if level != nil { GameCenter.shared.signIn() }
-        }
-        // Closed again mid-level, a card or the archive parked as the phone opened waits under the level, as on a phone,
-        // if it opened that level. The slot goes with the menu beside play, so a later one waits for the level's own.
-        .onChange(of: beside) {
-            if !beside {
-                slot = nil
-                if let p = parked, let level {
-                    if Self.returns(to: p, from: level) {
-                        card = p.card
-                        archive = p.archive
-                    }
-                    parked = nil
-                }
-            }
         }
         .task {
             Log.write(UnstirApp.device)
@@ -930,9 +832,8 @@ struct RootView: View {
             show(nil)
         }
         .task {
-            guard harness?.pick != nil || harness?.pickArchive == true,
-                  (try? await Task.sleep(for: .seconds(1.5))) != nil else { return }
-            if let next = harness?.pick { show(next, keep: true) } else { withAnimation(.snappy(duration: 0.42)) { archive = true } }
+            guard let next = harness?.pick, (try? await Task.sleep(for: .seconds(1.5))) != nil else { return }
+            show(next, keep: true)
         }
         .task {
             // The swipe's leaves through the level's own commit.
@@ -973,14 +874,6 @@ struct RootView: View {
         return harnessed || welcomed || best(first.id) != nil || started(first.id) ? nil : first
     }
 
-    /// A card or the archive put away while a level beside the menu played comes back as `level` leaves only if it
-    /// opened that level, whose way out leads back to it, as on a phone.
-    static func returns(to parked: (card: Offer?, archive: Bool), from level: Level) -> Bool {
-        if parked.archive { return level.archived }
-        guard let pack = level.pack, let card = parked.card else { return false }
-        return card == .pack(pack) || card == .complete && Pack.bundled.contains(pack)
-    }
-
     /// The daily's and endless's rows are marked new until either first opens.
     static func seesModes(_ next: Level?, opens: Bool) -> Bool {
         guard let next, opens else { return false }
@@ -991,57 +884,7 @@ struct RootView: View {
     /// `look`: the tier the menu opens on in place of the stored one, locked or not. `solved`: the level left is.
     private func show(_ next: Level?, keep: Bool = false, look: Tier? = nil, solved: Bool = false) {
         if next != nil { OpenProbe.picked() }
-        // Beside play, another level leaves the playing one through its own way out, which saves its try and lets go of
-        // a finger, and then opens; the playing level itself opens nothing.
-        if beside, let next, let level {
-            switch Self.besidePick(next, playing: level, gated: Store.shared.card(for: next) != nil,
-                                   opens: Store.shared.opens(next)) {
-            case .same:
-                // Its own card's play: the card goes, to come back as the level leaves.
-                if card != nil || archive { park() }
-            case .stays:
-                // Just after launch the store may not yet have read what the player owns: decided again once it has.
-                if Store.shared.ready {
-                    open(next, keep: keep, look: nil, solved: false)
-                } else {
-                    Task {
-                        await Store.shared.settled()
-                        show(next, keep: keep)
-                    }
-                }
-            case .switches:
-                if switching == nil {
-                    keeping = keep
-                    switching = next
-                }
-            }
-            return
-        }
         proceed(next, keep: keep, look: look, solved: solved)
-    }
-
-    /// What a level picked beside play does there, decided before the playing level leaves, so one that won't open
-    /// leaves it untouched.
-    enum BesidePick: Equatable {
-        /// The playing level's own: it opens nothing.
-        case same
-        /// A gate's card opens over the trailing half, or nothing does, and the playing level stays in the tank.
-        case stays
-        /// The playing level leaves through its own way out, its try saved and a finger let go, and this one opens.
-        case switches
-    }
-
-    nonisolated static func besidePick(_ next: Level, playing: Level, gated: Bool, opens: Bool) -> BesidePick {
-        if next == playing { return .same }
-        return gated || !opens ? .stays : .switches
-    }
-
-    /// The card or the archive goes while a level beside the menu plays, as it would cover the list following the level,
-    /// to come back as that level leaves.
-    private func park() {
-        parked = (card, archive)
-        card = nil
-        archive = false
     }
 
     private func proceed(_ next: Level?, keep: Bool = false, look: Tier? = nil, solved: Bool = false) {
@@ -1062,27 +905,13 @@ struct RootView: View {
         revision += 1
         let gate = next.flatMap { Store.shared.card(for: $0) }
         let opens = next.map { Store.shared.opens($0) } ?? true
-        // Beside play a level that doesn't open leaves the playing one where it is: a gate's card opens over the menu
-        // in the trailing half.
-        let stays = beside && next != nil && (gate != nil || !opens)
         // The gate's note shows on the showing it opens, never again on a return to the card.
         arrived = gate
         // A failure shown before a level isn't still there after it, though the card it was on comes back.
         if next != nil { Store.shared.forgetFailures() }
-        if wide, next != nil, !stays, gate == nil, opens {
-            if card != nil || archive { park() }
-        }
         if gate != nil { card = gate.map(Offer.pack) }
-        if next == nil, let p = parked, let level {
-            if Self.returns(to: p, from: level) {
-                card = p.card
-                archive = p.archive
-            }
-            parked = nil
-        }
-        // A gate's card opens on buying (`arrived`), not on a row.
-        if let level, !stays { focus = gate == nil ? level.focus(solved: solved) : nil }
-        if stays { return }
+        // A gate's card opens on buying (`arrived`), not on a bead.
+        if let level { focus = gate == nil ? level.focus(solved: solved) : nil }
         if Self.seesModes(next, opens: opens), !Best.modesSeen { Best.seeModes(store: !harnessed) }
         // So a launch after the app dies in a level comes back on its tier too.
         if let next, gate == nil, opens, next.tier.levels.contains(where: { $0.id == next.id }) { Tier.store(next.tier) }
@@ -1091,7 +920,6 @@ struct RootView: View {
             gate == nil && opens ? Self.resume($0, from: Self.save($0.id, harnessed: harnessed, harnessSave), harness: harness,
                                                stores: !harnessed) : nil
         }
-        covering = nil
         OpenProbe.mark("show")
         // Together, so a menu a back swipe uncovered stays up as the level goes.
         withAnimation(.easeInOut(duration: 0.25)) {

@@ -1637,13 +1637,13 @@ final class UnstirTests: XCTestCase {
         let frost = try Self.daily(october: 15), plain = try Self.daily(october: 1)
         XCTAssertFalse(frost.seized.isEmpty)
         XCTAssertTrue(plain.seized.isEmpty)
-        XCTAssertEqual(MenuView.dailyLines(frost, run: 0).under, "frost day")
-        XCTAssertEqual(MenuView.dailyLines(frost, run: 4).under, "frost day \u{00B7} 4 days running")
-        XCTAssertEqual(MenuView.dailyLines(frost, run: 0).detail,
+        XCTAssertEqual(MenuRules.dailyLines(frost, run: 0).under, "frost day")
+        XCTAssertEqual(MenuRules.dailyLines(frost, run: 4).under, "frost day \u{00B7} 4 days running")
+        XCTAssertEqual(MenuRules.dailyLines(frost, run: 0).detail,
                        "\(frost.layout.rods.count) rods \u{00B7} par \(frost.par) \u{00B7} frost day")
-        XCTAssertNil(MenuView.dailyLines(plain, run: 1).under, "a plain day before a run: one line")
-        XCTAssertNil(MenuView.dailyLines(plain, run: 1).detail)
-        XCTAssertEqual(MenuView.dailyLines(plain, run: 3).under, "3 days running")
+        XCTAssertNil(MenuRules.dailyLines(plain, run: 1).under, "a plain day before a run: one line")
+        XCTAssertNil(MenuRules.dailyLines(plain, run: 1).detail)
+        XCTAssertEqual(MenuRules.dailyLines(plain, run: 3).under, "3 days running")
     }
 
     /// Bests for plughole's first n levels.
@@ -1654,16 +1654,16 @@ final class UnstirTests: XCTestCase {
 
     /// The menu's top follows plughole 23: the daily and endless only once open.
     @MainActor func testTheMenuLeadsWithLevelOne() {
-        let fresh = MenuView.lead(unlocked: false, best: Self.solved(0))
+        let fresh = MenuRules.lead(unlocked: false, best: Self.solved(0))
         XCTAssertFalse(fresh.modes)
         XCTAssertTrue(fresh.sandbox)
-        let one = MenuView.lead(unlocked: false, best: Self.solved(1))
+        let one = MenuRules.lead(unlocked: false, best: Self.solved(1))
         XCTAssertFalse(one.modes)
         XCTAssertTrue(one.sandbox, "at the list's end whether or not 01 has a best")
-        XCTAssertFalse(MenuView.lead(unlocked: false, best: Self.solved(22)).modes)
-        let modes = MenuView.lead(unlocked: false, best: Self.solved(23))
+        XCTAssertFalse(MenuRules.lead(unlocked: false, best: Self.solved(22)).modes)
+        let modes = MenuRules.lead(unlocked: false, best: Self.solved(23))
         XCTAssertTrue(modes.modes)
-        let unlocked = MenuView.lead(unlocked: true, best: Self.solved(0))
+        let unlocked = MenuRules.lead(unlocked: true, best: Self.solved(0))
         XCTAssertTrue(unlocked.modes)
         XCTAssertTrue(unlocked.sandbox)
     }
@@ -1676,13 +1676,13 @@ final class UnstirTests: XCTestCase {
         let one: (String) -> Best? = { $0 == Level.plughole[0].id ? Best(over: 0, seconds: 9) : nil }
         let bests: [(String) -> Best?] = [{ _ in nil }, one]
         for best in bests {
-            let shipped = MenuView.lead(unlocked: false, release: true, best: best)
-            let debug = MenuView.lead(unlocked: false, release: false, best: best)
+            let shipped = MenuRules.lead(unlocked: false, release: true, best: best)
+            let debug = MenuRules.lead(unlocked: false, release: false, best: best)
             XCTAssertFalse(shipped.sandbox)
             XCTAssertTrue(debug.sandbox)
             XCTAssertEqual(shipped.modes, debug.modes)
         }
-        XCTAssertFalse(MenuView.lead(unlocked: true, release: true, best: { _ in nil }).sandbox)
+        XCTAssertFalse(MenuRules.lead(unlocked: true, release: true, best: { _ in nil }).sandbox)
         XCTAssertFalse(Store.shared.opens(.sandbox, release: true))
         XCTAssertTrue(Store.shared.opens(.sandbox, release: false))
         for level in [Level.plughole[0], Level.daily(), .endless(Run(seed: 7)), Level.lens[0]] {
@@ -2087,49 +2087,6 @@ final class UnstirTests: XCTestCase {
         let logged = "09-29 10:11:07.772 path seized(12) " + worst.line(Log.point)
         XCTAssertTrue(logged.contains(" 100000:-0.500,-0.999 "), logged)
         XCTAssertLessThan(logged.count, 600, logged)
-    }
-
-    /// VoiceOver hears a row's name, its result or what it waits on, and its shape, never the glyphs on screen.
-    func testRowsSpeakTheirNameResultAndShape() {
-        let first = Level.plughole[0], seventh = Level.plughole[6]
-        let open = Spoken.row(first, result: nil, tanks: 0, detail: nil, enabled: true, needs: nil)
-        XCTAssertEqual(open.label, "Level 1, \(first.title).")
-        XCTAssertEqual(open.value, "not played")
-        XCTAssertEqual(open.hint, "\(Spoken.rods(first.layout)), par \(first.par)")
-        XCTAssertEqual(Spoken.marked(open, playing: false, frontier: true).value, "next, not played", "the way on, as its hairline")
-        XCTAssertEqual(Spoken.marked(open, playing: true, frontier: true).value, "playing, not played")
-        XCTAssertEqual(Spoken.marked(open, playing: false).value, "not played")
-        XCTAssertEqual(Spoken.row(seventh, result: nil, tanks: 0, detail: nil, enabled: false, needs: Level.plughole[5]).value,
-                       "locked, solve level 6 first")
-        XCTAssertEqual(Spoken.row(Level.vortex[0], result: nil, tanks: 0, detail: nil, enabled: false, needs: nil).value, "locked")
-        XCTAssertEqual(Spoken.row(Level.vortex[3], result: nil, tanks: 0, detail: nil, enabled: false, needs: nil, gate: .whirlpool).value,
-                       "locked, solve every \(Tier.whirlpool.name) level first")
-        func result(_ best: Best) -> String { Spoken.row(first, result: best, tanks: 0, detail: nil, enabled: true, needs: nil).value }
-        XCTAssertEqual(result(Best(over: 0, seconds: 9, clean: true)), "clean")
-        XCTAssertEqual(result(Best(over: 0, seconds: 9, clean: false)), "at par")
-        XCTAssertEqual(result(Best(over: 2, seconds: 9)), "solved, 2 over par")
-        let daily = Spoken.row(.daily(), result: nil, tanks: 0, detail: nil, enabled: false, needs: Level.plughole[22])
-        XCTAssertEqual(daily.label, "Today's daily")
-        XCTAssertEqual(daily.value, "locked, solve Plughole level 23 first")
-        let endless = Spoken.row(.endless(Run(seed: 7)), result: nil, tanks: 1, detail: "deeper every tank \u{00B7} wrong stirs fill the brim",
-                                 enabled: true, needs: nil)
-        XCTAssertEqual([endless.label, endless.value, endless.hint], ["Endless", "best 1 tank", "deeper every tank, wrong stirs fill the brim"])
-        XCTAssertEqual(Spoken.row(.sandbox, result: nil, tanks: 0, detail: "nothing counts", enabled: true, needs: nil).value, "")
-        XCTAssertEqual(Spoken.row(first, result: nil, tanks: 0, detail: nil, enabled: true, needs: nil, started: true).value, "tried")
-        XCTAssertEqual(Spoken.row(first, result: Best(over: 1, seconds: 9), tanks: 0, detail: nil, enabled: true, needs: nil,
-                                  started: true).value, "solved, 1 over par")
-        XCTAssertEqual(Spoken.row(.daily(), result: nil, tanks: 0, detail: nil, enabled: true, needs: nil, new: true).value, "new")
-        XCTAssertEqual(Spoken.row(.endless(Run(seed: 7)), result: nil, tanks: 0, detail: nil, enabled: true, needs: nil, new: true).value,
-                       "new")
-        let continued = Spoken.row(.endless(Run(seed: 7, tank: 5)), result: nil, tanks: 9,
-                                   detail: "continue \u{00B7} tank 6 \u{00B7} brim 3 \u{00B7} best 9", enabled: true, needs: nil,
-                                   started: true)
-        XCTAssertEqual([continued.value, continued.hint], ["run in progress, best 9 tanks", "continue, tank 6, brim 3, best 9"])
-        XCTAssertEqual(Spoken.row(.endless(Run(seed: 7, tank: 5)), result: nil, tanks: 0, detail: nil, enabled: true, needs: nil,
-                                  started: true).value, "run in progress")
-        XCTAssertEqual(Spoken.rods(.quadSwirl), "4 rods and a swirl")
-        XCTAssertEqual(Spoken.back(first), "Back to levels")
-        XCTAssertEqual(Spoken.back(Pack.lens.levels[0]), "Back to Lens")
     }
 
     /// The header's count and the finish are said in words: moves against par, and how the level ended.

@@ -401,9 +401,6 @@ final class PackTests: XCTestCase {
 
         let store = Store()
         XCTAssertFalse(store.shelved, "the dock waits for the launch's read and price fetch")
-        XCTAssertNil(PackDock.saying(.pack(.lens), covered: false, shelved: false), "no approval said over a blank dock")
-        XCTAssertNil(PackDock.saying(.pack(.lens), covered: true, shelved: true))
-        XCTAssertEqual(PackDock.saying(.pack(.lens), covered: false, shelved: true), .pack(.lens))
         for prices in [[:], amounts] {
             let read = [Pricing.fetching, .fetched, .unreachable].map { pricing in
                 store.pretend(Ledger(), amounts: prices, pricing: pricing)
@@ -676,50 +673,32 @@ final class PackTests: XCTestCase {
         XCTAssertNil(PackCard.arrival(.pack(.lens), levels, state: .owned, best: best))
     }
 
-    /// Over the menu a card goes back to it; beside the list, with the menu in sight, it closes (d4-menuback = B, round 16).
-    /// Back to Triptych I's card reads the same in every pose.
-    @MainActor func testACardBesideTheMenuClosesRatherThanGoingBack() {
-        XCTAssertEqual(PackCard.back(to: PackCard.menu, beside: false).text, "\u{2039} menu")
-        XCTAssertEqual(PackCard.back(to: PackCard.menu, beside: false).spoken, "Back")
-        XCTAssertEqual(PackCard.back(to: PackCard.menu, beside: true).text, "\u{2715} close")
-        XCTAssertEqual(PackCard.back(to: PackCard.menu, beside: true).spoken, "Close")
-        for beside in [false, true] {
-            XCTAssertEqual(PackCard.back(to: Offer.bundleName, beside: beside).text, "\u{2039} Triptych I")
-            XCTAssertEqual(PackCard.back(to: Offer.bundleName, beside: beside).spoken, "Back")
-        }
+    @MainActor func testACardGoesBack() {
+        XCTAssertEqual(PackCard.back(to: PackCard.menu).text, "\u{2039} menu")
+        XCTAssertEqual(PackCard.back(to: PackCard.menu).spoken, "Back")
+        XCTAssertEqual(PackCard.back(to: Offer.bundleName).text, "\u{2039} Triptych I")
     }
 
-    /// Beside a playing level, a card over its result card closes onto that card, which covers the menu (s5b-back = B);
-    /// over the menu beside play, from the dock or a gate before a finish, it goes back to the menu, as on a phone.
-    func testACardOverAResultBesideTheMenuCloses() {
-        XCTAssertTrue(MenuView.closes(playing: true, covered: true))
-        XCTAssertFalse(MenuView.closes(playing: true, covered: false))
-        XCTAssertFalse(MenuView.closes(playing: false, covered: false))
-    }
-
-    /// Where a pack's card came from lasts only while that card is up. Beside play the menu outlives the root's own
-    /// changes of card: Triptych I's Lens link, then try free parking the card under Lens 03, then that level's "more in
-    /// Lens" over its result card, must read "✕ close", not "‹ Triptych I"; and the parked card back reads "‹ menu".
+    /// Where a pack's card came from lasts only while that card is up: Triptych I's Lens link, then the card closed and
+    /// Lens's opened again, reads "‹ menu", not "‹ Triptych I".
     func testWhereACardCameFromGoesWithAnyChangeOfCard() {
-        func label(_ trail: CameFrom?, _ card: Offer?, closes: Bool) -> String {
+        func label(_ trail: CameFrom?, _ card: Offer?) -> String {
             let back = trail?.returns(card: card, offersComplete: true)?.name ?? PackCard.menu
-            return PackCard.back(to: back, beside: closes).text
+            return PackCard.back(to: back).text
         }
         // The bundle's card, its Lens link: back returns to the bundle.
         var card: Offer? = .complete
         var trail: CameFrom? = CameFrom(back: .complete, card: .pack(.lens))
         card = .pack(.lens)
         trail = trail?.kept(as: card)
-        XCTAssertEqual(label(trail, card, closes: false), "\u{2039} \(Offer.bundleName)")
-        // Try free parks it under the level, then the result card's pointer opens Lens's card over the result.
+        XCTAssertEqual(label(trail, card), "\u{2039} \(Offer.bundleName)")
+        // The card closes, and Lens's opens again.
         card = nil
         trail = trail?.kept(as: card)
         card = .pack(.lens)
         trail = trail?.kept(as: card)
         XCTAssertNil(trail)
-        XCTAssertEqual(label(trail, card, closes: MenuView.closes(playing: true, covered: true)), "\u{2715} close")
-        // Or the parked card brought back as the level leaves: the menu, as on a phone.
-        XCTAssertEqual(label(trail, card, closes: false), "\u{2039} menu")
+        XCTAssertEqual(label(trail, card), "\u{2039} menu")
         // Triptych I stops saving once a pack is bought: back goes to the menu.
         XCTAssertNil(CameFrom(back: .complete, card: .pack(.lens)).returns(card: .pack(.lens), offersComplete: false))
     }

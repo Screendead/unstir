@@ -40,10 +40,6 @@ final class CatalogTests: XCTestCase {
 
     /// A plural key reads its `one` form at 1, which only its catalog entry gives.
     func testACountOfOneIsSingular() {
-        let endless = Level.endless(Run(seed: 7))
-        XCTAssertEqual(Spoken.row(endless, result: nil, tanks: 1, detail: nil, enabled: true, needs: nil).value, "best 1 tank")
-        XCTAssertEqual(Spoken.row(endless, result: nil, tanks: 1, detail: nil, enabled: true, needs: nil, started: true).value,
-                       "run in progress, best 1 tank")
         XCTAssertEqual(String(localized: "\(1) \(Tier.plughole.word) levels unsolved", comment: "Unsolved"),
                        "1 plughole level unsolved")
         XCTAssertEqual(String(localized: "\(2) \(Tier.plughole.word) levels unsolved", comment: "Unsolved"),

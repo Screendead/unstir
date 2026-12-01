@@ -58,7 +58,7 @@ struct RingsModel: Equatable, Sendable {
     }
 
     let rings: [Ring]
-    /// Nil until the daily shows (`MenuView.lead`, Jack's call C4).
+    /// Nil until the daily shows (`MenuRules.lead`, Jack's call C4).
     let daily: Today?
     /// Empty until the packs show (`PackDock.shown`, Jack's call C5) and the store has settled.
     let covers: [Cover]
@@ -66,7 +66,7 @@ struct RingsModel: Equatable, Sendable {
 
     /// `endless`: its saved run, as the root reads it for the menu.
     @MainActor init(today: Date, endless: Resume?) {
-        let unlocked = Best.unlocked, modes = MenuView.lead(unlocked: unlocked).modes, store = Store.shared
+        let unlocked = Best.unlocked, modes = MenuRules.lead(unlocked: unlocked).modes, store = Store.shared
         let tiers = Tier.allCases.map { tier in
             let open = tier.isOpen(), levels = tier.levels, bests = levels.map { Best.load($0.id) }
             let frontier = open ? bests.firstIndex { $0 == nil } : nil
@@ -98,12 +98,12 @@ struct RingsModel: Equatable, Sendable {
             return Ring(hue: .tier(tier), word: tier.word, open: open, under: under, spots: spots, way: way, lead: way.map { spots[$0] },
                         brief: open ? brief : nil)
         }
-        // The daily and endless show once the old menu's would (`MenuView.lead`, Jack's call C4), the archive's ring
+        // The daily and endless show once the old menu's would (`MenuRules.lead`, Jack's call C4), the archive's ring
         // above plughole and endless's below maelstrom.
         rings = modes ? [Self.archive(today: today, store: store, unlocked: unlocked)] + tiers + [Self.endless(endless)] : tiers
         if modes {
             let level = Self.dealt(today, archived: false)
-            daily = Today(level: level, title: level.title, under: MenuView.dailyLines(level, run: Daily.run(today: today)).under)
+            daily = Today(level: level, title: level.title, under: MenuRules.dailyLines(level, run: Daily.run(today: today)).under)
         } else {
             daily = nil
         }

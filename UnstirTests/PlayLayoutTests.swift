@@ -113,7 +113,7 @@ final class PlayLayoutTests: XCTestCase {
         XCTAssertEqual(l.side, PlayLayout.maxPixels / 3, accuracy: 0.001, "uncapped the half would hold about 607 pt")
     }
 
-    /// The windows no screenshot shows, where play and the menu keep a phone's column.
+    /// The windows no screenshot shows, where play keeps a phone's column.
     func testANarrowOrSmallWindowKeepsTheColumn() {
         let upright = (window: CGSize(width: 669, height: 951), insets: (top: CGFloat(59), leading: CGFloat(0), bottom: CGFloat(34), trailing: CGFloat(0)))
         for (what, window, insets, fold) in [
@@ -125,9 +125,6 @@ final class PlayLayoutTests: XCTestCase {
              CGRect(x: 250, y: 0, width: 19, height: 669)),
         ] as [(String, CGSize, (CGFloat, CGFloat, CGFloat, CGFloat), CGRect?)] {
             XCTAssertEqual(layout(window: window, insets: insets, fold: fold).kind, .column, what)
-            let m = menu(window: window, insets: insets, fold: fold)
-            XCTAssertFalse(m.wide, what)
-            XCTAssertFalse(m.splits, what)
         }
     }
 
@@ -293,14 +290,13 @@ final class PlayLayoutTests: XCTestCase {
         window.isHidden = true
     }
 
-    /// Lays `harness`'s level out in the open Duo's window beside the menu and returns what its chrome measures round
-    /// the tank.
+    /// Lays `harness`'s level out in the open Duo's window and returns what its chrome measures round the tank.
     @MainActor private func measuredChrome(_ harness: Harness, type: DynamicTypeSize = .large) -> PlayLayout.Chrome? {
         // Written by the layout pass, on the main thread, and read here after it.
         final class Box: @unchecked Sendable { var chrome: PlayLayout.Chrome? }
         let box = Box()
         let level = LevelView(level: harness.level, harness: harness, onExit: { _ in }, onNext: { _ in }, onLook: { _ in },
-                              onOffer: { _ in }, besideMenu: true)
+                              onOffer: { _ in })
             .environment(\.chromeMeasured) { box.chrome = $0 }
             .dynamicTypeSize(type)
         host(level, window: open.window, insets: open.insets)
@@ -759,102 +755,9 @@ final class PlayLayoutTests: XCTestCase {
         XCTAssertNil(layout(window: CGSize(width: 440, height: 956), insets: (62, 0, 34, 0)).trackBounds, "the column caps nothing")
     }
 
-    // MARK: The menu (stage 4)
-
-    /// As the menu measures the window: its safe area's size, the insets round it and the fold in its own space.
-    private func menu(window: CGSize, insets i: (top: CGFloat, leading: CGFloat, bottom: CGFloat, trailing: CGFloat),
-                      fold: CGRect? = nil) -> MenuLayout {
-        MenuLayout.of(size: CGSize(width: window.width - i.leading - i.trailing, height: window.height - i.top - i.bottom),
-                      insets: EdgeInsets(top: i.top, leading: i.leading, bottom: i.bottom, trailing: i.trailing),
-                      fold: fold.map { $0.offsetBy(dx: -i.leading, dy: -i.top) })
-    }
-
-    func testTheTabletopsMenuKeepsEveryPartOffTheFold() {
-        // The Duo upright and folded on a table (d4-table, deferred to stage 5): the title, strip and list in the
-        // upright half, the dock, or a card or the archive over it, in the half lying flat.
-        let insets = (top: CGFloat(59), leading: CGFloat(0), bottom: CGFloat(34), trailing: CGFloat(0))
-        let m = menu(window: CGSize(width: 669, height: 951), insets: insets, fold: table)
-        let list = try! XCTUnwrap(m.list), side = try! XCTUnwrap(m.side), dock = try! XCTUnwrap(m.dock)
-        // In the menu's space: the fold less the top inset.
-        let fold = table.offsetBy(dx: 0, dy: -insets.top)
-        XCTAssertEqual(list.minY, 0)
-        XCTAssertEqual(list.maxY, fold.minY - PlayLayout.margin, accuracy: 0.001, "the list ends 16 pt above the fold")
-        XCTAssertEqual(side.minY, fold.maxY + PlayLayout.margin, accuracy: 0.001, "a card starts 16 pt below it")
-        XCTAssertEqual(side.maxY, 951 - insets.top - insets.bottom, accuracy: 0.001)
-        XCTAssertEqual(dock, side, "the dock lies in the half a card covers")
-        for r in [list, side] {
-            XCTAssertEqual(r.minX, 0)
-            XCTAssertEqual(r.width, 669, "each runs the window's width")
-            XCTAssertGreaterThanOrEqual(r.height, PlayLayout.minPane)
-        }
-        XCTAssertTrue(m.wide, "a card opens beside the list, not over it")
-        XCTAssertFalse(m.splits, "a level opened in the tabletop covers the menu, its tank below the fold")
-        // Lying flat, the Duo upright keeps today's menu.
-        XCTAssertEqual(menu(window: CGSize(width: 669, height: 951), insets: insets), .column)
-    }
-
-    @MainActor func testBesidePlayTheRowOfThePlayingLevelOpensNothing() {
-        let l11 = Level.plughole[10], l12 = Level.plughole[11]
-        XCTAssertTrue(MenuView.opens(l12, playing: nil))
-        XCTAssertTrue(MenuView.opens(l12, playing: l11))
-        XCTAssertFalse(MenuView.opens(l11, playing: l11), "the playing level is open already")
-        // Endless's row would deal a new run over the one playing; its new run does.
-        let run = Level.endless(Run(seed: 7)), other = Level.endless(Run(seed: 8))
-        XCTAssertFalse(MenuView.opens(other, playing: run))
-        XCTAssertTrue(MenuView.opens(other, playing: run, anew: true))
-        XCTAssertTrue(MenuView.opens(run, playing: l11))
-    }
-
-    @MainActor func testACardPutAwayBesidePlayReturnsOnlyWithTheLevelItOpened() {
-        let lens = Pack.lens.levels[3], prism = Pack.prism.levels[0], tier = Level.plughole[4]
-        XCTAssertTrue(RootView.returns(to: (.pack(.lens), false), from: lens))
-        XCTAssertFalse(RootView.returns(to: (.pack(.lens), false), from: prism))
-        XCTAssertFalse(RootView.returns(to: (.pack(.lens), false), from: tier), "a tier's level picked meanwhile")
-        XCTAssertTrue(RootView.returns(to: (.complete, false), from: prism), "the bundle's card opens each of its packs")
-        let day = Level.daily(Calendar(identifier: .gregorian).date(byAdding: .day, value: -3, to: .now)!, archived: true)
-        XCTAssertTrue(RootView.returns(to: (nil, true), from: day))
-        XCTAssertFalse(RootView.returns(to: (nil, true), from: tier))
-    }
-
-    func testAPickBesidePlayIsDecidedBeforeThePlayingLevelLeaves() {
-        let l11 = Level.plughole[10], l12 = Level.plughole[11], lens4 = Pack.lens.levels[3]
-        XCTAssertEqual(RootView.besidePick(l11, playing: l11, gated: false, opens: true), .same)
-        XCTAssertEqual(RootView.besidePick(l12, playing: l11, gated: false, opens: true), .switches)
-        // Neither leaves the playing level: no quit sent, no finger let go, its try where it is.
-        XCTAssertEqual(RootView.besidePick(lens4, playing: l11, gated: true, opens: true), .stays, "a gate opens its card")
-        XCTAssertEqual(RootView.besidePick(l12, playing: l11, gated: false, opens: false), .stays, "a withheld level")
-    }
-
-    @MainActor func testTheTabletopsSettingsSheetKeepsToTheHalfLyingFlat() {
-        // On a phone, sized to what it holds, or past 0.9 of the window scrolling with a large detent: as before.
+    @MainActor func testTheSettingsSheetFitsWhatItHolds() {
+        // Sized to what it holds, or past 0.9 of the window scrolling with a large detent.
         XCTAssertEqual(SettingsSheet.detents(content: 528, window: 951, room: nil), [.height(528)])
         XCTAssertEqual(SettingsSheet.detents(content: 900, window: 951, room: nil), [.height(951 * 0.6), .large])
-        // The tabletop: no taller than from the window's foot to the dock's top, 16 pt under the fold; it scrolls.
-        let insets = (top: CGFloat(59), leading: CGFloat(0), bottom: CGFloat(34), trailing: CGFloat(0))
-        let dock = try! XCTUnwrap(menu(window: CGSize(width: 669, height: 951), insets: insets, fold: table).dock)
-        let room = dock.height + insets.bottom
-        XCTAssertGreaterThanOrEqual(951 - room, table.maxY + PlayLayout.margin - 0.001, "its top stays clear of the fold")
-        XCTAssertEqual(SettingsSheet.detents(content: 528, window: 951, room: room), [.height(room)])
-        XCTAssertEqual(SettingsSheet.detents(content: 300, window: 951, room: room), [.height(300)])
-    }
-
-    func testTheMenuSplitsWherePlaySplits() {
-        // The same rule, so the list and the tank share the leading half wherever either splits.
-        for (window, insets, fold) in [(open.window, open.insets, nil), (open.window, open.insets, book),
-                                       (CGSize(width: 669, height: 951), (59, 0, 34, 0), table),
-                                       (CGSize(width: 600, height: 400), (0, 0, 0, 0), nil),
-                                       (CGSize(width: 1000, height: 500), (0, 30, 0, 20), nil)] as [(CGSize, (CGFloat, CGFloat, CGFloat, CGFloat), CGRect?)] {
-            let m = menu(window: window, insets: insets, fold: fold), play = layout(window: window, insets: insets, fold: fold)
-            XCTAssertEqual(m.splits, play.kind == .split, "\(window)")
-            XCTAssertEqual(m.wide, play.kind != .column, "\(window)")
-            guard m.splits, let list = m.list, let side = m.side else { continue }
-            // Play's panes are inside its 16 pt side margins, the menu's in the whole safe area.
-            let tank = play.tankPane.offsetBy(dx: PlayLayout.margin, dy: 0)
-            let trailing = try! XCTUnwrap(play.menuPane).offsetBy(dx: PlayLayout.margin, dy: 0)
-            XCTAssertLessThanOrEqual(list.minX, tank.minX, "\(window)")
-            XCTAssertEqual(list.maxX, tank.maxX, accuracy: 0.001, "the list's half ends where the tank's pane does, \(window)")
-            XCTAssertEqual(side.minX, trailing.minX, accuracy: 0.001, "the card's starts where play's trailing half does, \(window)")
-            XCTAssertGreaterThan(side.minX - list.maxX, 2 * PlayLayout.margin - 0.001, "\(window)")
-        }
     }
 }

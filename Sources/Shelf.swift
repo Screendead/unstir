@@ -417,30 +417,6 @@ private struct Wedge: Shape {
     }
 }
 
-/// A tank whose clip runs on the clock, unless the harness holds it at `held` seconds. Reduce Motion holds it stirred.
-struct LoopingTank: View {
-    let offer: Offer
-    let side: CGFloat
-    var held: Double?
-    var offset = 0.0
-    /// The dock runs at a lower rate, and stops under the card.
-    var interval = 0.0
-    var paused = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    var body: some View {
-        if let held {
-            PackTank(offer: offer, side: side, clock: held + offset)
-        } else if reduceMotion {
-            PackTank(offer: offer, side: side)
-        } else {
-            PausingTimeline(interval: interval > 0 ? interval : nil, paused: paused) { now in
-                PackTank(offer: offer, side: side, clock: now + offset)
-            }
-        }
-    }
-}
-
 /// The card's clip: the pack's own levels played live by the game (`Clip`), never a committed video.
 struct PackClip: View {
     let offer: Offer
@@ -485,11 +461,6 @@ struct PackCard: View {
     let onPlay: (Level) -> Void
     /// Triptych I's card opens a pack's card from its name.
     var onOffer: (Offer) -> Void = { _ in }
-    /// Beside the menu's list in a wide window, not over it, so VoiceOver reaches both.
-    var beside = false
-    /// Its way out closes it rather than going to the menu, which isn't under it: over a playing level's result card
-    /// beside the menu (Jack's call s5b-back = B).
-    var closes = false
     var store = Store.shared
     @State private var buying = false
     /// The focused row's hairline, lit once as the card opens on it.
@@ -510,7 +481,7 @@ struct PackCard: View {
         // buying too (Jack's call C1B = A, round 16).
         VStack(alignment: .leading, spacing: 0) {
             // Padded below by all of hit()'s reach, as the scroll, laid over it, would take the rest of its target.
-            let back = Self.back(to: backTo, beside: beside || closes)
+            let back = Self.back(to: backTo)
             UnstirButton(.quiet, action: onBack) { Text(back.text).font(.ui(.button)) } // loc: verbatim localized by back
                 .padding(.top, 18).padding(.bottom, 14)
                 .padding(.horizontal, 24)
@@ -635,7 +606,7 @@ struct PackCard: View {
         }
         .foregroundStyle(Color.text)
         .background(Color.black.ignoresSafeArea())
-        .accessibilityAddTraits(beside ? [] : .isModal)
+        .accessibilityAddTraits(.isModal)
         .accessibilityAction(.escape, onBack)
         .task { await store.fetchPrices() }
         // A promoted purchase buys as the card's buy does, once the launch knows what the player owns.
@@ -675,13 +646,9 @@ struct PackCard: View {
 
     static var menu: String { String(localized: "menu", comment: "A pack's card: its back button, to the menu") }
 
-    /// The way out's words and VoiceOver's. Beside the list the menu is already in sight, so going back to it closes
-    /// the card (Jack's call d4-menuback = B, round 16); back to Triptych I's card reads as ever.
-    static func back(to: String, beside: Bool) -> (text: String, spoken: String) {
-        beside && to == menu
-            ? ("\u{2715} " + String(localized: "close", comment: "A pack's card beside the menu: closes it"),
-               String(localized: "Close", comment: "VoiceOver: a pack's card beside the menu, its close button"))
-            : ("\u{2039} \(to)", String(localized: "Back", comment: "VoiceOver: a pack's card, its back button"))
+    /// The way out's words and VoiceOver's.
+    static func back(to: String) -> (text: String, spoken: String) {
+        ("\u{2039} \(to)", String(localized: "Back", comment: "VoiceOver: a pack's card, its back button"))
     }
 
     private struct Reading: Equatable {
@@ -1073,182 +1040,12 @@ private struct PulsingDot: View {
 
 // MARK: - The dock
 
-/// The menu's shelf: a live cover per pack and Triptych I along the bottom, each opening its card. Out of step, so the
-/// dock never stirs all at once. Equatable on what it is handed, since the menu redraws on every frame of a scroll and
-/// each cover's marks read the saved bests.
-struct PackDock: View, Equatable {
-    /// The dock waits for plughole 09 (Jack's call C5, round 13). A pack owned or asked for keeps it after a reinstall
-    /// that lost the bests.
+/// Where the packs show on the menu (the rings' covers).
+@MainActor enum PackDock {
+    /// The packs wait for plughole 09 (Jack's call C5, round 13). A pack owned or asked for keeps them after a
+    /// reinstall that lost the bests.
     static func shown(best: (String) -> Best? = Best.load, unlocked: Bool = Best.unlocked,
                       state: (Pack) -> Purchase = { Store.shared.state($0) }) -> Bool {
         best(Level.plughole[8].id) != nil || unlocked || Pack.sold().contains { ![.unowned, .failed].contains(state($0)) }
-    }
-
-    let open: (Offer, UnitPoint) -> Void
-    let held: Double?
-    /// The card covers it.
-    let paused: Bool
-    /// A card or the settings sheet is over it, so an approval waits to be said until it shows.
-    let covered: Bool
-    var store = Store.shared
-    @Environment(\.dynamicTypeSize) private var typeSize
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    /// Approvals already announced: a card or the settings covering the dock restarts the header's time, not its
-    /// announcement.
-    @State private var announced: Set<Offer> = []
-    /// The covers' row, inside its padding.
-    @State private var row: CGFloat = 0
-
-    /// The label role's size at the dock's, capped at xxxLarge as the dock is, down to the largest at which every word of
-    /// every name, with its cover's glyph, fits its cover.
-    private func nameSize(_ shelf: [Offer]) -> CGFloat {
-        let category = UIContentSizeCategory(min(typeSize, .xxxLarge))
-        let size = UIFontMetrics(forTextStyle: .subheadline).scaledValue(for: 15, compatibleWith:
-            UITraitCollection(preferredContentSizeCategory: category))
-        guard row > 0, !shelf.isEmpty else { return size }
-        let cover = row / CGFloat(shelf.count)
-        let names = shelf.map { ($0.name, store.ready && store.state($0).mark != nil) }
-        return size * Self.nameScale(names, cover: cover, width: { word in
-            (word as NSString).size(withAttributes: [.font: UIFont.monospacedSystemFont(ofSize: size, weight: .regular)]).width
-        })
-    }
-
-    /// The one scale the row's names share: the smallest any word needs to fit its cover beside its glyph (12 pt),
-    /// never below half.
-    nonisolated static func nameScale(_ names: [(name: String, marked: Bool)], cover: CGFloat,
-                                      width: (String) -> CGFloat) -> CGFloat {
-        let fits = names.flatMap { name, marked in
-            name.split(separator: " ").map { (cover - (marked ? 12 : 0)) / max(1, width(String($0))) }
-        }
-        return min(1, max(0.5, (fits.min() ?? 1) * 0.97))
-    }
-
-    nonisolated static func == (a: PackDock, b: PackDock) -> Bool {
-        a.held == b.held && a.paused == b.paused && a.covered == b.covered
-    }
-
-    var body: some View {
-        VStack(spacing: 10) {
-            let owned = Pack.sold().filter { store.state($0) == .owned }
-            // Triptych I only while it costs less than the packs left: owned, it saves nothing.
-            let shelf = Offer.shelf().filter { $0 != .complete || store.offersComplete }
-            HStack {
-                if let yours = store.approved.first {
-                    Text(yours.yours).font(.ui(.detail, .semibold)).tracking(1).foregroundStyle(yours.glow) // loc: verbatim localized by Offer
-                        .shadow(color: yours.glow.opacity(0.6), radius: 4).transition(.opacity)
-                } else {
-                    (owned.isEmpty ? Text("PACKS \u{00B7} PAID ADD-ONS", comment: "The dock's header, nothing owned")
-                        : Text("PACKS", comment: "The dock's header")).font(.ui(.detail, .semibold)).tracking(2)
-                        .foregroundStyle(Color.text2).transition(.opacity)
-                }
-                Spacer()
-                if typeSize < .xxLarge, owned.count < Pack.sold().count {
-                    Text("first 3 levels of each free").font(.ui(.detail)).foregroundStyle(Color.text3)
-                }
-            }
-            .padding(.horizontal, 20)
-            .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(.isHeader)
-            .animation(.easeInOut(duration: 0.4), value: store.approved.first)
-            .task(id: Saying(offer: Self.saying(store.approved.first, covered: covered, shelved: store.shelved),
-                             covered: covered || !store.shelved)) {
-                // Held under UNSTIR_CLOCK, for its shot.
-                guard let offer = Self.saying(store.approved.first, covered: covered, shelved: store.shelved) else { return }
-                if announced.insert(offer).inserted { AccessibilityNotification.Announcement(offer.yours).post() } // loc: verbatim localized by Offer
-                // Five seconds in sight: covered, it waits.
-                guard held == nil else { return }
-                try? await Task.sleep(for: .seconds(5))
-                guard !Task.isCancelled else { return }
-                store.said(offer)
-            }
-            HStack(alignment: .top, spacing: 0) {
-                ForEach(Array(shelf.enumerated()), id: \.element) { i, offer in
-                    let x = (Double(i) + 0.5) / Double(shelf.count), state = store.state(offer)
-                    // Unowned until the launch's first read has finished, so a pack's free levels wait for it.
-                    let line = offer.pack.flatMap { Marks.line($0, owned: state == .owned || !store.ready, fits: $0.fits(),
-                                                                played: $0.tastePlayed()) }
-                    Button { open(offer, UnitPoint(x: x, y: 0.88)) } label: {
-                        VStack(spacing: 8) {
-                            LoopingTank(offer: offer, side: 66, held: held, offset: 1.75 * Double(i), interval: 1.0 / 30,
-                                        paused: paused)
-                            HStack(alignment: .firstTextBaseline, spacing: 4) {
-                                // A name breaks only between its words, each on a line of its own, at the row's
-                                // one size, which shrinks until every word fits its cover rather than hyphenate.
-                                ViewThatFits(in: .horizontal) {
-                                    Text(verbatim: offer.name).lineLimit(1)
-                                    Text(verbatim: offer.name.replacingOccurrences(of: " ", with: "\n"))
-                                        .lineLimit(offer.name.split(separator: " ").count)
-                                }
-                                .font(.system(size: nameSize(shelf), design: .monospaced))
-                                .foregroundStyle(Color.text2).multilineTextAlignment(.center)
-                                // A glyph, so the state reads without its colour; a revocation is the card's to say.
-                                if store.ready, let mark = state.mark {
-                                    Image(systemName: mark).font(.system(size: 8, weight: .bold)).foregroundStyle(state.tag()?.colour ?? .text)
-                                        .shadow(color: state.tag()?.colour ?? .clear, radius: 2)
-                                        .accessibilityHidden(true)
-                                }
-                            }
-                            // Its room kept without one, so a mark clearing never moves the dock.
-                            let new = line?.new == true
-                            Text(line?.words ?? " ").font(.ui(.detail, new ? .semibold : .regular)) // loc: verbatim localized by Marks
-                                .foregroundStyle(new ? offer.ink : Color.text3)
-                                .shadow(color: new ? offer.glow.opacity(0.6) : .clear, radius: 3)
-                                .padding(.top, -4)
-                        }
-                        .frame(maxWidth: .infinity)
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(Sounding())
-                    .accessibilityLabel(offer.pack == nil // loc: verbatim names alone, or a key
-                        ? Text(verbatim: "\(offer.name), \(Pack.named(Pack.bundled))")
-                        : Text("\(offer.name), pack", comment: "VoiceOver: a pack's cover. Its name"))
-                    .accessibilityValue([(store.ready ? state.tag(unshared: offer.pack.map(store.unshared) ?? false)?.word : nil) // loc: verbatim localized by Purchase and Marks
-                                         ?? store.price(offer.productID), line?.spoken].compactMap { $0 }.joined(separator: ", "))
-                    .accessibilityHint(offer.pitch) // loc: verbatim localized by Offer
-                    .accessibilityShowsLargeContentViewer {
-                        Text(verbatim: offer.name)
-                    }
-                    .transition(.opacity)
-                }
-            }
-            .animation(reduceMotion ? nil : .easeOut(duration: 0.3), value: shelf)
-            .padding(.horizontal, 8)
-            .onGeometryChange(for: CGFloat.self) { $0.size.width - 16 } action: { row = $0 }
-        }
-        // Unseen until the launch's read of what is owned and its price fetch have settled (`Store.shelved`), then a new
-        // dock fading in whole, so neither the header nor the bundle's cover changes in sight as they land, unless a fetch outlasts the wait. Laid
-        // out meanwhile from what is known so far, at first nothing owned and no prices, most players' settled dock,
-        // so its height rarely moves.
-        .opacity(store.shelved ? 1 : 0)
-        .id(store.shelved)
-        .transition(.opacity)
-        .animation(reduceMotion ? nil : .easeIn(duration: 0.25), value: store.shelved)
-        // A bar, like a tab bar: its names stop growing where four no longer fit, and a long press shows one large.
-        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-        .padding(.top, 12)
-        .padding(.bottom, 4)
-        .frame(maxWidth: .infinity)
-        .background {
-            // Opaque under the label, so the list scrolls away behind a short fade above it.
-            VStack(spacing: 0) {
-                LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom).frame(height: 28)
-                Color.black
-            }
-            .padding(.top, -28)
-            .ignoresSafeArea(edges: .bottom)
-        }
-        .overlay(alignment: .top) {
-            Rectangle().fill(Color.rule).frame(height: 1).padding(.horizontal, 20)
-        }
-    }
-
-    /// The approval the header says now: none while a card or the settings covers the dock, or before it shows.
-    static func saying(_ approved: Offer?, covered: Bool, shelved: Bool) -> Offer? {
-        covered || !shelved ? nil : approved
-    }
-
-    private struct Saying: Equatable {
-        let offer: Offer?
-        let covered: Bool
     }
 }
