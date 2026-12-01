@@ -640,8 +640,8 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   (`LevelView.waitControl`, a secondary `UnstirButton`), shown on every level with clocks: between undo and reset where
   the row holds all three on a line each, stepping aside while reset is armed, as "reset? tap again" needs the row;
   and on a row of its own over them where it can't (`PlayLayout.waitTakesARow`, measured on the labels at the play
-  type: an SE at xxxLarge), where it stays through an armed reset, so no label wraps or shrinks for it and
-  `PlayLayout.Chrome` counts the row (`testTheWaitTakesARowWhereTheRowCantHoldAllThree`). Both make the same move through `LevelView.waitMove`, which thuds a
+  type: an SE at xxxLarge), where it stays through an armed reset, so no label wraps or shrinks for it
+  (`testTheWaitTakesARowWhereTheRowCantHoldAllThree`). Both make the same move through `LevelView.waitMove`, which thuds a
   wait no clock can take as the plate always has; whichever is used, the control inverts (ink capsule, bone label) and
   the waited clock's plate lights for `waitShown`, so each teaches the other. The control greys, as undo does, while
   `Game.canWait` is false (finished, or no clock can tick) and through the opening and the demonstration; it taps as
@@ -1095,11 +1095,12 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   tallest, plughole's last level (27 then; the candidates take the tier's last) replayed at par with an undo against an older best (what clean takes, the best line, again and
   up a notch), at xxxLarge took the SE's glass to 59% and the closed Duo's to 58%, every other screen less. `testEveryCardStandsWholeOnOneScreenOnEveryScreenAtEveryType` measures every
   candidate card on the SE, the narrowest, at the type cap, and holds the tallest to stand whole at its own height there
-  and on each other screen the game runs on (a 6.1 inch, the Pro Max and the Duo closed, upright, beside the menu and
-  flat), and on the SE at the default size and past the cap (`LevelView`'s `cardPlaced` hands the tests its frame);
+  and on each other screen the game runs on (a 6.1 inch, the Pro Max and the Duo closed, upright, half open like a
+  book and flat), and on the SE at the default size and past the cap (`LevelView`'s `cardPlaced` hands the tests its frame);
   `testOnAWindowShorterThanAnyPhoneTheGlassGivesWayAndTheCardStandsWhole` runs the give past the old 55% through the
   real layout on a stand-in window 100 pt shorter than an SE's.
-  The split's card goes over the menu and the tabletop's stack makes room for its own, so neither shrinks. The gear stops at xxxLarge, where its 44 pt target still holds it; a pack level's name over its title stays at the
+  The split's and the tabletop's stacks make room for the card in the chrome's half, beside or above the tank, so
+  neither shrinks. The gear stops at xxxLarge, where its 44 pt target still holds it; a pack level's name over its title stays at the
   default size, as the title's 18 pt gap holds no more; and the menu hands its type size
   to the settings sheet, which otherwise takes the system's, so the harness's `UNSTIR_TYPESIZE` reaches it too.
   `TypeRole.line` gives a role's line height as `Text` lays it out (a text style's font, whose leading grows faster than
@@ -1163,9 +1164,17 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   `min(width, height - reserve) / 1.045`, as on every iPhone, `reserve` 290 pt at the default type size and as much
   more as a plain level's chrome grows at the play screen's (`PlayLayout.reserve`), so on an SE at xxxLarge the glass
   gives way to the chrome; a wider one (the iPhone Duo opened like a book, whatever the
-  portrait lock) splits at the fold, 16 pt clear of it either side: the tank in the leading half with `LevelView`'s
-  header and title above it and its caption, swatches and controls below, and the menu in the trailing half (stage 5,
-  below). The fold is the system's division region (`GeometryProxy.reservedRegions(kind: .division)`, iOS 27.1, active only while
+  portrait lock) splits at the fold, 16 pt clear of it either side: the tank alone in the leading half, centred there
+  and as wide as it holds (424 pt on the open Duo, 1273 px, under the 1300 px past which the four-tap limit shrinks), and
+  `LevelView`'s header, title, caption, swatches and controls stacked in the trailing half as the tabletop's upright
+  half stacks them, the result or lost card hung from the caption and headed by "unstirred." (Jack's calls D-layout = 3
+  and DUOMENU = B, round 16: the tank on the left at stage 1's glass, and d2-cardpos = A: caption and card centred
+  together). Neither half stands empty. Stage 5 put the list menu in the trailing half and the chrome round the tank
+  (s5-chrome = B, "beside the menu"); with the list gone (Jack, 2026-12-01) the rings stay a screen of their own, not a
+  second live `RingsView` beside play (its scene baked again at the half's size, its art resident with the tank's, the
+  switch between levels the list needed rebuilt for it), and the chrome takes the half the menu left. Every level's
+  glass is the same there but endless's, whose brim takes it to 348 pt (s5b-glass = A's one glass a list, now one for
+  all), and no chrome resizes it. The fold is the system's division region (`GeometryProxy.reservedRegions(kind: .division)`, iOS 27.1, active only while
   the phone is folded; compiled in only from an SDK whose SwiftUI is 8.1 or later, as CI's older Xcode lacks it), else
   the window's middle. A tall window folded across (the Duo upright on a table) is the
   tabletop: the rest in the upright half (the cards hung from the caption, which stretches to hold them there, as
@@ -1184,9 +1193,9 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   shape alone so no state resizes the glass, is endless's brim all round (`ring`, out to `Brim.reach`, 0.229 of the
   radius past the rim) and the tank's rim lesson over twelve (`above`, `RimLesson.overRim`), and the glass shrinks to
   hold it: endless's to about 348 pt in the open split and 326 in the tabletop, whose glass sits on its half's foot
-  with the room left above it. Counts and a lens's track keep inside the pane too (`PlayLayout.bounds`, the pane in the
-  glass's frame, which `countSpot` clamps to; `trackBounds`, the same less the split's header and title, so a zoom the
-  wrong way never draws through the count, which `track` clamps to), and a lens turns only as far as its track shows
+  with the room left above it; the split's is centred in its half, lowered only where the lesson needs it. Counts and a
+  lens's track keep inside the pane too (`PlayLayout.bounds`, the pane in the glass's frame, which `countSpot` and
+  `track` clamp to; no chrome shares the tank's pane in either pose), and a lens turns only as far as its track shows
   there (`LevelView.trackRoom`, each step's place on the track inside it, counting the open stir the turn joins;
   `lensCapped`), so what lands is what the track counts: travel past the end is dropped, the finger turning back
   turns the lens back at once, and every Lens level's unzoom fits in every pose (Jack's call d3-lenscap = B, round
@@ -1200,8 +1209,9 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   tank). The play screen's text is fixed in size bar the cards' pack pointers, and at the largest type the fullest
   cards fit each pane. The fold is read in one place (`PlayLayout.fold`, the harness's or the system's). The menu
   no longer sits beside play or splits with it: the list that did, with its cards and archive beside it, is gone
-  (Jack, 2026-12-01), so the menu is the rings at every size, and where play splits the trailing half holds only a
-  result or lost card.
+  (Jack, 2026-12-01), so the menu is the rings at every size, and where play splits the trailing half holds the
+  level's chrome and its cards. `PlayLayout.Chrome` is now only the column's measure of a plain level's chrome at a
+  type size (`reserve`).
 - **Archive.swift** holds the daily archive (to-do 47): `Archive.days`, the past dailies from 30 days (`backFill`)
   before daily #1 (`Share.firstDay`, or today while it is unset) to yesterday, local Gregorian days as the ids are, so
   today's daily stays on the menu. Any purchase opens it (`Store.bought`, a pack or the bundle owned), and the developer
@@ -1678,7 +1688,7 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   (`UNSTIR_TURNED=rod:steps`), endless's brim (`UNSTIR_BRIM=n`, never stored), a touch on a seized knob held that
   many seconds into its shake (`UNSTIR_SHAKE`, with `UNSTIR_TOUCH`), the solve wave (`UNSTIR_WAVE`, solved by the reachable seams, or by `UNSTIR_PLAYED`'s line where one is given, as Escapement's clocks need), autoplay or a frame-time bench
   (`UNSTIR_BENCH`). `UNSTIR_PACE=s` sets autoplay's and `UNSTIR_MOVES`' wait before each move (0.3 s unset), and
-  `UNSTIR_BARE=1` draws the picture unstirred, so a story's art shows as the stack has played it. `UNSTIR_CLEAN=1` draws a level as its glass and picture in the bezel alone, for App Store art that may show no interface (the Today card's video): the header, title, caption and notes, controls, swatches and cards are kept in the layout but not drawn, so the tank stays where `film.sh` crops it, and nothing else over the glass is drawn (knobs, dials, dashes, counts, rings, lessons, the knurl, the brim, the stamps and the drawn fingertip), nor the status bar or home indicator; the picture still turns, winds and waves as played. `UNSTIR_SCREEN=clean` solves the level through the real commit path, `result` after two wasted stirs (over par), and `undone` after one stir undone (at par with an undo). `UNSTIR_ENDING=s` with `UNSTIR_SCREEN=clean` opens First Stir's last scene solved with the night forwards held s seconds in (-1 runs it). `UNSTIR_PACK=lens` opens that pack's level `UNSTIR_LEVEL` (in Release only a sold pack's own levels, for the store's shots of the open iPhone Duo, whose menu shows beside play), or in Debug past its levels a placeholder, which keeps no
+  `UNSTIR_BARE=1` draws the picture unstirred, so a story's art shows as the stack has played it. `UNSTIR_CLEAN=1` draws a level as its glass and picture in the bezel alone, for App Store art that may show no interface (the Today card's video): the header, title, caption and notes, controls, swatches and cards are kept in the layout but not drawn, so the tank stays where `film.sh` crops it, and nothing else over the glass is drawn (knobs, dials, dashes, counts, rings, lessons, the knurl, the brim, the stamps and the drawn fingertip), nor the status bar or home indicator; the picture still turns, winds and waves as played. `UNSTIR_SCREEN=clean` solves the level through the real commit path, `result` after two wasted stirs (over par), and `undone` after one stir undone (at par with an undo). `UNSTIR_ENDING=s` with `UNSTIR_SCREEN=clean` opens First Stir's last scene solved with the night forwards held s seconds in (-1 runs it). `UNSTIR_PACK=lens` opens that pack's level `UNSTIR_LEVEL` (in Release only a sold pack's own levels, for the store's shots of the open iPhone Duo), or in Debug past its levels a placeholder, which keeps no
   best or started flag (`Level.keepsProgress`); Prism's is tri on the fern, rod 0 red and rod 1 cyan, dealt
   `2:+3,0:+4,1:-3`, as specimen 1 is. And
   `UNSTIR_OWNED=lens,complete` and `UNSTIR_STORE=lens:pending,complete:revoked` (or `lens:unshared`, revoked as a family's share; `unread` holds the launch's first read of the entitlements unended, `Store.ready` false) set the store's states for the launch

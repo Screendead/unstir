@@ -7,12 +7,11 @@ import XCTest
 final class PlayLayoutTests: XCTestCase {
     /// As the play screen's GeometryReader measures the window: the safe area's size and the insets round it.
     private func layout(window: CGSize, insets: (top: CGFloat, leading: CGFloat, bottom: CGFloat, trailing: CGFloat),
-                        fold: CGRect? = nil, halo: PlayLayout.Halo = PlayLayout.Halo(),
-                        chrome: PlayLayout.Chrome = PlayLayout.Chrome(), scale: CGFloat = 3) -> PlayLayout {
+                        fold: CGRect? = nil, halo: PlayLayout.Halo = PlayLayout.Halo(), scale: CGFloat = 3) -> PlayLayout {
         PlayLayout.of(size: CGSize(width: window.width - insets.leading - insets.trailing,
                                    height: window.height - insets.top - insets.bottom),
                       insets: EdgeInsets(top: insets.top, leading: insets.leading, bottom: insets.bottom, trailing: insets.trailing),
-                      fold: fold.map { $0.offsetBy(dx: -insets.leading, dy: -insets.top) }, halo: halo, chrome: chrome, scale: scale)
+                      fold: fold.map { $0.offsetBy(dx: -insets.leading, dy: -insets.top) }, halo: halo, scale: scale)
     }
 
     func testTheOpenDuoUprightKeepsTheColumnAtTheCap() {
@@ -36,7 +35,7 @@ final class PlayLayoutTests: XCTestCase {
         XCTAssertEqual(Tank.tunedPixels, 1136.842, accuracy: 0.001)
         // The SE, the Duo closed, the 13 Pro Max (as measured), the 17 Pro Max (the largest iPhone), the tabletop, the
         // open split, the round 16 pitch's option A, and the cap before the upright Duo's.
-        for pixels in [656.5, 1004.8, Tank.tunedPixels, 1171.3, 1194.3, 1272.0, 1279.0, 1300.0] {
+        for pixels in [656.5, 1004.8, Tank.tunedPixels, 1171.3, 1194.3, 1273.2, 1279.0, 1300.0] {
             XCTAssertEqual(Tank.fourTaps(pixels: pixels), Tank.fourTaps, "\(pixels) px")
         }
         XCTAssertEqual(Tank.fourTaps(pixels: 1300.5), 30)
@@ -133,7 +132,7 @@ final class PlayLayoutTests: XCTestCase {
         let a = layout(window: CGSize(width: 951, height: 669), insets: (24, 84, 21, 0))
         XCTAssertEqual(a.kind, .split)
         XCTAssertEqual(84 + PlayLayout.margin + a.tankPane.maxX, 951 / 2 - PlayLayout.margin, accuracy: 0.001)
-        XCTAssertEqual(84 + PlayLayout.margin + a.menuPane!.minX, 951 / 2 + PlayLayout.margin, accuracy: 0.001)
+        XCTAssertEqual(84 + PlayLayout.margin + a.chromePane.minX, 951 / 2 + PlayLayout.margin, accuracy: 0.001)
         XCTAssertEqual(a.side, 359.5 / PlayLayout.rim, accuracy: 0.001, "the leading half is the narrower now")
     }
 
@@ -141,8 +140,7 @@ final class PlayLayoutTests: XCTestCase {
         XCTAssertEqual(TypeRole.stamp.points(at: .large), 22)
         XCTAssertGreaterThan(TypeRole.stamp.points(at: PlayLayout.typeCap), 22)
         // The widest phone's column at the cap, whose rim reaches furthest above the stage.
-        let l = layout(window: CGSize(width: 440, height: 956), insets: (62, 0, 34, 0),
-                       chrome: PlayLayout.Chrome(type: PlayLayout.typeCap))
+        let l = layout(window: CGSize(width: 440, height: 956), insets: (62, 0, 34, 0))
         let words = try! XCTUnwrap(l.words), rim = l.side * (PlayLayout.rim - 1) / 2
         XCTAssertLessThanOrEqual(TypeRole.stamp.line(at: PlayLayout.typeCap).height + rim, words)
         // Where the word clears the title at the stage's top, it stays there: every phone's column at the default size,
@@ -152,7 +150,7 @@ final class PlayLayoutTests: XCTestCase {
         // word stands lower, wholly below the title line's foot and above the rim, and always at its full size: where
         // the room can't hold its line, however many lines the note takes, the finished tank's top comes down for it.
         let se = PlayLayout.of(content: CGSize(width: 343, height: 647), window: CGSize(width: 375, height: 667),
-                               chrome: PlayLayout.Chrome(type: PlayLayout.typeCap), type: PlayLayout.typeCap, scale: 2)
+                               type: PlayLayout.typeCap, scale: 2)
         let seRim = se.side * (PlayLayout.rim - 1) / 2, line = TypeRole.stamp.line(at: PlayLayout.typeCap).height
         for over in Array(stride(from: PlayStack.gap, to: PlayLayout.words, by: 0.5)) + [49.2] {
             let (seWords, drop) = PlayLayout.columnWords(over: over, side: se.side, type: PlayLayout.typeCap)
@@ -168,26 +166,27 @@ final class PlayLayoutTests: XCTestCase {
         XCTAssertEqual(PlayLayout.columnWords(over: 49.2, side: se.side, type: PlayLayout.typeCap).drop, 0)
     }
 
-    // Stage 5: the chrome round the tank beside the menu (Jack's call s5-chrome = B, round 16).
+    // The open Duo without the menu beside play: the tank alone in the leading half, the chrome and the cards in the
+    // trailing half (Jack's calls D-layout = 3 and DUOMENU = B, round 16), so neither half stands empty.
 
-    func testBesideTheMenuTheChromeGoesRoundTheTankInItsHalf() {
+    func testTheSplitPutsTheTankInOneHalfAndTheChromeInTheOther() {
         for fold in [nil, book] as [CGRect?] {
-            for chrome in [PlayLayout.Chrome(), PlayLayout.Chrome(Level.escapement[0], swatches: false),
-                           PlayLayout.Chrome(Level.prism[0], swatches: true)] {
-                let l = layout(window: open.window, insets: open.insets, fold: fold, chrome: chrome)
-                let what = "\(fold == nil ? "open" : "book") \(chrome)"
+            for halo in [PlayLayout.Halo(), PlayLayout.Halo(Level.maelstrom[0]), PlayLayout.Halo(Level.endless(Run(seed: 7)))] {
+                let l = layout(window: open.window, insets: open.insets, fold: fold, halo: halo)
+                let what = "\(fold == nil ? "open" : "book") \(halo)"
                 XCTAssertEqual(l.kind, .split, what)
-                XCTAssertEqual(l.chromePane, l.tankPane, "\(what): the header, title, caption and controls share the tank's half")
-                let menu = try! XCTUnwrap(l.menuPane)
-                XCTAssertGreaterThan(menu.minX, l.tankPane.maxX + 2 * PlayLayout.margin - 0.001, what)
-                XCTAssertEqual(menu.maxX, open.window.width - open.insets.trailing - 2 * PlayLayout.margin, accuracy: 0.001, what)
-                // The header and title above the stage, the column's 12 pt clear of it; the caption, swatches and
-                // controls under it, the controls ending at the pane's foot.
-                let over = l.stage.minY - l.tankPane.minY - chrome.above, under = l.tankPane.maxY - l.stage.maxY - chrome.below
-                XCTAssertGreaterThanOrEqual(over, PlayStack.gap - 0.001, what)
-                XCTAssertGreaterThanOrEqual(under, -0.001, what)
-                // The spare room goes half over the stage, half over the controls.
-                XCTAssertEqual(over - PlayStack.gap, under, accuracy: 0.001, what)
+                XCTAssertGreaterThanOrEqual(l.chromePane.minX, l.tankPane.maxX + 2 * PlayLayout.margin - 0.001, "\(what): apart, the fold between")
+                XCTAssertEqual(l.chromePane.maxX, open.window.width - open.insets.trailing - 2 * PlayLayout.margin, accuracy: 0.001,
+                               "\(what): the chrome runs to the trailing margin")
+                XCTAssertEqual(l.chromePane.height, l.tankPane.height, what)
+                // The stage and what reaches past it inside the tank's half, the glass centred there where the lesson
+                // over twelve leaves it room.
+                let ring = halo.ring * l.side / 2
+                XCTAssertGreaterThanOrEqual(l.stage.minX - ring, l.tankPane.minX - 0.001, what)
+                XCTAssertLessThanOrEqual(l.stage.maxX + ring, l.tankPane.maxX + 0.001, what)
+                XCTAssertGreaterThanOrEqual(l.stage.minY - max(ring, halo.above), l.tankPane.minY - 0.001, what)
+                XCTAssertLessThanOrEqual(l.stage.maxY + ring, l.tankPane.maxY + 0.001, what)
+                XCTAssertEqual(l.stage.midY, l.tankPane.midY, accuracy: 0.001, "\(what): centred in its half")
             }
         }
     }
@@ -196,49 +195,31 @@ final class PlayLayoutTests: XCTestCase {
     static let plainDay = Calendar(identifier: .gregorian).date(from: DateComponents(year: 2026, month: 10, day: 1, hour: 12))!
     static let frostDay = Calendar(identifier: .gregorian).date(from: DateComponents(year: 2026, month: 10, day: 15, hour: 12))!
 
-    func testTheGlassShrinksBesideTheMenuOnlyWhereTheChromeNeedsIt() {
-        func side(_ level: Level, swatches: Bool = false) -> CGFloat {
-            layout(window: open.window, insets: open.insets, halo: PlayLayout.Halo(level),
-                   chrome: PlayLayout.Chrome(level, swatches: swatches)).side
+    func testEveryLevelTakesStage1sGlassInTheSplit() {
+        func side(_ level: Level) -> CGFloat {
+            layout(window: open.window, insets: open.insets, halo: PlayLayout.Halo(level)).side
         }
-        // Stage 1's glass, as tall as the chrome leaves the leading half: every tier's level, Lens's, and Prism's read by
-        // colour.
-        let plain = PlayLayout.Chrome()
-        let stage1 = layout(window: open.window, insets: open.insets).side
-        XCTAssertEqual(stage1, (624 - plain.above - plain.below - PlayStack.gap) / PlayLayout.rim, accuracy: 0.001)
-        XCTAssertEqual(stage1, 417, accuracy: 1)
-        for level in [Level.plughole[10], Level.whirlpool[0], Level.vortex[0], Level.lens[0], Level.prism[0],
-                      Level.daily(Self.plainDay), Level.plughole[0]] {
-            XCTAssertEqual(side(level), stage1, accuracy: 0.001, level.id)
+        // As wide as the leading half holds (DUOMENU = B: stage 1's glass), under 1300 px, so the four-tap limit is a
+        // phone's: every tier's level, the packs', the daily's and a frost day's rim lesson, whatever the chrome beside.
+        let glass = layout(window: open.window, insets: open.insets).side
+        XCTAssertEqual(glass, (open.window.width / 2 - 2 * PlayLayout.margin) / PlayLayout.rim, accuracy: 0.001)
+        XCTAssertEqual(glass * 3, 1273, accuracy: 1)
+        XCTAssertEqual(Tank.fourTaps(pixels: glass * 3), Tank.fourTaps)
+        for level in [Level.plughole[10], Level.whirlpool[0], Level.vortex[0], Level.maelstrom[0], Level.lens[0],
+                      Level.prism[0], Level.escapement[0], Level.daily(Self.plainDay), Level.daily(Self.frostDay)] {
+            XCTAssertEqual(side(level), glass, accuracy: 0.001, level.id)
         }
-        // Escapement's taller header and two lines of serif: 5 pt less.
-        let escapement = PlayLayout.Chrome(Level.escapement[0], swatches: false)
-        XCTAssertEqual(side(Level.escapement[0]), (624 - escapement.above - escapement.below - PlayStack.gap) / PlayLayout.rim,
-                       accuracy: 0.001)
-        XCTAssertEqual(stage1 - side(Level.escapement[0]), 5, accuracy: 1)
-        // Maelstrom's rim lesson over twelve, under the title: 8 pt less.
-        XCTAssertEqual(side(Level.maelstrom[0]), (624 - plain.above - plain.below - RimLesson.overRim) / PlayLayout.rim,
-                       accuracy: 0.001)
-        XCTAssertEqual(stage1 - side(Level.maelstrom[0]), 8, accuracy: 1)
-        XCTAssertEqual(side(Level.daily(Self.frostDay)), side(Level.maelstrom[0]), accuracy: 0.001, "a frost day's rim lesson")
-        // Prism read by its letters, the swatches under the caption, a row of buttons: 46 pt less.
-        let swatches = 4 + max(ButtonFace.height, 24 + TypeRole.button.line(at: .large).height)
-        XCTAssertEqual(side(Level.prism[0], swatches: true), (624 - plain.above - plain.below - swatches - PlayStack.gap) / PlayLayout.rim,
-                       accuracy: 0.5)
-        XCTAssertEqual(stage1 - side(Level.prism[0], swatches: true), 46, accuracy: 1)
         // Endless's brim reaches round the glass.
-        XCTAssertEqual(side(Level.endless(Run(seed: 7))), 342, accuracy: 1)
-        // Every level of a tier or a pack takes one glass, so the tank keeps its size as the list beside it is played on.
+        XCTAssertEqual(side(Level.endless(Run(seed: 7))), 348, accuracy: 1)
+        // Every level of a tier or a pack takes one glass, so the tank keeps its size as they are played on.
         for list in Tier.allCases.map(\.levels) + Pack.allCases.map(\.levels) {
-            for swatches in [false, true] {
-                XCTAssertEqual(Set(list.map { side($0, swatches: swatches && !$0.masks.isEmpty) }).count, 1, list.first?.id ?? "")
-            }
+            XCTAssertEqual(Set(list.map(side)).count, 1, list.first?.id ?? "")
         }
     }
 
-    @MainActor func testEveryCaptionFitsTheChromesTwoLinesBesideTheMenu() {
-        // The caption's room under the tank holds two lines at the open Duo's half: the note, or what stands in for it.
-        let width = layout(window: open.window, insets: open.insets).tankPane.width
+    @MainActor func testEveryCaptionFitsTwoLinesInTheSplitsChromeHalf() {
+        // The caption holds two lines at the open Duo's trailing half: the note, or what stands in for it.
+        let width = layout(window: open.window, insets: open.insets).chromePane.width
         XCTAssertEqual(TypeRole.label.points(at: .large), 15, "the label role")
         for type in [DynamicTypeSize.large, .xxxLarge] {
             captions(fit: width, type: type)
@@ -290,43 +271,8 @@ final class PlayLayoutTests: XCTestCase {
         window.isHidden = true
     }
 
-    /// Lays `harness`'s level out in the open Duo's window and returns what its chrome measures round the tank.
-    @MainActor private func measuredChrome(_ harness: Harness, type: DynamicTypeSize = .large) -> PlayLayout.Chrome? {
-        // Written by the layout pass, on the main thread, and read here after it.
-        final class Box: @unchecked Sendable { var chrome: PlayLayout.Chrome? }
-        let box = Box()
-        let level = LevelView(level: harness.level, harness: harness, onExit: { _ in }, onNext: { _ in }, onLook: { _ in },
-                              onOffer: { _ in })
-            .environment(\.chromeMeasured) { box.chrome = $0 }
-            .dynamicTypeSize(type)
-        host(level, window: open.window, insets: open.insets)
-        return box.chrome
-    }
-
-    @MainActor func testTheChromesRoomBesideTheMenuIsWhatItsPartsMeasure() {
-        // PlayLayout.Chrome sizes the glass from fixed heights; the views round the tank must take what it allows, or
-        // the title runs into the rim or the caption into the controls with every arithmetic test still green.
-        for (env, swatches) in [(["UNSTIR_LEVEL": "11", "UNSTIR_CLOCK": "1"], false),
-                                (["UNSTIR_PACK": "escapement", "UNSTIR_LEVEL": "2", "UNSTIR_OWNED": "escapement", "UNSTIR_CLOCK": "1"], false),
-                                (["UNSTIR_PACK": "prism", "UNSTIR_LEVEL": "1", "UNSTIR_OWNED": "prism", "UNSTIR_LETTERS": "1",
-                                  "UNSTIR_CLOCK": "1"], true)] {
-            // The largest size plays capped, as xxxLarge does.
-            let pane = layout(window: open.window, insets: open.insets).chromePane.width
-            for type in [DynamicTypeSize.large, .xxxLarge, .accessibility5] {
-                let harness = Harness(env), what = "\(harness.level.id) at \(type)"
-                let budget = PlayLayout.Chrome(harness.level, swatches: swatches, type: type, width: pane)
-                let got = try! XCTUnwrap(measuredChrome(harness, type: type), "\(what): laid out beside the menu")
-                XCTAssertEqual(got.above, budget.above, accuracy: 1, what)
-                // Escapement's note may show one line of its two, or "tap to skip" over the demonstration.
-                XCTAssertLessThanOrEqual(got.below, budget.below + 1, what)
-                XCTAssertGreaterThanOrEqual(got.below, budget.below - 2.5, what)
-            }
-        }
-    }
-
     /// Escapement's wait shares undo and reset's row only where all three fit it on a line each; where they don't it
-    /// takes a row of its own and the chrome's room grows by it, so no label wraps or shrinks. An SE is 343 pt inside
-    /// its margins and the widest phone 408.
+    /// takes a row of its own, so no label wraps or shrinks. An SE is 343 pt inside its margins and the widest phone 408.
     func testTheWaitTakesARowWhereTheRowCantHoldAllThree() {
         let clocks = Level.escapement[1], plain = Level.plughole[0]
         XCTAssertFalse(PlayLayout.waitTakesARow(clocks, width: 343, type: .large))
@@ -337,11 +283,6 @@ final class PlayLayoutTests: XCTestCase {
         for type in [DynamicTypeSize.large, .xxxLarge] {
             XCTAssertFalse(PlayLayout.waitTakesARow(plain, width: 100, type: type), "no clock, no wait")
             XCTAssertFalse(PlayLayout.waitTakesARow(nil, width: 100, type: type))
-            let shared = PlayLayout.Chrome(clocks, type: type, width: 408), own = PlayLayout.Chrome(clocks, type: type, width: 200)
-            let button = max(ButtonFace.height, 24 + TypeRole.button.line(at: type).height)
-            XCTAssertEqual(own.below - shared.below, button + LevelView.controlRows, accuracy: 0.34, "\(type)")
-            XCTAssertEqual(own.above, shared.above)
-            XCTAssertEqual(PlayLayout.Chrome(plain, type: type, width: 200), PlayLayout.Chrome(plain, type: type))
         }
         let labels = ["undo \u{00B7} 10", "wait", "reset"]
         let row = labels.reduce(0) { $0 + TypeRole.button.width(of: $1, at: .large) + 2 * ButtonFace.side }
@@ -443,14 +384,14 @@ final class PlayLayoutTests: XCTestCase {
         var fold: CGRect? = nil
     }
     /// The smallest iPhone the app supports (iOS 17: the SE's 4.7 inch), a 6.1 inch, the Pro Max, and the Duo closed,
-    /// open upright, open beside the menu and folded flat.
+    /// open upright, half open like a book and folded flat.
     private var screens: [Screen] {
         [Screen(name: "SE", window: se.window, insets: se.insets),
          Screen(name: "6.1 inch", window: CGSize(width: 393, height: 852), insets: (59, 0, 34, 0)),
          Screen(name: "Pro Max", window: proMax.window, insets: proMax.insets),
          Screen(name: "Duo closed", window: CGSize(width: 466, height: 678), insets: (0, 0, 34, 84)),
          Screen(name: "Duo upright", window: CGSize(width: 669, height: 951), insets: (59, 0, 34, 0)),
-         Screen(name: "Duo beside the menu", window: open.window, insets: open.insets, fold: book),
+         Screen(name: "Duo like a book", window: open.window, insets: open.insets, fold: book),
          Screen(name: "Duo tabletop", window: CGSize(width: 669, height: 951), insets: (59, 0, 34, 0), fold: table)]
     }
 
@@ -490,7 +431,7 @@ final class PlayLayoutTests: XCTestCase {
         if let fold = screen.fold, fold.width > fold.height {
             XCTAssertLessThanOrEqual(p.frame.maxY, fold.minY + 0.5, "\(what): over the fold", file: file, line: line)
         } else if let fold = screen.fold {
-            XCTAssertGreaterThanOrEqual(p.frame.minX, fold.maxX - 0.5, "\(what): past the fold, over the menu", file: file, line: line)
+            XCTAssertGreaterThanOrEqual(p.frame.minX, fold.maxX - 0.5, "\(what): past the fold, beside the tank", file: file, line: line)
         }
         if let fit = p.fit, let card = p.card, let room = p.room {
             XCTAssertTrue(fit.fits, "\(what): whole with the glass at or over its least", file: file, line: line)
@@ -716,43 +657,17 @@ final class PlayLayoutTests: XCTestCase {
         for level in Pack.lens.levels {
             for (window, insets, fold) in [(open.window, open.insets, nil), (open.window, open.insets, book),
                                            (upright.window, upright.insets, table)] as [(CGSize, (CGFloat, CGFloat, CGFloat, CGFloat), CGRect?)] {
-                let l = layout(window: window, insets: insets, fold: fold, halo: PlayLayout.Halo(level),
-                               chrome: PlayLayout.Chrome(level, swatches: false))
+                let l = layout(window: window, insets: insets, fold: fold, halo: PlayLayout.Halo(level))
                 XCTAssertNotEqual(l.kind, .column)
                 let r = l.side / 2
                 for slot in level.lenses {
                     let net = level.scramble.filter { $0.rod == slot }.reduce(0) { $0 + $1.steps }
-                    let room = try! XCTUnwrap(LevelView.trackRoom(knob: r + level.layout.rods[slot].y * r, bounds: l.trackBounds))
+                    let room = try! XCTUnwrap(LevelView.trackRoom(knob: r + level.layout.rods[slot].y * r, bounds: l.bounds))
                     XCTAssertTrue(room.contains(-net), "\(level.id) lens \(slot) needs \(-net), the pane shows \(room) in \(window)")
                     XCTAssertTrue(room.contains(-3) && room.contains(3), "\(level.id) lens \(slot): \(room) in \(window)")
                 }
             }
         }
-    }
-
-    @MainActor func testBesideTheMenuALensTrackStopsUnderTheTitle() {
-        // A zoom the wrong way never draws through the header's count (Lens 08's top lens held +14 once ran into it).
-        for level in Pack.lens.levels {
-            for fold in [nil, book] as [CGRect?] {
-                let l = layout(window: open.window, insets: open.insets, fold: fold, halo: PlayLayout.Halo(level),
-                               chrome: PlayLayout.Chrome(level, swatches: false))
-                XCTAssertEqual(l.kind, .split)
-                let b = try! XCTUnwrap(l.trackBounds), glass = l.stage.minY + (l.stage.height - l.side) / 2
-                XCTAssertEqual(b.minY + glass, l.tankPane.minY + l.chrome.above, accuracy: 0.001, "under the title")
-                XCTAssertEqual(b.maxY, try! XCTUnwrap(l.bounds).maxY, "down to the pane's foot, as before")
-                let r = l.side / 2
-                for slot in level.lenses {
-                    let knob = r + level.layout.rods[slot].y * r
-                    let room = try! XCTUnwrap(LevelView.trackRoom(knob: knob, bounds: l.trackBounds))
-                    XCTAssertGreaterThanOrEqual(knob - CGFloat(room.upperBound) * LevelView.trackPitch, b.minY - 0.001, level.id)
-                }
-            }
-        }
-        // No chrome lies in the tabletop's tank pane, so its track keeps the whole pane.
-        let t = layout(window: CGSize(width: 669, height: 951), insets: (59, 0, 34, 0), fold: table)
-        XCTAssertEqual(t.kind, .tabletop)
-        XCTAssertEqual(t.trackBounds, t.bounds)
-        XCTAssertNil(layout(window: CGSize(width: 440, height: 956), insets: (62, 0, 34, 0)).trackBounds, "the column caps nothing")
     }
 
     @MainActor func testTheSettingsSheetFitsWhatItHolds() {
