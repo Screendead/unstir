@@ -283,6 +283,25 @@ duocap2 = D and duocap-step = A: the upright glass at 1471 px with iPhone stacks
 held), which #140's controller replaces, its phone test passed on 2026-11-04 (Round 16's third picks). The headroom numbers are under Round 16's
 build, above; stage 6 benches a real Duo.
 
+Where it stands (2026-12-01): #322 took the list menu out, and with it stage 5's menu beside play, so the open split
+played in its leading half beside an empty trailing half. Branch `duo/split-without-list` fills it: the tank alone in
+the leading half, centred, at stage 1's glass (424 pt, 1273 px, every level but endless's 348; the four-tap limit a
+phone's), and the header, title, note, controls and the result or lost card stacked in the trailing half, as the
+tabletop stacks its upright half. **Recommendation for Jack, not decided:** this over the rings menu beside play. The
+rings are a full-screen scene (sky, sun, floor, about 23 to 31 MB of baked art at one size), so a second live
+`RingsView` in the half would bake a second set at the half's size and keep it resident beside the tank, need its
+own model reads, opening and swipe sounds held quiet beside play, and bring back the switch between levels (saving the
+playing try, letting go of a finger, parking cards) that #322 just removed; none of it can be judged without a Duo.
+It touches DUOMENU = B (the menu on the right): the tank stays left at stage 1's glass, and the right half is the
+level's own chrome, as D-layout = 3 first had it. Two calls change only if Jack accepts it: s5-chrome = B (chrome
+round the tank, "beside the menu"), and s5b-glass = A's per-list glasses (419 maelstrom, 415 Escapement, 394 Prism
+with letters), which become 424 for every level but endless. The PR waits for Jack, not CI. Review fixes: the
+trailing half is narrower than the half round the tank was (359.5 pt open, 350 like a book, against 443.5), so at the
+type cap the longest notes (plughole 01, 06, 16, maelstrom 01) take three lines, and the split's caption keeps room
+for three; the card hangs under the header and title rather than over the whole half, which the card test now also
+places like a book at accessibility5 (the play screen holds the cap's type, so it is the cap's card). Not yet seen:
+the `duo-open-*` shots (`scripts/shots.sh duo-`) and the tests need a Mac.
+
 Stage 2's loose ends: its fix for a touch held across a pose change (`touchStart`, `holding`) is checked by reading the
 code only, as no harness path drives an edge touch; a card taller than the tabletop's upright half (large Dynamic Type)
 can still reach "unstirred." and the fold. The before and after card shots, by pose, and every review shot are in the

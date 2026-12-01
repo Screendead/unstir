@@ -1,25 +1,24 @@
 # Copyright © 2026 Jack Lusher. All rights reserved.
-# The iPhone Duo: open, upright, folded, the menu wide and beside play. Sourced in order by scripts/shots.sh.
+# The iPhone Duo: open, upright and folded. Sourced in order by scripts/shots.sh.
 # The iPhone Duo opened like a book: a 951 x 669 pt window whatever the portrait lock, its status column on the trailing
 # edge (84 pt assumed from the closed display). UNSTIR_FRAME draws that window shrunk to fit this simulator, without the
-# system's bars or the fold. The tank takes the leading half with its chrome round it, the menu the trailing half
-# (stage 5, s5-chrome = B).
-# Launched straight into a level beside the menu, the Debug build draws the tank's first picture later than
-# without the menu, so these wait longer.
+# system's bars or the fold. The tank alone takes the leading half, centred, at 424 pt (1273 px) for every level but
+# endless; the header, title, note and controls, and a result or lost card, take the trailing half (Jack's calls
+# D-layout = 3 and DUOMENU = B, round 16). The menu no longer stands beside play: the list that did is gone.
 duo=(FRAME=951x669 INSETS=24,0,21,84)
-hold=10 shot duo-open-level "Duo open: plughole 11 five moves in, the tank wholly in the leading half, its header and title above it and its note and controls below, the menu in the trailing half." \
+hold=10 shot duo-open-level "Duo open: plughole 11 five moves in, the tank alone and centred in the leading half, its header and title at the top of the trailing half, the note between and the controls at its foot: no half empty." \
   "${duo[@]}" LEVEL=11 PLAYED=2:-6,1:+4,3:+5,0:+1,1:+2
-hold=10 shot duo-open-result "Duo open: plughole 06 solved clean, the card headed by unstirred. over the menu in the trailing half, centred on the tank where it was played." \
+hold=10 shot duo-open-result "Duo open: plughole 06 solved clean, the tank where it was played, the card headed by unstirred. hung from the note in the trailing half under the title." \
   "${duo[@]}" SCREEN=clean LEVEL=6
-hold=10 shot duo-open-fullest "Duo open: plughole 30's fullest card (at par with an undo on a replay, what clean takes, new best, again, up a notch) whole over the menu in the trailing half." \
+hold=10 shot duo-open-fullest "Duo open: plughole 30's fullest card (at par with an undo on a replay, what clean takes, new best, again, up a notch) whole in the trailing half, between the title and the foot." \
   "${duo[@]}" SCREEN=undone LEVEL=30 BESTS=plughole:000000000000000000000000000006 CLOCK=0
-hold=10 shot duo-open-escapement "Duo open: Escapement 02 a move in, the ticks' counter over the tank, the leading half on paper and the trailing half the menu's black from the fold, the glass 9 pt smaller for the counter and the serif note." \
+hold=10 shot duo-open-escapement "Duo open: Escapement 02 a move in, the whole window on paper, the ticks' counter and the serif note in the trailing half, the glass the size of every other level's." \
   "${duo[@]}" PACK=escapement OWNED=escapement LEVEL=2 PLAYED=2:4
-hold=10 shot duo-open-prism "Duo open: Prism 01 with the colour letters, the swatches between the note and the controls under the tank, the glass 30 pt smaller for them." \
+hold=10 shot duo-open-prism "Duo open: Prism 01 with the colour letters, the swatches between the note and the controls in the trailing half, the glass the size of every other level's." \
   "${duo[@]}" PACK=prism OWNED=prism LEVEL=1 LETTERS=1
-hold=10 shot duo-open-endless "Duo open: endless at three notches, the brim round the tank between the title and the note, the menu beside it." \
+hold=10 shot duo-open-endless "Duo open: endless at three notches, the brim round the tank inside the leading half, the glass 348 pt for it; the title, note and controls beside." \
   "${duo[@]}" MODE=endless BRIM=3
-hold=10 shot duo-open-daily-result "Duo open: today's daily solved two over par, the card's again, share and next daily beside the tank, over the menu." \
+hold=10 shot duo-open-daily-result "Duo open: today's daily solved two over par, the card's again, share and next daily in the trailing half beside the tank." \
   "${duo[@]}" SCREEN=result MODE=daily NOW=17:00
 shot duo-open-upright "Duo open and turned upright (669 x 951 pt): today's column, its glass stopped at 1471 px (490 pt; duocap2 = D)." \
   FRAME=669x951 INSETS=59,0,34,0 LEVEL=11 PLAYED=2:-6,1:+4,3:+5,0:+1,1:+2
@@ -40,7 +39,7 @@ hold=8 shot duo-phone-whirlpool-27 "A phone, for comparison: whirlpool 27 as dea
 played=(LEVEL=11 PLAYED=2:-6,1:+4,3:+5,0:+1,1:+2)
 table=(FRAME=669x951 INSETS=59,0,34,0 FOLD=0,466,669,19)
 closed=(FRAME=466x678 INSETS=0,0,34,84)
-hold=10 shot duo-folded-book "Duo half open like a book: the split clear of the fold's band either side, the tank and its chrome wholly in the leading half, the menu in the trailing half." \
+hold=10 shot duo-folded-book "Duo half open like a book: the split clear of the fold's band either side, the tank wholly in the leading half, its chrome wholly in the trailing half." \
   "${duo[@]}" FOLD=466,0,19,669 "${played[@]}"
 shot duo-tabletop "Duo upright and folded on a table: header, note and controls in the upright half, the tank filling the half lying flat." \
   "${table[@]}" "${played[@]}"
@@ -58,7 +57,7 @@ shot duo-tabletop-prism "Duo tabletop: Prism 01 with the colour letters, the swa
   "${table[@]}" PACK=prism OWNED=prism LEVEL=1 LETTERS=1
 # Stage 3: what each level draws round its glass (the brim, the rim lesson, counts, the night forwards) kept inside
 # the tank's pane, the glass smaller where it needs the room.
-hold=10 shot duo-folded-spill "Duo half open like a book, endless spilling 1.1 s in: the brim's pour, glow and drops whole inside the leading half, the glass smaller than other levels' so the brim clears the fold, the menu beside it." \
+hold=10 shot duo-folded-spill "Duo half open like a book, endless spilling 1.1 s in: the brim's pour, glow and drops whole inside the leading half, the glass smaller than other levels' so the brim clears the fold, the chrome beside it." \
   "${duo[@]}" FOLD=466,0,19,669 MODE=endless BRIM=7 TURNED=1:1 CLOCK=1.1
 shot duo-tabletop-brim "Duo tabletop: endless at seven notches, the pin's pulse at its peak, the brim's bloom whole in the lower half, clear of the fold." \
   "${table[@]}" MODE=endless BRIM=7 CLOCK=0.38
@@ -79,39 +78,30 @@ shot duo-tabletop-ladder-end-ax5 "Duo tabletop at the largest accessibility text
 hold=10 shot duo-open-upright-menu "Duo open and turned upright (669 x 951 pt): today's menu, Prism's card over it, its way out ‹ menu as on a phone." \
   FRAME=669x951 INSETS=59,0,34,0 SCREEN=menu BESTS=plughole:$nine OWNED= CARD=prism CLOCK=1
 # A card keeps its scroll through a change of pose (d4-pose = B): the same card, moved, not opened again.
-hold=5 shot duo-opened "Duo closed (466 x 678 pt), opened a second in: the same game glided into the split, its five moves kept, the menu faded in beside it." \
+hold=5 shot duo-opened "Duo closed (466 x 678 pt), opened a second in: the same game glided into the split, its five moves kept, the tank to the leading half and its chrome to the trailing half." \
   "${closed[@]}" THEN=1 THENFRAME=951x669 THENINSETS=24,0,21,84 "${played[@]}"
-hold=4 shot duo-opened-mid-drag "Duo closed with rod 1 held two steps round, opened 1.5 s in: the turn let go as a lift would (moves 1), nothing held, the menu beside." \
+hold=4 shot duo-opened-mid-drag "Duo closed with rod 1 held two steps round, opened 1.5 s in: the turn let go as a lift would (moves 1), nothing held." \
   "${closed[@]}" THEN=1.5 THENFRAME=951x669 THENINSETS=24,0,21,84 LEVEL=11 LIVE=1:+2 TOUCH=0.3,0.2
 hold=5 shot duo-folded-to-tabletop "Duo upright, folded a second in: the tank glided down into the lower half." \
   FRAME=669x951 INSETS=59,0,34,0 THEN=1 THENFOLD=0,466,669,19 "${played[@]}"
-# Stage 5: the menu beside play (Jack's calls D-layout = 3, DUOMENU = B and s5-chrome = B, round 16, and s5b-title = B).
-# Where play splits, the tank and its chrome round it keep the leading half and the menu, title and gear too, takes the
-# trailing half; the list glides between halves, and a result or lost card goes over the menu.
-# Solved live, not through SCREEN=clean, which solves before the first layout: the slot shrinks under the card.
-hold=12 shot duo-beside-live-solve "Duo open: plughole 19 solved live at par (UNSTIR_MOVES), whirlpool's up a notch on the card over the menu." \
+# More of the open split. Solved live, not through SCREEN=clean, which solves before the first layout.
+hold=12 shot duo-open-live-solve "Duo open: plughole 19 solved live at par (UNSTIR_MOVES), the card coming up in the trailing half with whirlpool's up a notch, the tank where it was played." \
   "${duo[@]}" LEVEL=19 MOVES=4:-7,1:+7,0:+4,3:+5,2:-4 BESTS=plughole:000000000000000000-00000000000 OWNED= CLOCK=1
-hold=8 shot duo-beside-ax3 "Duo open at accessibility3: plughole 30's fullest card over the menu at that size, the chrome round the tank fixed in size." \
+hold=8 shot duo-open-ax3 "Duo open at accessibility3: plughole 30's fullest card in the trailing half under the header and title, all held at the play screen's type cap (xxxLarge), so the card is the cap's." \
   "${duo[@]}" SCREEN=undone LEVEL=30 BESTS=plughole:000000000000000000000000000006 OWNED= CLOCK=0 TYPESIZE=accessibility3
-hold=8 shot duo-beside-ax5 "Duo open at the largest accessibility size: the last tier's last level over par, its more puzzles in the packs line at that size, the card whole over the menu, the chrome round the tank as at every size." \
+hold=8 shot duo-open-ax5 "Duo open at the largest accessibility size: the last tier's last level over par, its more puzzles in the packs line, the card held at the play screen's type cap and whole in the trailing half under the header and title." \
   "${duo[@]}" SCREEN=result TIER=charybdis LEVEL=$(grep -c '"level\.C[0-9]*\.title"' Sources/Levels.swift) STACK=0:+3,1:-4 PAR=2 KEYS= OWNED=first-stir CLOCK=0 TYPESIZE=accessibility5
-hold=10 shot duo-beside-pack-complete "Duo open: Lens 25 solved, Lens complete and its pointer on the card over the menu." \
+hold=10 shot duo-open-pack-complete "Duo open: Lens 25 solved, Lens complete and its pointer on the card in the trailing half." \
   "${duo[@]}" PACK=lens LEVEL=25 SCREEN=clean OWNED=first-stir,lens BESTS=lens:000000000000000000000000- CLOCK=0
-hold=10 shot duo-beside-lost "Duo open: Escapement 02 out of ticks beside the menu: the lost card over the trailing half on the level's paper, the stamp on the glass." \
+hold=10 shot duo-open-lost "Duo open: Escapement 02 out of ticks: the lost card in the trailing half on the level's paper, the stamp on the glass." \
   "${duo[@]}" PACK=escapement OWNED=escapement LEVEL=2 PLAYED=0:1,0:1,0:1 CLOCK=1
-# A fresh install opened like a book (s5b-title = B): no settings line beside the menu, its gear in sight (r16c-pointer = C).
-hold=9 shot duo-beside-pointer "Duo open: a fresh install's first screen, plughole 01 beside the menu, its note at rest and no settings line under it: the gear is beside the menu's title." \
+hold=9 shot duo-open-fresh "Duo open: a fresh install's first screen, plughole 01 opening, its note in the trailing half." \
   "${duo[@]}" FRESH=1 OPEN=1
-hold=8 shot duo-beside-lesson "Duo open: maelstrom 01, the tank never turned: the rim lesson's arc between the title and the glass, 5 pt smaller for it." \
+hold=8 shot duo-open-lesson "Duo open: maelstrom 01, the tank never turned: the rim lesson's arc and ghost finger over twelve, inside the leading half, the glass the size of every other level's." \
   "${duo[@]}" TIER=maelstrom LEVEL=1 CLOCK=3
-# A pack card over a result card, opened as the card's pointer opens one; the shelf tour closes it 7.2 s later.
-hold=12 shot duo-beside-lens-long "Duo open: Lens 01's top lens held turned nine steps up beside the menu: all nine fit its track, which ends between the title and the rim, clear of both." \
+hold=12 shot duo-open-lens-long "Duo open: Lens 01's top lens held turned nine steps up: all nine fit its track, which stays inside the leading half." \
   "${duo[@]}" PACK=lens LEVEL=1 LIVE=0:+9 TOUCH=0,-0.42 OWNED=lens
-hold=12 shot duo-beside-lens-wrong "Duo open: a lens on the four-rod glass's top right rod (Lens 01's panel) held fourteen steps up, the wrong way, beside the menu: capped at +9, where its track meets the title, clear of moves / par." \
+hold=12 shot duo-open-lens-wrong "Duo open: a lens on the four-rod glass's top right rod (Lens 01's panel) held fourteen steps up, the wrong way: capped where its track meets the leading half's top, the count beside the tank and moves / par across the fold." \
   "${duo[@]}" PACK=lens LEVEL=1 BESTS=lens:0 LAYOUT=quad LENSES=0,2 STACK=1:+4,0:+2 LIVE=0:+14 TOUCH=0.25,-0.354 OWNED=lens
-hold=10 shot duo-beside-prism-letters "Duo open: Prism 01 read by its colour letters beside the menu: the R G B swatches under the note, the glass 30 pt smaller for them." \
-  "${duo[@]}" PACK=prism LEVEL=1 OWNED=prism LETTERS=1 CLOCK=1
-hold=6 shot duo-beside-opened "Duo closed with plughole 11 five moves in, opened a second in: the tank and its chrome glided into the leading half and the menu faded in beside them." \
-  "${closed[@]}" THEN=1 THENFRAME=951x669 THENINSETS=24,0,21,84 "${played[@]}" BESTS=plughole:$nine OWNED= CLOCK=1
-hold=6 shot duo-beside-closed "Duo open with plughole 11 beside the menu, closed a second in: today's column, the menu gone with the window's split." \
+hold=6 shot duo-open-closed "Duo open with plughole 11, closed a second in: the tank and its chrome glided back into today's column." \
   "${duo[@]}" THEN=1 THENFRAME=466x678 THENINSETS=0,0,34,84 "${played[@]}" BESTS=plughole:$nine OWNED= CLOCK=1
