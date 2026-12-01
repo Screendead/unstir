@@ -580,6 +580,15 @@ when the turned knob crosses them): neither brought back choice, as at most move
 | Share line is the main bet | 2026-11-30 | The daily share line is the main marketing bet: before launch it needs a real link with a small landing page behind it, and a numbered day one (`Share.url` and `Share.firstDay`, unset today). | HANDOFF, "Open work (2026-11-30): the launch" |
 | EU1, added to | 2026-11-30 | An addition to EU1 = B, not a reversal: EU storefronts stay off until both hold: Unstir is released and doing well in its existing markets, and it earns enough to justify a published trader address (a PO box is the usual solo route). | HANDOFF |
 | New packs' cadence | 2026-11-30 | 6 to 12 new packs over at least two years of support; each gets a "New Content" featuring nomination at least 3 weeks ahead and the Texas significant-change notice before it ships. | HANDOFF, to-do 76 |
+| Rings are the menu | 2026-12-01 | The rings replace the list as the menu of every plain launch; the list stays beside play on a wide window. Jack: "A · Make the rings the menu". | rings.md, architecture |
+| Ring sounds, take B | 2026-12-01 | The rings' tap, open and locked sounds ship as take B. Jack: "B · Take B". | architecture |
+| Launch date open | 2026-12-01 | No launch date yet: it follows Apple Arcade's answer and the featuring nominations. Jack: "No date as of yet. Determined by Apple Arcade and/or App Store nominations/features." The App Launch nomination names the 18-29 January 2027 window as its range. | HANDOFF |
+| iPad prototype | 2026-12-01 | Prototype iPad now; it ships at launch only if impeccable by 8 January 2027, else as the first update (F6 stands otherwise). Jack: "A". | HANDOFF |
+| Pass product id | 2026-12-01 | The every-pack pass is `com.screendead.Unstir.everypack`. Jack: "A". | HANDOFF, to-do 75 |
+| Pass price later | 2026-12-01 | The pass's launch price is set in early January from TestFlight; the candidates are in `HANDOFF.private.md`. Jack: "C", asking how TestFlight can inform it. | HANDOFF, testflight |
+| Pre-order dropped | 2026-12-01 | No pre-order; supersedes F9's plan that the pre-order waits on Arcade's reply. Jack: "A · Drop it". | HANDOFF |
+| Web host | 2026-12-01 | Static pages go on Cloudflare Pages. The privacy policy is already hosted on Jack's domain (its URL stays out of the repo); whether the share line needs a landing page at all is open, as Jack doubts it. Jack: "A". | HANDOFF |
+| Pitch names the town | 2026-12-01 | The Arcade pitch names Jack's town (`HANDOFF.private.md`). Jack: "B". | HANDOFF |
 
 ## Undated, no round
 
