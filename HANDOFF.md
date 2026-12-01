@@ -145,7 +145,7 @@ The merges, the store media's retake and Jack's five answers of 2026-11-15 are c
   the App Store"). Done by his word on that page: ICO registration; the whole account night (membership, Xcode, the
   API key, the app record, Declared Age Range, Paid Apps with tax and banking, the in-app purchases; details in
   `HANDOFF.private.md`); the hosted policy and `POLICY_URL` and `SUPPORT_ADDRESS`; the trademark search (nothing found);
-  the GPU bench on his oldest phone (its results are on the Mac, unread); TestFlight's public link, which already
+  the GPU bench on his oldest phone (read 2026-12-01, under to-do 60); TestFlight's public link, which already
   exists. Left:
   1. Listen to the four social clips with sound before any post (`store-media-sound-280/social/`).
   2. The Arcade form at developer.apple.com/apple-arcade ("Tell us about your game"), with the film and the
@@ -155,9 +155,13 @@ The merges, the store media's retake and Jack's five answers of 2026-11-15 are c
   4. On Friday 2027-01-15: Arcade or the App Store. Then a press release inside the window.
   5. After launch, the pass's price rises at 6 and at 9 packs in total.
 - Back to Claude (2026-12-01): the search results image. Jack uploaded `store-header-282/search.png`, and App Store
-  Connect still cuts the tank off. Also: find the API key's `.p8` on the Mac (Jack: "It may be in the keychain";
-  its id is in `HANDOFF.private.md`), read the GPU bench's results there, and answer how TestFlight can inform the
-  pass's price (Jack asked).
+  Connect still cuts the tank off. The file is right for the crop #278 measured (the glass whole and centred in the
+  file's top 67.7%), and Jack's Device Preview screenshots (2026-12-01, English (U.K.)) show the old one: the glass
+  about 990 px across, centred 0.72 down a 2.17:1 card with its rim on the card's foot, as #272's file sits; the new
+  file's 860 px glass sits centred. So the upload hasn't reached that slot (another localization, or not saved): Jack
+  uploads `store-header-282/search.png` again to the English (U.K.) Search Results image and saves. Also: answer how TestFlight can inform the pass's price (Jack
+  asked). Done 2026-12-01: the `.p8` was gone, so Jack made a new API key (`HANDOFF.private.md`); the GPU bench's
+  results are read (to-do 60).
 - Answered and closed (2026-11-21): the store media, the clips with sound, the layers in play rendered: moved word
   for word to `docs/history.md`, "Moved from HANDOFF on 2026-12-01".
 
@@ -980,8 +984,15 @@ Closed: moved word for word to `docs/history.md`.
     the phone. Depth is capped at 8 (PK1), so every specimen costs at most 18 entries against the 30 the plain shader
     holds four taps at. The GPU bench is built (`prism-bench`, `scripts/gpu-bench.sh`): on the simulator (the Mac's GPU,
     wall clock) every specimen's measured cost is 0.6 to 0.9 of the assumed, the slowest (24) 0.7 ms a frame at 1284 px.
-    **For Jack:** run `scripts/gpu-bench.sh phone` once with the phone cool; it prints the same lines from the phone's
-    own GPU clock. Until then the cost stays an assumption.
+    Benched on the phone (Jack's 13 Pro Max, the oldest he has, 2026-11-09, thermal nominal to fair; read 2026-12-01
+    from the tools folder's `logs/gpu-bench-phone-2026-11-09.txt`): measured over assumed cost, median 0.95, max 1.07
+    (specimens 25 and 28 a little over); the slowest, 24, takes 5.74 ms of a 120 Hz frame's 8.33 at 1284 px. The
+    assumption holds. A four-tap entry costs 0.271 ms at 1137 px, 0.341 at 1284 and 0.447 at 1471 (29.3, 22.9 and 16.9
+    to a 120 Hz frame, as the simulator's reading in `docs/history.md`); whirlpool 27 on the glass takes 7.06 ms at 28
+    entries and 8.79 at 36 with four taps, 4.84 with two, which is why the budget adapts (`Taps`). That build had no
+    Lens bake lines, so the halftone's bake on a phone is still unmeasured. For the pitch: this shows 120 Hz on a 2021
+    Pro Max with the adaptive budget, not on older or non-Pro iPhones, so "runs smoothly on older iPhones" stays out
+    (recommended, not decided).
 61. ~~Prism: a colour-blind simulation, the line styles under Differentiate Without Colour, and the swatch that shows
     one channel.~~ Done 2026-10-29 (`prism-colourblind`). The simulation (`scripts/colour-blind.py`) showed the default
     read fails for protanopes and deuteranopes: red, green and yellow ghosts all turn one olive, and cyan nearly white,

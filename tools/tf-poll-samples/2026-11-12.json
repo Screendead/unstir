@@ -18,7 +18,10 @@
             "groupBy": "https://api.appstoreconnect.apple.com/v1/apps/0000000000/metrics/betaTesterUsages?groupBy=betaTesters&filter[betaTesters]=00000000-0000-4000-8000-00000000000a",
             "related": "https://api.appstoreconnect.apple.com/v1/betaTesters/00000000-0000-4000-8000-00000000000a"
           },
-          "data": "00000000-0000-4000-8000-00000000000a"
+          "data": {
+            "type": "betaTesters",
+            "id": "00000000-0000-4000-8000-00000000000a"
+          }
         }
       }
     },
@@ -40,7 +43,10 @@
             "groupBy": "https://api.appstoreconnect.apple.com/v1/apps/0000000000/metrics/betaTesterUsages?groupBy=betaTesters&filter[betaTesters]=00000000-0000-4000-8000-00000000000b",
             "related": "https://api.appstoreconnect.apple.com/v1/betaTesters/00000000-0000-4000-8000-00000000000b"
           },
-          "data": "00000000-0000-4000-8000-00000000000b"
+          "data": {
+            "type": "betaTesters",
+            "id": "00000000-0000-4000-8000-00000000000b"
+          }
         }
       }
     },
@@ -62,7 +68,10 @@
             "groupBy": "https://api.appstoreconnect.apple.com/v1/apps/0000000000/metrics/betaTesterUsages?groupBy=betaTesters&filter[betaTesters]=00000000-0000-4000-8000-00000000000c",
             "related": "https://api.appstoreconnect.apple.com/v1/betaTesters/00000000-0000-4000-8000-00000000000c"
           },
-          "data": "00000000-0000-4000-8000-00000000000c"
+          "data": {
+            "type": "betaTesters",
+            "id": "00000000-0000-4000-8000-00000000000c"
+          }
         }
       }
     },
@@ -84,7 +93,10 @@
             "groupBy": "https://api.appstoreconnect.apple.com/v1/apps/0000000000/metrics/betaTesterUsages?groupBy=betaTesters&filter[betaTesters]=00000000-0000-4000-8000-00000000000d",
             "related": "https://api.appstoreconnect.apple.com/v1/betaTesters/00000000-0000-4000-8000-00000000000d"
           },
-          "data": "00000000-0000-4000-8000-00000000000d"
+          "data": {
+            "type": "betaTesters",
+            "id": "00000000-0000-4000-8000-00000000000d"
+          }
         }
       }
     },
@@ -106,7 +118,10 @@
             "groupBy": "https://api.appstoreconnect.apple.com/v1/apps/0000000000/metrics/betaTesterUsages?groupBy=betaTesters&filter[betaTesters]=00000000-0000-4000-8000-00000000000e",
             "related": "https://api.appstoreconnect.apple.com/v1/betaTesters/00000000-0000-4000-8000-00000000000e"
           },
-          "data": "00000000-0000-4000-8000-00000000000e"
+          "data": {
+            "type": "betaTesters",
+            "id": "00000000-0000-4000-8000-00000000000e"
+          }
         }
       }
     }
