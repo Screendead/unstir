@@ -10,14 +10,23 @@ bundle=com.screendead.Unstir
 udid=${UNSTIR_SIM:-$(xcrun simctl list devices available | grep 'Pro Max (' | head -1 | grep -oE '[0-9A-F-]{36}')}
 xcrun simctl boot "$udid" 2>/dev/null || true
 xcrun simctl bootstatus "$udid" -b >/dev/null
-scripts/build-ios.sh Debug sim
+# FILM_CONFIG=Release films the build players get, at its speed. It takes no UNSTIR_OWNED or UNSTIR_STORE: a pack's
+# level opens by the developer unlock of a playtest build, and a case with store states is not filmed.
+config=${FILM_CONFIG:-Debug}
+unlock=(SIMCTL_CHILD_UNSTIR_OWNED=lens)  # what opens a pack's level in a launch outside film()
+if [[ "$config" == Release ]]; then
+  unlock=(SIMCTL_CHILD_UNSTIR_UNLOCK=1)
+  ANALYTICS_PLAYTEST=YES scripts/build-ios.sh Release sim
+else
+  scripts/build-ios.sh Debug sim
+fi
 if [[ -n "${FILM_SOUND:-}" ]] && { [[ ! -x build/film-sound/record ]] || [[ scripts/film-sound/main.swift -nt build/film-sound/record ]]; }; then
   mkdir -p build/film-sound
   swiftc -O -o build/film-sound/record scripts/film-sound/main.swift
 fi
 # Fresh install, so no level has been started and autoplay can finish clean.
 xcrun simctl uninstall "$udid" "$bundle" 2>/dev/null || true
-xcrun simctl install "$udid" build/Build/Products/Debug-iphonesimulator/Unstir.app
+xcrun simctl install "$udid" "build/Build/Products/$config-iphonesimulator/Unstir.app"
 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 2>/dev/null || true
 mkdir -p shots/film
 pattern=${1:-}
@@ -36,7 +45,12 @@ film() {  # name seconds strip-filter KEY=VALUE...
   local name=$1 secs=$2 strip=$3 vars=() mp4="shots/film/$1.mp4"
   shift 3
   wants "$name" || return 0
-  for kv in "$@"; do vars+=("SIMCTL_CHILD_UNSTIR_$kv"); done
+  for kv in "$@"; do
+    if [[ "$config" == Release && "$kv" == OWNED=* ]]; then continue; fi
+    if [[ "$config" == Release && "$kv" == PACK=* ]]; then vars+=("${unlock[@]}"); fi
+    if [[ "$config" == Release && "$kv" == STORE=* ]]; then echo "$name: a Release build takes no store states: not filmed" >&2; return 0; fi
+    vars+=("SIMCTL_CHILD_UNSTIR_$kv")
+  done
   xcrun simctl terminate "$udid" "$bundle" 2>/dev/null || true
   local snd="" began heard wav="shots/film/$name.caf" v0 v1 a0 took length=()
   began=$(mktemp)
@@ -51,7 +65,9 @@ film() {  # name seconds strip-filter KEY=VALUE...
     snd=$!
     sleep 1  # the audio first, so the take's first sounds are in it
   fi
-  xcrun simctl io "$udid" recordVideo --codec=h264 --force "$mp4" >/dev/null 2> >(python3 -u -c '
+  # recordVideo's H.264 drops some five frames, twice, about every two seconds, on an idle Mac and in a Release build
+  # alike (29 frames repeated in 20 s of editors-vortex-02 at 30 a second, 2026-11-23); its HEVC keeps them (2).
+  xcrun simctl io "$udid" recordVideo --codec="${FILM_CODEC:-hevc}" --force "$mp4" >/dev/null 2> >(python3 -u -c '
 import sys, time
 for line in sys.stdin:
     if "Recording started" in line:
@@ -63,6 +79,8 @@ for line in sys.stdin:
   v1=$(python3 -c 'import time; print(time.clock_gettime(time.CLOCK_UPTIME_RAW))')
   kill -INT "$rec"
   wait "$rec" || true
+  # The app's sound outlives the take otherwise, and the caller hands the Mac's output back to its speakers.
+  xcrun simctl terminate "$udid" "$bundle" 2>/dev/null || true
   v0=$(cat "$began")
   trash "$began"
   # recordVideo writes a frame only when the screen changes, so a take that ends on a still screen ends early; its
@@ -126,8 +144,8 @@ fi
 film back-swipe 3 "fps=8,scale=180:-1,tile=8x3:padding=4" LEVEL=5 BACKSWIPE=run
 film tour 8 "fps=4,scale=200:-1,tile=9x4:padding=4" TOUR=1 OPEN=1
 # The tier strip: plughole swiped to whirlpool (open), swiped to vortex (locked, 20 ticks lit), then plughole tapped.
-par27=$(printf '0%.0s' {1..27})
-film tier-switch 11 "fps=6,scale=180:-1,tile=11x6:padding=4" TIERDEMO=1 BESTS=plughole:$par27,whirlpool:00001000000200000100
+par30=$(printf '0%.0s' {1..30})
+film tier-switch 11 "fps=6,scale=180:-1,tile=11x6:padding=4" TIERDEMO=1 BESTS=plughole:$par30,whirlpool:00001000000200000100
 # The twins' heartbeat, still: from 2.2 s in (the neural web lands about 2 s after launch), one beat at 20 frames a second.
 film heartbeat-maelstrom22-chainmail 3.5 "trim=start=2.2,setpts=PTS-STARTPTS,$tank,fps=20,scale=240:-1,tile=5x4:padding=4" TIER=maelstrom LEVEL=22
 film heartbeat-maelstrom18-neurons 3.5 "trim=start=2.2,setpts=PTS-STARTPTS,$tank,fps=20,scale=240:-1,tile=5x4:padding=4" TIER=maelstrom LEVEL=18
@@ -265,7 +283,7 @@ warm() {  # level
   local caches stamp=shots/film/.warmed
   caches="$(xcrun simctl get_app_container "$udid" "$bundle" data)/Library/Caches"
   touch "$stamp"
-  SIMCTL_CHILD_UNSTIR_PACK=lens SIMCTL_CHILD_UNSTIR_LEVEL=$1 \
+  env SIMCTL_CHILD_UNSTIR_PACK=lens SIMCTL_CHILD_UNSTIR_LEVEL="$1" "${unlock[@]}" \
     xcrun simctl launch --terminate-running-process "$udid" "$bundle" >/dev/null
   for _ in $(seq 120); do [[ -n "$(find "$caches" -name 'halftone-*' -newer "$stamp" 2>/dev/null)" ]] && break; sleep 1; done
   sleep 2
@@ -292,6 +310,11 @@ film lens-08-solve 19 "$tank,fps=1.5,scale=220:-1,tile=7x4:padding=4" PACK=lens 
 if wants lens-12-solve; then warm 12; fi
 film lens-12-solve 21 "$tank,fps=1.5,scale=220:-1,tile=8x4:padding=4" PACK=lens LEVEL=12 OWNED=lens FINGER=1 REST=2.5 \
   MOVES=3:-5,0:-1,2:+2,1:-3,3:+4,0:-2,2:-3
+# Lens's deepest level (75: 36 entries, five lenses), its top two entries off and both undone: a pop and an undo
+# draw through the chain until the next stored map lands.
+if wants lens-75-undo; then warm 75; fi
+film lens-75-undo 12 "$tank,fps=2,scale=220:-1,tile=8x3:padding=4" PACK=lens LEVEL=75 OWNED=lens FINGER=1 REST=1.5 \
+  MOVES=1:-1,0:-1,u,u
 # A purchase landing on Lens's card 4 s in (UNSTIR_LANDS), the taste played: the owned line slides in and the pill
 # becomes play 04; then the same scrolled to the list, where the locks dissolve in turn.
 film card-lens-lands 7 "fps=4,scale=200:-1,tile=7x4:padding=4" CARD=lens STORE=lens:unowned BESTS=lens:000 LANDS=4 CLOCK=5.4
@@ -316,6 +339,21 @@ film editors-whirlpool-03 24 "$whole" TIER=whirlpool LEVEL=3 CLEAN=1 OPEN=1 FING
 film editors-vortex-02 24 "$whole" TIER=vortex LEVEL=2 CLEAN=1 OPEN=1 FINGER=1 REST=0.2 MOVES=3:+8,4:+7,0:-4
 film editors-maelstrom-01 24 "$whole" TIER=maelstrom LEVEL=1 SWIRLED=1 TANKTURNED=1 OPEN=1 FINGER=1 REST=0.2 \
   MOVES=-1:+1,2:+8,3:-7,0:+4
+# Maelstrom 30, maelstrom's last level, solved at par by a drawn fingertip: its 36 moves, four of them the tank's,
+# as scripts/solve.sh prints its optimal line.
+film maelstrom-30-solve 110 "fps=1,scale=150:-1,tile=11x10:padding=4" TIER=maelstrom LEVEL=30 SWIRLED=1 TANKTURNED=1 OPEN=1 \
+  FINGER=1 REST=0.2 MOVES=4:-6,0:+8,-1:+3,5:-5,0:+4,6:-8,0:+7,6:-4,0:+2,4:+2,0:+7,6:-4,5:+3,-1:+3,5:+6,4:-8,6:+4,5:+7,6:+4,5:+2,0:-5,4:-8,5:-3,-1:+3,6:+7,5:+6,6:-5,1:-8,0:+7,4:+4,-1:-2,6:-6,0:+8,4:+5,5:+2,6:+2
+# Charybdis, unstirred at par by a drawn fingertip along the solver's line (`scripts/charybdis-levels.py line`): 01, whose
+# first try is the locked ward, refused at no cost, and the hardest of the chapter (CHARYBDIS_HARD, its number).
+keys=(TIER=charybdis OPEN=1 FINGER=1 REST=0.6 TURN=0.16)
+if wants charybdis-01; then
+  film charybdis-01 30 "$whole" "${keys[@]}" LEVEL=1 MOVES=2:-4,$(scripts/charybdis-levels.py line 1)
+fi
+hard=${CHARYBDIS_HARD:-$(grep -c '"level\.C[0-9]*\.title"' Sources/Levels.swift)}
+if wants "charybdis-$hard"; then
+  film "charybdis-$hard" 125 "fps=1/3,scale=150:-1,tile=10x5:padding=4" "${keys[@]}" LEVEL="$hard" \
+    MOVES="$(scripts/charybdis-levels.py line "$hard")"
+fi
 # Lens from a warm start (R-reel = B): its halftone bakes for half a minute on a fresh install and the opening waits
 # on it, so a launch first bakes it into Caches, which the take then reads.
 if wants editors-lens-03; then
@@ -330,15 +368,16 @@ film editors-lens-03 24 "$whole" PACK=lens LEVEL=3 OPEN=1 FINGER=1 REST=0.2 MOVE
 film editors-escapement-02 24 "$whole" PACK=escapement LEVEL=2 OPEN=1 FINGER=1 REST=0.2 MOVES=2:4,0:1,1:-3
 film editors-prism-01 24 "$whole" PACK=prism LEVEL=1 OPEN=1 FINGER=1 REST=0.2 MOVES=0:-4,1:+3,2:-3
 # The packs' layers in play (scripts/layers-film.sh films them with sound): Lens 25, Escapement 29 and Prism 30 each
-# played by a drawn fingertip through its line in sound-src/layers-in-play.tsv, wrong moves and undos and all, its
-# studies halved, to the solve and on under the card, each pack owned. Lens's halftone is baked first, as for
+# played by a drawn fingertip through its line in sound-src/layers-in-play.tsv, wrong moves and undos and all, every
+# pause cut to 3 s (Jack, 2026-11-23: the stuck player's studies left 15-23 s of a still tank), to the solve and on
+# under the card, each pack owned. Lens's halftone is baked first, as for
 # editors-lens-03.
 layer() {  # name pack level ratchet
   wants "$1" || return 0
   local secs line
-  read -r secs line < <(python3 scripts/layers.py moves sound-src/layers-in-play.tsv "$2" "$4" 0.5)
+  read -r secs line < <(python3 scripts/layers.py moves sound-src/layers-in-play.tsv "$2" "$4" 0.5 3)
   if [[ "$2" == lens ]]; then
-    SIMCTL_CHILD_UNSTIR_PACK=lens SIMCTL_CHILD_UNSTIR_LEVEL="$3" SIMCTL_CHILD_UNSTIR_OWNED=lens \
+    env SIMCTL_CHILD_UNSTIR_PACK=lens SIMCTL_CHILD_UNSTIR_LEVEL="$3" "${unlock[@]}" \
       xcrun simctl launch --terminate-running-process "$udid" "$bundle" >/dev/null
     local caches
     caches="$(xcrun simctl get_app_container "$udid" "$bundle" data)/Library/Caches"
@@ -357,13 +396,17 @@ layer layer-prism-30 prism 30 0
 film store-open-L12 10 "$tank,fps=6,scale=240:-1,tile=6x5:padding=4" LEVEL=12 OPEN=1
 film store-whirlpool-03 24 "$whole" TIER=whirlpool LEVEL=3 OPEN=1 FINGER=1 REST=0.2 MOVES=1:-4,0:+4,2:-3,1:+6
 # The curtain call (`Payoff`), which the solve that finishes a tier, a paid pack or the free game plays before its
-# card: plughole 27, maelstrom 27, Lens 25 (its halftone baked first, as for lens-08-solve) and Escapement 30, each
+# card: plughole 30, charybdis's last, Lens 25 (its halftone baked first, as for lens-08-solve) and Escapement 30, each
 # on a two-stir stand-in for its scramble, autoplayed, every other level of its tier or pack holding a best. Each
 # strip starts as the level's last stir lands. Then the game's and a tier's under Reduce Motion.
 pay="trim=start=1.5,setpts=PTS-STARTPTS,crop=iw:ih*0.86:0:ih*0.05,fps=3,scale=180:-1"
-pay_tier=(LEVEL=27 STACK=0:+3,1:-4 AUTOPLAY=1 BESTS=plughole:cc0c0cc0cc0ccc0c0ccc0c0c0c-)
-pay_game=(TIER=maelstrom LEVEL=27 STACK=0:+3,1:-4 PAR=2 AUTOPLAY=1 OWNED=first-stir
-  BESTS=plughole:ccccc0ccccccc0cccccccc0cccc,whirlpool:cc0c0cc0cc0ccc0c0ccc0c0c0cc,vortex:c00c0c00cc0c0c000c0cc000c0c,maelstrom:0c00102c0010c00020c0100c00-)
+pay_tier=(LEVEL=30 STACK=0:+3,1:-4 AUTOPLAY=1 BESTS=plughole:cc0c0cc0cc0ccc0c0ccc0c0c0cc0c-)
+# The last tier's last level, however many it has, on the stand-in with its keys dropped; every other level a best,
+# one character a level, which the harness reads as far as a tier goes.
+last=$(grep -c '"level\.C[0-9]*\.title"' Sources/Levels.swift)
+bests=plughole:ccccc0ccccccc0cccccccc0ccccccc,whirlpool:cc0c0cc0cc0ccc0c0ccc0c0c0cc0c0,vortex:c00c0c00cc0c0c000c0cc000c0c0c0
+bests+=,maelstrom:0c00102c0010c00020c0100c00c0c0,charybdis:$(printf 'c0%.0s' {1..18} | cut -c1-$((last - 1)))-
+pay_game=(TIER=charybdis LEVEL=$last STACK=0:+3,1:-4 PAR=2 KEYS= AUTOPLAY=1 OWNED=first-stir BESTS=$bests)
 film payoff-tier 10 "$pay,tile=9x3:padding=4" "${pay_tier[@]}"
 film payoff-game 14 "$pay,tile=10x4:padding=4" "${pay_game[@]}"
 if wants payoff-lens; then warm 25; fi

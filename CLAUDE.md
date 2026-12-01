@@ -121,6 +121,7 @@ edit `project.yml`, not `Unstir.xcodeproj`. Build products go to `build/` (gitig
   skip under `CODE_SIGNING_ALLOWED=NO`, since storekitd refuses a test session for a host app without
   `get-task-allow`; the script signs ad hoc with `StoreKit/Test.entitlements` into `build/store`.
 - Solver: `scripts/solve.sh <layout> <scramble> [seized knobs, comma-separated] [lenses=slots] [masks=slot:channel]`
+  `[keys=ward:key@mark]` (Charybdis's, `KeySolver`)
   (e.g. `quad 0:+3,2:-4 0` or `tri 2:+2,0:+3,1:+4 masks=0:r,1:c`; a swirl layout by its name, `quadSwirl`, its swirl never seized or a lens) prints the optimum (and what untwisting alone takes when a
   detour beats it), the park rule's fewest and most moves over its ties under each parking, the no-lookahead count
   and planning gap, one-visit and last-ring ties, whether it needs a plan (no rule's best tie reaches the
@@ -129,16 +130,20 @@ edit `project.yml`, not `Unstir.xcodeproj`. Build products go to `build/` (gitig
   out of Levels.swift, so that struct stays top-level there. `scripts/solve.sh escapement <layout> <scramble> <clocks>
   [limit]` (e.g. `escapement hex <scramble> 1+,4-`, clocks as `problems.tsv` writes them) runs the app's own prover
   (`Solver.escapement`) instead: the fewest moves with the clocks ticking after each, under the same rule, a line,
-  waits and all, and every first move that reaches it.
+  waits and all, and every first move that reaches it. `scripts/solve.sh lab <layout> <scramble> [keys=2:0@3] [keel=n] [flip] [exhaustive|deep]` proves a
+  level under the fifth chapter's candidate rules (`LabRules`, `docs/fifth-chapter.md`).
 - Escapement's prover: `scripts/escapement.sh check <layout> <scramble> <clocks> [span] [quick]` (clocks as rods in tick
   order, each `+` or `-` for wound back, e.g. `hex <scramble> 1+,4-`) plays the pack's rule on `Array.commit`: every move
   (a turn, or `wait`) ticks each running clock one step, and a tick that pushes loses, as does the last clock stopping
   with twists left (Jack, round 9), so no line takes more moves than the clocks owe. It prints the
   optimum and its proof, absolute when par is what the clocks owe, the lines and keys at par over turns of up
   to `span` steps, and each move of the line with the alternatives that would lose. `build` deals problems backwards from a line,
-  and `book scripts/escapement/problems.tsv` proves the book (`docs/escapement-problems.md`, about eight
-  minutes). `ESC_RULE=lab` plays the lab's re-grab instead of the final tick, `ESC_PUSHED=1` plays on past a pushed
-  tick, and `ESC_WAIT=0` plays without the wait. It builds `build/escapement/prove` as `solve.sh` does.
+  and `book scripts/escapement/problems.tsv` proves the book (`docs/escapement-problems.md`, under two minutes; every
+  turn up to ±6 for 1 to 30, whole heals and waits from 31); `measure` prints each problem's decoys, how far they run
+  and bits. `scripts/escapement/pools.sh` deals pools, `scripts/escapement/pools-31-90.sh` those 31 to 90 came from,
+  and `scripts/escapement/pick.py` picks a plan's slots from them. `ESC_RULE=lab` plays the lab's re-grab instead of the
+  final tick, `ESC_PUSHED=1` plays on past a pushed tick, `ESC_WAIT=0` plays without the wait, and `ESC_WAIT=one` a
+  wait that ticks the tapped clock alone. It builds `build/escapement/prove` as `solve.sh` does.
 - Vortex's levels: `scripts/vortex-levels/pools.sh <dir>` deals seeded scrambles on the swirl layouts with the frozen
   generator through `scripts/vortex-levels.sh search` (built like `build/solve`, with the generator cut out of
   Levels.swift too), keeping those whose optimum is their entry count, one TSV per band; `scripts/vortex-levels/pick.py
@@ -152,7 +157,9 @@ edit `project.yml`, not `Unstir.xcodeproj`. Build products go to `build/` (gitig
   `shots/<name>.png`, with a description of each in `shots/index.txt`.
 - Films: `scripts/film.sh [pattern]` records animations to `shots/film/*.mp4` with a frame strip each (needs ffmpeg);
   a pattern ending in `$` films only the case of that name, as `rim-swirl` alone would also film `rim-swirl-push`.
-  Both take the first "Pro Max" simulator, or `UNSTIR_SIM`'s. A film over 9.5 MB is shrunk
+  Both take the first "Pro Max" simulator, or `UNSTIR_SIM`'s. It records HEVC, as recordVideo's H.264 drops frames in pairs every two seconds
+  (`FILM_CODEC`); `FILM_CONFIG=Release` films the Release build, which takes no store states, and the promotional scripts
+  (`layers-film.sh`, `editors-film.sh`, `store-media.sh`) do unless it is set. A film over 9.5 MB is shrunk
   to 660 px wide for a PR comment unless `FILM_FULL=1`; `FILM_SOUND=1` plays the take's sound and records it from
   BlackHole into the film, with the Mac's output already switched there (`store-media.sh sound`), placed on the
   video's clock by when each recorder started; its recorder (`scripts/film-sound/main.swift`, built by `swiftc`) fails
@@ -207,18 +214,20 @@ edit `project.yml`, not `Unstir.xcodeproj`. Build products go to `build/` (gitig
   square corners, 72 dpi (needs Pillow).
 - Picture lab: `scripts/picture-lab.sh render <picture> <out.png> [seed] [t] [side px] [layout stack]` draws a live
   picture on the Mac's GPU, stirred by a stack if given; `scripts/picture-lab.sh bench <picture>...` times each
-  picture's fill against the glass and a stack entry of four-tap work. It knows the glass and vortex's family, and
+  picture's fill against the glass and a stack entry of four-tap work. It knows the glass, vortex's family and Mineral's four, and
   builds `build/picture-lab/lab` with `swiftc` from Twist.swift, VortexPictures.swift, `SplitMix64` cut out of
   Levels.swift and `Picture.cells` cut out of LivePictures.swift. The Mac's GPU clock wanders: read the
   scaled-to-glass column over a few runs. `scripts/vortex-family-sheet.py` lays the `vortex-family-*` shots out as
   one sheet.
+- Escapement's plates: `scripts/escapement-art.sh render|check <problem> ...` draws and measures one on the Mac, `deal`
+  through its scramble; `scripts/escapement-art-sheet.py plates|deals|shots <from> <to>` lays them out.
 - Prism's specimens: `scripts/prism-levels.sh table` measures every specimen in Pack.swift (depth, the solver's
   optimum, what is free under the masks and read white, blocked knobs, right moves per step, the shader's assumed cost,
   and the shares of the glass showing ghosts and three-way splits, the readability limits); `check <layout> <masks>
   <scramble>` measures one and `search <layout> <depth> <palette> <from> <to>` deals seeded ones over a white bottom rod,
   keeping those at par; `read` prints whether each move's count shows in its rod's core (a rod stirred twice shows
-  the sum). `scripts/prism-levels/pick.py <pool dir>` picks the trays from the pools.
-  `scripts/prism-plates.sh render <plate> <out.png> [side] [layout]` draws a plate on the Mac, and `check` prints each
+  the sum). `scripts/prism-levels/pick.py <pool dir>` picks the trays from the pools; trays 6 to 15's from `scripts/prism-levels/pools.sh <dir>`'s, with `--deep`.
+  `scripts/prism-plates.sh render <plate> <out.png> [side] [layout]` draws a plate on the Mac (`PLATE_ONLY=<Name>` builds that plate alone), and `check` prints each
   core's lit share and how much of it a 30° step moves, as the test measures. `deal <plate> <layout> <masks>
   <scramble> <out.png>` draws a deal.
 - Lens's tables: `scripts/lens-table.py [docs/lens-design.md] [--pitches 4] [--solve]` reads the level rows of

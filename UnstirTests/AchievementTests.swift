@@ -14,6 +14,7 @@ final class AchievementTests: XCTestCase {
             ("down_the_plughole", "Down the Plughole", 15, false),
             ("into_the_vortex", "Into the Vortex", 20, false),
             ("the_maelstrom", "The Maelstrom", 25, false),
+            ("past_charybdis", "Past Charybdis", 25, false),
             ("unstirred", "Unstirred", 50, false),
             ("no_wake", "No Wake", 10, false),
             ("turn_of_the_tide", "Turn of the Tide", 5, false),
@@ -35,7 +36,7 @@ final class AchievementTests: XCTestCase {
             XCTAssertEqual(a.hidden, p.3, a.title)
             XCTAssertFalse(a.goal.isEmpty || a.earned.isEmpty, a.title)
         }
-        XCTAssertEqual(Achievement.allCases.map(\.points).reduce(0, +), 255)
+        XCTAssertEqual(Achievement.allCases.map(\.points).reduce(0, +), 280)
         XCTAssertEqual(Set(Achievement.allCases.map(\.id)).count, pinned.count)
         XCTAssertEqual(Set(Achievement.allCases.map(\.title)).count, pinned.count)
         XCTAssertEqual(Achievement.allCases.filter(\.flagged), [.unstirred, .noWake, .aWeekOfTanks, .overTheLip])
@@ -69,10 +70,10 @@ final class AchievementTests: XCTestCase {
     }
 
     /// Each tier's is the next tier open, read without the developer unlock: every level of the tier below solved, at
-    /// any score.
+    /// any score. The last tier's, with no tier above, is every level of it solved.
     func testEachTierOpensItsOwn() {
         let tiers: [(Achievement, Tier)] = [(.downThePlughole, .plughole), (.intoTheVortex, .whirlpool),
-                                             (.theMaelstrom, .vortex)]
+                                             (.theMaelstrom, .vortex), (.pastCharybdis, .charybdis)]
         for (a, tier) in tiers {
             let all = tier.levels.map(\.id)
             XCTAssertEqual(a.percent(Record(best: bests(all))), 100, a.title)

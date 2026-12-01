@@ -2,17 +2,17 @@ menu.png  Menu before plughole 01 is solved, where backing out of it lands (a fr
 menu-unlocked.png  Menu with every row unlocked (UNSTIR_UNLOCK).
 menu-whirlpool-locked.png  Menu before plughole 01 is solved, looking at whirlpool: locked, its rows dimmed, no plughole tick lit.
 menu-whirlpool-open.png  Menu on whirlpool, opened by every plughole level solved: its level 01 playable, vortex still locked.
-menu-vortex-locked.png  Menu looking at vortex, 20 of whirlpool's 27 solved (05, 12 and 18 over par): ticks 01 to 20 lit, and under them short: 21–27, opening 21, the first not played.
+menu-vortex-locked.png  Menu looking at vortex, 20 of whirlpool's 30 solved (05, 12 and 18 over par): ticks 01 to 20 lit, and under them short: 21–30, opening 21, the first not played.
 menu-vortex-open.png  Menu on vortex, opened by every whirlpool level solved: its level 01 playable, maelstrom still locked.
-menu-maelstrom-locked.png  Menu looking at maelstrom, vortex 01 at par and 02 over: two of vortex's 27 ticks lit.
+menu-maelstrom-locked.png  Menu looking at maelstrom, vortex 01 at par and 02 over: two of vortex's 30 ticks lit.
 menu-maelstrom.png  Menu on maelstrom with every row unlocked (UNSTIR_UNLOCK).
 menu-mid-switch.png  Menu mid-switch: whirlpool's list unstirring into place, held 0.4 turns short and a third faded (UNSTIR_TIERSPIN).
 first-launch.png  A fresh install's first screen (UNSTIR_FRESH): plughole 01 once its opening has played, as a plain launch opens it, its note lit and under it, once ever, the line pointing at the settings.
-first-launch-pointer.png  The same, its note at rest after 4 s: the note and the settings line under it at one strength, the knob lesson's ghost finger on knob 0 clear of both.
+first-launch-pointer.png  The same, its note at rest after 4 s, the knob lesson's ghost finger on knob 0 clear of it.
 menu-after-01.png  Menu with 01 solved: next: 02 · Drip over the list.
 menu-modes-new.png  Menu on whirlpool with every plughole level at par: the daily and endless rows appear under today, one line each, each marked new, under next: 01.
 menu-daily-run.png  The same with today's daily and the three before it solved: its marks at the daily row's right as on every row and 4 days running under its title, neither row new any more.
-menu-all-done.png  Menu with every tier's levels solved, plughole's clean and the rest at par, the daily run four days and endless's best 9: all four tiers open, three marks on every plughole row.
+menu-all-done.png  Menu with every tier's levels solved, plughole's clean and the rest at par, the daily run four days and endless's best 9: all five tiers open, three marks on every plughole row.
 menu-daily-frost.png  Menu on whirlpool, today a frost day (2026-10-15, two knobs frozen): the daily's row says frost day under its title.
 menu-daily-plain.png  The same on a plain day (2026-10-01): the daily's row one line, as on any day before a run.
 menu-daily-frost-large.png  The frost day at accessibility type (accessibility3), on plughole with every level at par so the list lands at its top: frost day under the title, which keeps the row's width.
@@ -25,7 +25,7 @@ archive-day.png  The daily from five days ago, opened from the archive: its own 
 menu-tried.png  Plughole 01 to 13 solved and 14 tried: three hollow marks on 14's row.
 menu-no-dock.png  Plughole 01 to 08 solved: no pack dock yet.
 menu-landing.png  A cold launch with plughole 01 to 13 solved: the list centred on 14, the first level without a best.
-menu-list-end.png  A cold launch with plughole 01 to 26 solved: the list centred on 27, its last, and under it the sandbox's row under anything goes (Debug; Release has neither).
+menu-list-end.png  A cold launch with plughole 01 to 29 solved: the list centred on 30, its last, and under it the sandbox's row under anything goes (Debug; Release has neither).
 menu-locktap.png  Plughole 01 to 13 solved, 15 tapped though locked: it shakes and says solve 14 to open for two seconds (held by UNSTIR_LOCKTAP); 14, the frontier, keeps its hairline lit.
 menu-back-left.png  Back from plughole 12 left mid-level, a replay with 01 to 20 solved: the list centred on 12.
 back-swipe.png  Plughole 05 held 40% into an edge swipe back: the level sliding right over the menu, centred on 05, 01 to 04 solved.
@@ -33,8 +33,8 @@ menu-back-swiped.png  Back from plughole 12 by the edge swipe: the list centred 
 menu-back-solved.png  Back from plughole 14's result card after a solve: the list centred on 15, the row next › opens.
 menu-mid-switch-scrolled.png  The list launched onto 14 (01 to 13 solved) and held a little way into a stir: the stirred copy shows the rows on screen, 10 to 19, not the list's top, and 14's hairline in the margin.
 menu-switch-landing.png  Plughole all at par, swiped to whirlpool (UNSTIR_TIERDEMO), 01 to 20 played: the list landed centred on 21, scrolled under the stir.
-menu-switch-locked.png  Plughole all at par, swiped to whirlpool and on to vortex (UNSTIR_TIERDEMO), 20 of whirlpool's 27 solved: vortex is locked, so the list landed on its header, over the gate and its short list.
-menu-back-up.png  Up a notch from plughole 27 into whirlpool 01, then back: the menu on whirlpool, not plughole.
+menu-switch-locked.png  Plughole all at par, swiped to whirlpool and on to vortex (UNSTIR_TIERDEMO), 20 of whirlpool's 30 solved: vortex is locked, so the list landed on its header, over the gate and its short list.
+menu-back-up.png  Up a notch from plughole 30 into whirlpool 01, then back: the menu on whirlpool, not plughole.
 card-back-solved.png  Back from Lens 02's result card after a solve, Lens's card up (UNSTIR_CARD): the card centred on 03, the row next › opens.
 grid-d1.png  grid, depth-1 scramble 0:+4 (rod:steps, 30 degrees per step, bottom first).
 grid-d2.png  grid, depth-2 scramble 1:+5,2:-4 (rod:steps, 30 degrees per step, bottom first).
@@ -64,7 +64,7 @@ level18.png  Level 18 with its full scramble and its note.
 level19.png  Level 19 with its full scramble and its note.
 level22.png  Level 22 with its full scramble and its note.
 level23.png  Level 23 with its full scramble and its note.
-level27.png  Level 27 with its full scramble and its note.
+level30.png  Level 30 with its full scramble and its note.
 level05.png  Level 05 with its full scramble and its note.
 level11.png  Level 11 with its full scramble and its note.
 level15.png  Level 15 with its full scramble and its note.
@@ -99,19 +99,19 @@ level-over-par.png  The same a push later: moves 6 / par 5 in magenta.
 result-veil.png  Level 11 solved in 9, four over par: the picture under the card veiled at 0.2, its most.
 result-clean.png  Level 06 (city) result card after a harness solve with nothing wasted: three marks, clean, next alone.
 result-replay.png  Level 06 (city) replayed at par with nothing wasted, started before (UNSTIR_TRIED) so no first try, no best saved yet: three marks and clean, as a level earns clean on any try.
-result-undone.png  Level 06 (city) solved at par with a stir undone on the way: two marks, at par, clean needs no undo or reset, again beside next.
+result-undone.png  Level 06 (city) solved at par with a stir undone on the way: two marks, at par, again beside next.
 result-again-best.png  Level 05 result card over par against a stored best of +6: the line new best, was +6, and again beside next.
-result-fullest.png  Plughole 27 replayed at par with a stir undone against a stored best of +6, every other plughole level at par: clean needs no undo or reset, the new best's line, again, and up a notch to WHIRLPOOL, the fullest card a tier level shows.
+result-fullest.png  Plughole 30 replayed at par with a stir undone against a stored best of +6, every other plughole level at par: the new best's line, again, and up a notch to WHIRLPOOL, the fullest card a tier level shows.
 result-pack-complete.png  Lens 25 solved, Lens 01 to 24 solved before: Lens complete · 25 panels under the facts, and under it a quiet try Escapement (First Stir and Lens owned, so the first unowned pack on a Debug shelf is Escapement, as on Release's).
-result-every-tier.png  Maelstrom 27 solved, every other free level at par: every tier unstirred under the facts, and a quiet try Lens (First Stir owned, as Release doesn't sell it).
-result-ladder-end.png  Maelstrom 27 solved, the rest of the ladder short: no completion, and once, a quiet more puzzles in the packs, opening Lens's card (First Stir owned, as Release doesn't sell it).
-tier-up.png  Vortex 27 result card, maelstrom open: the card's one button, its whole width, up a notch to MAELSTROM in maelstrom's sweep, glowing.
+result-every-tier.png  Charybdis 30 solved, every other free level at par: every tier unstirred under the facts, and a quiet try Lens (First Stir owned, as Release doesn't sell it).
+result-ladder-end.png  Charybdis 30 solved, the rest of the ladder short: no completion, and once, a quiet more puzzles in the packs, opening Lens's card (First Stir owned, as Release doesn't sell it).
+tier-up.png  Vortex 30 result card, maelstrom open: the card's one button, its whole width, up a notch to MAELSTROM in maelstrom's sweep, glowing.
 tier-up-locked.png  The same with maelstrom still closed, no other vortex level solved (as levels open in order, plain play never reaches this): as bright, with a lock, saying how many vortex levels are unsolved; it opens the menu on maelstrom's gate.
 tier-up-midway.png  Plughole 05 solved at par, the last plughole level without a best: its card goes up a notch to WHIRLPOOL, though 05 is not the tier's last.
-tier-up-gate-landing.png  Where that button lands: the menu on maelstrom's gate, vortex 01 to 24 solved (04, 11 and 22 over par): 24 ticks lit, short: 25–27.
+tier-up-gate-landing.png  Where that button lands: the menu on maelstrom's gate, vortex 01 to 24 solved (04, 11 and 22 over par): 24 ticks lit, short: 25–30.
 daily-result.png  Today's daily, result card after a harness solve: two wasted stirs taken back, then the inverse word; again and share, sharing the card's width, and next daily in 7 h under them (UNSTIR_NOW=17:00).
 daily-clean.png  Today's daily solved at par on its first try with nothing wasted: three marks, clean, share and next daily in 7 h.
-daily-practice.png  Today's daily solved at par as practice, as again on its card plays it (Jack's call P1 = B; UNSTIR_TRIED stands in for the first try): clean counts on the first try, no best line, again, share and next daily in 7 h.
+daily-practice.png  Today's daily solved at par as practice, as again on its card plays it (Jack's call P1 = B; UNSTIR_TRIED stands in for the first try): no best line, again, share and next daily in 7 h.
 daily-share-sheet.png  The same, with the system share sheet open on its share line (UNSTIR_SHARESHEET: the sheet its share button opens, opened without a tap).
 daily-share-supporter.png  The share sheet over the daily's card with a pack owned: the share line's name carries the supporter mark, Unstir 2026-11-02 ✦.
 wave-0.4.png  Level 13 solved through the real commit path, solve wave held at radius 0.4 from the last-turned rod.
@@ -128,7 +128,7 @@ whirlpool09.png  Whirlpool level 09 with its full scramble.
 whirlpool14.png  Whirlpool level 14 with its full scramble.
 whirlpool19.png  Whirlpool level 19 with its full scramble.
 whirlpool23.png  Whirlpool level 23 with its full scramble.
-whirlpool27.png  Whirlpool level 27 with its full scramble.
+whirlpool30.png  Whirlpool level 30 with its full scramble.
 whirlpool-probe-short.png  Whirlpool level 12 (square) on the glass, mid-drag: top rod 3 turned back +3 of its 4 steps, one detent short of the heal.
 whirlpool-probe-heal.png  Whirlpool level 12 (square) on the glass, mid-drag: top rod 3 turned back all 4 steps, so its seam heals.
 whirlpool-probe-over.png  Whirlpool level 12 (square) on the glass, mid-drag: top rod 3 turned back 5 steps, one detent past the heal.
@@ -142,15 +142,39 @@ whirlpool-grab-overlap-marbling.png  Whirlpool 25 (hex, marbling), a finger just
 whirlpool-count-marbling.png  Whirlpool 22 (pentagon, marbling), finger down below rod 2 and carried +4 steps round: four dashes, +4 off the finger.
 whirlpool-count-hex-below.png  Whirlpool 25 (hex, marbling), finger down to the lower right of rod 4 and carried +2 steps round to just under it: +2 swung off the hub's knob straight above.
 whirlpool-result.png  Whirlpool level 05 result card after a harness solve: two wasted stirs taken back, then the inverse word (+2 over par).
-whirlpool24-chainmail.png  Whirlpool level 24 (chainmail) with its full scramble.
+whirlpool28-chainmail.png  Whirlpool level 28 (chainmail) with its full scramble.
 whirlpool16-coral.png  Whirlpool level 16 (coral) with its full scramble.
 whirlpool20-neurons.png  Whirlpool level 20 (neurons) with its full scramble.
-whirlpool25-marbling.png  Whirlpool level 25 (marbling) with its full scramble.
-maelstrom27-glass.png  Maelstrom level 27 (glass twin) with its full scramble.
-maelstrom22-chainmail.png  Maelstrom level 22 (chainmail twin) with its full scramble.
+whirlpool29-marbling.png  Whirlpool level 29 (marbling) with its full scramble.
+maelstrom29-glass.png  Maelstrom level 29 (glass twin) with its full scramble.
+maelstrom28-chainmail.png  Maelstrom level 28 (chainmail twin) with its full scramble.
 maelstrom8-coral.png  Maelstrom level 8 (coral twin) with its full scramble.
 maelstrom18-neurons.png  Maelstrom level 18 (neurons twin) with its full scramble.
-maelstrom24-marbling.png  Maelstrom level 24 (marbling twin) with its full scramble.
+maelstrom30-marbling.png  Maelstrom level 30 (marbling twin) with its full scramble.
+finale-plughole28.png  The plughole chapter's level 28, one of its three finales, as dealt.
+finale-plughole28-solved.png  The plughole chapter's level 28 solved at par: its card over the clean picture.
+finale-plughole29.png  The plughole chapter's level 29, one of its three finales, as dealt.
+finale-plughole29-solved.png  The plughole chapter's level 29 solved at par: its card over the clean picture.
+finale-plughole30.png  The plughole chapter's level 30, one of its three finales, as dealt.
+finale-plughole30-solved.png  The plughole chapter's level 30 solved at par: its card over the clean picture.
+finale-whirlpool28.png  The whirlpool chapter's level 28, one of its three finales, as dealt.
+finale-whirlpool28-solved.png  The whirlpool chapter's level 28 solved at par: its card over the clean picture.
+finale-whirlpool29.png  The whirlpool chapter's level 29, one of its three finales, as dealt.
+finale-whirlpool29-solved.png  The whirlpool chapter's level 29 solved at par: its card over the clean picture.
+finale-whirlpool30.png  The whirlpool chapter's level 30, one of its three finales, as dealt.
+finale-whirlpool30-solved.png  The whirlpool chapter's level 30 solved at par: its card over the clean picture.
+finale-vortex28.png  The vortex chapter's level 28, one of its three finales, as dealt.
+finale-vortex28-solved.png  The vortex chapter's level 28 solved at par: its card over the clean picture.
+finale-vortex29.png  The vortex chapter's level 29, one of its three finales, as dealt.
+finale-vortex29-solved.png  The vortex chapter's level 29 solved at par: its card over the clean picture.
+finale-vortex30.png  The vortex chapter's level 30, one of its three finales, as dealt.
+finale-vortex30-solved.png  The vortex chapter's level 30 solved at par: its card over the clean picture.
+finale-maelstrom28.png  The maelstrom chapter's level 28, one of its three finales, as dealt.
+finale-maelstrom28-solved.png  The maelstrom chapter's level 28 solved at par: its card over the clean picture.
+finale-maelstrom29.png  The maelstrom chapter's level 29, one of its three finales, as dealt.
+finale-maelstrom29-solved.png  The maelstrom chapter's level 29 solved at par: its card over the clean picture.
+finale-maelstrom30.png  The maelstrom chapter's level 30, one of its three finales, as dealt.
+finale-maelstrom30-solved.png  The maelstrom chapter's level 30 solved at par: its card over the clean picture.
 seized-m01-home.png  Maelstrom 01 (square, coral twin) with knob 1 seized, tank at home.
 seized-m01-turned.png  Maelstrom 01 (square) with knob 1 seized, tank turned one step (90 degrees clockwise): the seams around knob 1 now ring knob 2.
 seized-m09-home.png  Maelstrom 09 (pentagon, marbling twin) with knobs 0 and 4 seized, tank at home.
@@ -201,25 +225,28 @@ vortex24.png  Vortex level 24 with its full scramble, the swirl never stirred: t
 vortex25.png  Vortex level 25 with its full scramble, the swirl never stirred: the swirl's cyan lesson inside the glass at the bottom.
 vortex26.png  Vortex level 26 with its full scramble, the swirl never stirred: the swirl's cyan lesson inside the glass at the bottom.
 vortex27.png  Vortex level 27 with its full scramble, the swirl never stirred: the swirl's cyan lesson inside the glass at the bottom.
+vortex28.png  Vortex level 28 with its full scramble, the swirl never stirred: the swirl's cyan lesson inside the glass at the bottom.
+vortex29.png  Vortex level 29 with its full scramble, the swirl never stirred: the swirl's cyan lesson inside the glass at the bottom.
+vortex30.png  Vortex level 30 with its full scramble, the swirl never stirred: the swirl's cyan lesson inside the glass at the bottom.
 vortex01-swirled.png  Vortex 01 once the player has stirred with the swirl before: no lesson.
 vortex01-both.png  Vortex 01 with knob 1 seized (UNSTIR_SEIZED), neither ever used: the tank's amber lesson outside the bezel at the top, the swirl's cyan one inside the glass at the bottom.
 vortex21-both.png  Vortex 21 (hex) with knobs 2 and 5 seized, neither ever used: both lessons, the amber outside the bezel, the cyan inside the glass.
 vortex-result.png  Vortex level 05 result card after a harness solve: two wasted stirs taken back, then the inverse word (+2 over par), next in vortex's blue.
 vortex-plughole-01.png  Vortex level 01 with its full scramble on plughole's grid, the swirl never stirred.
 vortex-plughole-14.png  Vortex level 14 with its full scramble on plughole's grid, the swirl never stirred.
-vortex-plughole-27.png  Vortex level 27 with its full scramble on plughole's grid, the swirl never stirred.
+vortex-plughole-30.png  Vortex level 30 with its full scramble on plughole's grid, the swirl never stirred.
 vortex-family-isobars-clean.png  Vortex's isobars, clean: the sandbox's square with a swirl, nothing stirred.
 vortex-family-ephemeris-clean.png  Vortex's ephemeris, clean: the sandbox's square with a swirl, nothing stirred.
 vortex-family-cords-clean.png  Vortex's cords, clean: the sandbox's square with a swirl, nothing stirred.
 vortex-family-isobars-01.png  Vortex level 01 with its full scramble on its own isobars, its lesson learnt.
 vortex-family-isobars-14.png  Vortex level 14 with its full scramble on its own isobars, its lesson learnt.
-vortex-family-isobars-27.png  Vortex level 27 with its full scramble on its own isobars, its lesson learnt.
+vortex-family-isobars-30.png  Vortex level 30 with its full scramble on its own isobars, its lesson learnt.
 vortex-family-ephemeris-02.png  Vortex level 02 with its full scramble on its own ephemeris, its lesson learnt.
 vortex-family-ephemeris-13.png  Vortex level 13 with its full scramble on its own ephemeris, its lesson learnt.
 vortex-family-ephemeris-22.png  Vortex level 22 with its full scramble on its own ephemeris, its lesson learnt.
 vortex-family-cords-03.png  Vortex level 03 with its full scramble on its own cords, its lesson learnt.
 vortex-family-cords-16.png  Vortex level 16 with its full scramble on its own cords, its lesson learnt.
-vortex-family-cords-26.png  Vortex level 26 with its full scramble on its own cords, its lesson learnt.
+vortex-family-cords-29.png  Vortex level 29 with its full scramble on its own cords, its lesson learnt.
 rim-swirl.png  Rim: vortex 01, the swirl alone, its lesson learnt.
 rim-swirl-lesson.png  Rim: vortex 01, the swirl never stirred: its cyan lesson too, inside the glass.
 rim-swirl-held.png  Rim: vortex 01, the swirl held from the rim, 1.5 steps clockwise.
@@ -270,6 +297,56 @@ lens-22.png  Lens 22 as dealt, on its halftone panel (docs/lens-tables.md), the 
 lens-23.png  Lens 23 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
 lens-24.png  Lens 24 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
 lens-25.png  Lens 25 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-26.png  Lens 26 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-27.png  Lens 27 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-28.png  Lens 28 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-29.png  Lens 29 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-30.png  Lens 30 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-31.png  Lens 31 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-32.png  Lens 32 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-33.png  Lens 33 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-34.png  Lens 34 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-35.png  Lens 35 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-36.png  Lens 36 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-37.png  Lens 37 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-38.png  Lens 38 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-39.png  Lens 39 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-40.png  Lens 40 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-41.png  Lens 41 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-42.png  Lens 42 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-43.png  Lens 43 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-44.png  Lens 44 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-45.png  Lens 45 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-46.png  Lens 46 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-47.png  Lens 47 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-48.png  Lens 48 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-49.png  Lens 49 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-50.png  Lens 50 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-51.png  Lens 51 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-52.png  Lens 52 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-53.png  Lens 53 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-54.png  Lens 54 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-55.png  Lens 55 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-56.png  Lens 56 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-57.png  Lens 57 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-58.png  Lens 58 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-59.png  Lens 59 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-60.png  Lens 60 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-61.png  Lens 61 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-62.png  Lens 62 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-63.png  Lens 63 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-64.png  Lens 64 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-65.png  Lens 65 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-66.png  Lens 66 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-67.png  Lens 67 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-68.png  Lens 68 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-69.png  Lens 69 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-70.png  Lens 70 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-71.png  Lens 71 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-72.png  Lens 72 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-73.png  Lens 73 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-74.png  Lens 74 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
+lens-75.png  Lens 75 as dealt, on its halftone panel (docs/lens-tables.md), the pack owned.
 lens-01-clue.png  Lens 01's panel drawn clean, only its lenses magnified (0:+2): what is seen through each.
 lens-02-clue.png  Lens 02's panel drawn clean, only its lenses magnified (0:+1): what is seen through each.
 lens-03-clue.png  Lens 03's panel drawn clean, only its lenses magnified (0:+2): what is seen through each.
@@ -295,6 +372,56 @@ lens-22-clue.png  Lens 22's panel drawn clean, only its lenses magnified (0:+2,2
 lens-23-clue.png  Lens 23's panel drawn clean, only its lenses magnified (0:+2): what is seen through each.
 lens-24-clue.png  Lens 24's panel drawn clean, only its lenses magnified (2:+2,3:+2): what is seen through each.
 lens-25-clue.png  Lens 25's panel drawn clean, only its lenses magnified (0:+2,1:+2,3:+2,5:+2): what is seen through each.
+lens-26-clue.png  Lens 26's panel drawn clean, only its lenses magnified (0:+2,2:+2): what is seen through each.
+lens-27-clue.png  Lens 27's panel drawn clean, only its lenses magnified (2:+2,3:+2): what is seen through each.
+lens-28-clue.png  Lens 28's panel drawn clean, only its lenses magnified (1:+2,4:+2): what is seen through each.
+lens-29-clue.png  Lens 29's panel drawn clean, only its lenses magnified (0:+2,2:+2): what is seen through each.
+lens-30-clue.png  Lens 30's panel drawn clean, only its lenses magnified (0:+2,3:+2): what is seen through each.
+lens-31-clue.png  Lens 31's panel drawn clean, only its lenses magnified (1:+2,3:+2): what is seen through each.
+lens-32-clue.png  Lens 32's panel drawn clean, only its lenses magnified (1:+2,2:+2,3:+2): what is seen through each.
+lens-33-clue.png  Lens 33's panel drawn clean, only its lenses magnified (2:+2,6:+2): what is seen through each.
+lens-34-clue.png  Lens 34's panel drawn clean, only its lenses magnified (0:+2,3:+2): what is seen through each.
+lens-35-clue.png  Lens 35's panel drawn clean, only its lenses magnified (3:+2,5:+2): what is seen through each.
+lens-36-clue.png  Lens 36's panel drawn clean, only its lenses magnified (2:+2,3:+2): what is seen through each.
+lens-37-clue.png  Lens 37's panel drawn clean, only its lenses magnified (1:+2,3:+2,5:+2): what is seen through each.
+lens-38-clue.png  Lens 38's panel drawn clean, only its lenses magnified (1:+2,2:+2): what is seen through each.
+lens-39-clue.png  Lens 39's panel drawn clean, only its lenses magnified (0:+2,2:+2,5:+2): what is seen through each.
+lens-40-clue.png  Lens 40's panel drawn clean, only its lenses magnified (0:+2,1:+2,4:+2): what is seen through each.
+lens-41-clue.png  Lens 41's panel drawn clean, only its lenses magnified (2:+2,4:+2,6:+2): what is seen through each.
+lens-42-clue.png  Lens 42's panel drawn clean, only its lenses magnified (1:+2,3:+2,6:+2): what is seen through each.
+lens-43-clue.png  Lens 43's panel drawn clean, only its lenses magnified (0:+2,3:+2,6:+2): what is seen through each.
+lens-44-clue.png  Lens 44's panel drawn clean, only its lenses magnified (1:+2,2:+2,4:+2): what is seen through each.
+lens-45-clue.png  Lens 45's panel drawn clean, only its lenses magnified (0:+2,1:+2,3:+2): what is seen through each.
+lens-46-clue.png  Lens 46's panel drawn clean, only its lenses magnified (2:+2,4:+2,5:+2): what is seen through each.
+lens-47-clue.png  Lens 47's panel drawn clean, only its lenses magnified (2:+2,3:+2,6:+2): what is seen through each.
+lens-48-clue.png  Lens 48's panel drawn clean, only its lenses magnified (0:+2,2:+2,4:+2,5:+2): what is seen through each.
+lens-49-clue.png  Lens 49's panel drawn clean, only its lenses magnified (1:+2,2:+2,4:+2,5:+2): what is seen through each.
+lens-50-clue.png  Lens 50's panel drawn clean, only its lenses magnified (2:+2,3:+2,5:+2,6:+2): what is seen through each.
+lens-51-clue.png  Lens 51's panel drawn clean, only its lenses magnified (1:+2,2:+2,3:+2,4:+2,5:+2,6:+2): what is seen through each.
+lens-52-clue.png  Lens 52's panel drawn clean, only its lenses magnified (0:+2,1:+2,3:+2,4:+2): what is seen through each.
+lens-53-clue.png  Lens 53's panel drawn clean, only its lenses magnified (1:+2,3:+2,4:+2,6:+2): what is seen through each.
+lens-54-clue.png  Lens 54's panel drawn clean, only its lenses magnified (0:+2,1:+2,2:+2,4:+2): what is seen through each.
+lens-55-clue.png  Lens 55's panel drawn clean, only its lenses magnified (1:+2,2:+2,3:+2,5:+2,6:+2): what is seen through each.
+lens-56-clue.png  Lens 56's panel drawn clean, only its lenses magnified (0:+2,3:+2,4:+2,6:+2): what is seen through each.
+lens-57-clue.png  Lens 57's panel drawn clean, only its lenses magnified (1:+2,2:+2,4:+2,5:+2,6:+2): what is seen through each.
+lens-58-clue.png  Lens 58's panel drawn clean, only its lenses magnified (1:+2,2:+2,3:+2,4:+2): what is seen through each.
+lens-59-clue.png  Lens 59's panel drawn clean, only its lenses magnified (1:+2,3:+2,4:+2,5:+2,6:+2): what is seen through each.
+lens-60-clue.png  Lens 60's panel drawn clean, only its lenses magnified (0:+2,1:+2,2:+2,4:+2): what is seen through each.
+lens-61-clue.png  Lens 61's panel drawn clean, only its lenses magnified (2:+2,3:+2,5:+2,6:+2): what is seen through each.
+lens-62-clue.png  Lens 62's panel drawn clean, only its lenses magnified (1:+2,2:+2,3:+2,5:+2): what is seen through each.
+lens-63-clue.png  Lens 63's panel drawn clean, only its lenses magnified (1:+2,2:+2,3:+2,4:+2,6:+2): what is seen through each.
+lens-64-clue.png  Lens 64's panel drawn clean, only its lenses magnified (0:+2,1:+2,3:+2,6:+2): what is seen through each.
+lens-65-clue.png  Lens 65's panel drawn clean, only its lenses magnified (2:+2,3:+2,4:+2,5:+2,6:+2): what is seen through each.
+lens-66-clue.png  Lens 66's panel drawn clean, only its lenses magnified (0:+2,2:+2,4:+2,5:+2): what is seen through each.
+lens-67-clue.png  Lens 67's panel drawn clean, only its lenses magnified (0:+2,1:+2,4:+2,5:+2): what is seen through each.
+lens-68-clue.png  Lens 68's panel drawn clean, only its lenses magnified (1:+2,2:+2,3:+2,4:+2,5:+2): what is seen through each.
+lens-69-clue.png  Lens 69's panel drawn clean, only its lenses magnified (0:+2,1:+2,2:+2,5:+2): what is seen through each.
+lens-70-clue.png  Lens 70's panel drawn clean, only its lenses magnified (0:+2,3:+2,5:+2,6:+2): what is seen through each.
+lens-71-clue.png  Lens 71's panel drawn clean, only its lenses magnified (1:+2,2:+2,3:+2,5:+2,6:+2): what is seen through each.
+lens-72-clue.png  Lens 72's panel drawn clean, only its lenses magnified (1:+2,2:+2,4:+2,5:+2,6:+2): what is seen through each.
+lens-73-clue.png  Lens 73's panel drawn clean, only its lenses magnified (1:+2,3:+2,4:+2,5:+2,6:+2): what is seen through each.
+lens-74-clue.png  Lens 74's panel drawn clean, only its lenses magnified (0:+2,1:+2,2:+2,4:+2): what is seen through each.
+lens-75-clue.png  Lens 75's panel drawn clean, only its lenses magnified (1:+2,2:+2,3:+2,4:+2,6:+2): what is seen through each.
 lens-01-last.png  Lens 01 one move from solved: only 0:+2 left on its panel.
 lens-02-last.png  Lens 02 one move from solved: only 0:+1 left on its panel.
 lens-03-last.png  Lens 03 one move from solved: only 1:-2 left on its panel.
@@ -320,6 +447,56 @@ lens-22-last.png  Lens 22 one move from solved: only 1:+3 left on its panel.
 lens-23-last.png  Lens 23 one move from solved: only 3:+4 left on its panel.
 lens-24-last.png  Lens 24 one move from solved: only 0:+4 left on its panel.
 lens-25-last.png  Lens 25 one move from solved: only 2:+3 left on its panel.
+lens-26-last.png  Lens 26 one move from solved: only 1:+3 left on its panel.
+lens-27-last.png  Lens 27 one move from solved: only 0:-4 left on its panel.
+lens-28-last.png  Lens 28 one move from solved: only 0:-5 left on its panel.
+lens-29-last.png  Lens 29 one move from solved: only 3:-3 left on its panel.
+lens-30-last.png  Lens 30 one move from solved: only 2:+5 left on its panel.
+lens-31-last.png  Lens 31 one move from solved: only 3:+1 left on its panel.
+lens-32-last.png  Lens 32 one move from solved: only 0:-5 left on its panel.
+lens-33-last.png  Lens 33 one move from solved: only 2:+2 left on its panel.
+lens-34-last.png  Lens 34 one move from solved: only 2:-5 left on its panel.
+lens-35-last.png  Lens 35 one move from solved: only 3:+1 left on its panel.
+lens-36-last.png  Lens 36 one move from solved: only 0:-3 left on its panel.
+lens-37-last.png  Lens 37 one move from solved: only 1:+1 left on its panel.
+lens-38-last.png  Lens 38 one move from solved: only 3:-4 left on its panel.
+lens-39-last.png  Lens 39 one move from solved: only 5:+1 left on its panel.
+lens-40-last.png  Lens 40 one move from solved: only 0:+1 left on its panel.
+lens-41-last.png  Lens 41 one move from solved: only 4:+2 left on its panel.
+lens-42-last.png  Lens 42 one move from solved: only 5:+1 left on its panel.
+lens-43-last.png  Lens 43 one move from solved: only 5:+5 left on its panel.
+lens-44-last.png  Lens 44 one move from solved: only 2:+1 left on its panel.
+lens-45-last.png  Lens 45 one move from solved: only 6:+2 left on its panel.
+lens-46-last.png  Lens 46 one move from solved: only 3:-1 left on its panel.
+lens-47-last.png  Lens 47 one move from solved: only 4:+5 left on its panel.
+lens-48-last.png  Lens 48 one move from solved: only 6:-4 left on its panel.
+lens-49-last.png  Lens 49 one move from solved: only 5:+1 left on its panel.
+lens-50-last.png  Lens 50 one move from solved: only 1:-3 left on its panel.
+lens-51-last.png  Lens 51 one move from solved: only 0:+5 left on its panel.
+lens-52-last.png  Lens 52 one move from solved: only 5:-1 left on its panel.
+lens-53-last.png  Lens 53 one move from solved: only 5:-4 left on its panel.
+lens-54-last.png  Lens 54 one move from solved: only 5:+3 left on its panel.
+lens-55-last.png  Lens 55 one move from solved: only 1:+1 left on its panel.
+lens-56-last.png  Lens 56 one move from solved: only 1:-2 left on its panel.
+lens-57-last.png  Lens 57 one move from solved: only 3:-1 left on its panel.
+lens-58-last.png  Lens 58 one move from solved: only 6:-4 left on its panel.
+lens-59-last.png  Lens 59 one move from solved: only 0:+2 left on its panel.
+lens-60-last.png  Lens 60 one move from solved: only 6:-1 left on its panel.
+lens-61-last.png  Lens 61 one move from solved: only 4:+1 left on its panel.
+lens-62-last.png  Lens 62 one move from solved: only 5:+1 left on its panel.
+lens-63-last.png  Lens 63 one move from solved: only 4:+1 left on its panel.
+lens-64-last.png  Lens 64 one move from solved: only 6:+1 left on its panel.
+lens-65-last.png  Lens 65 one move from solved: only 0:-1 left on its panel.
+lens-66-last.png  Lens 66 one move from solved: only 5:+2 left on its panel.
+lens-67-last.png  Lens 67 one move from solved: only 3:+5 left on its panel.
+lens-68-last.png  Lens 68 one move from solved: only 0:-5 left on its panel.
+lens-69-last.png  Lens 69 one move from solved: only 6:-2 left on its panel.
+lens-70-last.png  Lens 70 one move from solved: only 2:+1 left on its panel.
+lens-71-last.png  Lens 71 one move from solved: only 5:+1 left on its panel.
+lens-72-last.png  Lens 72 one move from solved: only 5:+1 left on its panel.
+lens-73-last.png  Lens 73 one move from solved: only 5:+1 left on its panel.
+lens-74-last.png  Lens 74 one move from solved: only 4:+1 left on its panel.
+lens-75-last.png  Lens 75 one move from solved: only 2:+1 left on its panel.
 lens-over.png  Lens: 1:+2,0:+2, the lens newest: its rim whole, rod 1's lines cut dead at it.
 lens-result.png  Lens 02's result card over par: in the pack's magenta, LENS small above the title, the way out reading ‹ levels.
 lens-under.png  Lens: 0:+2,1:+2, the twist newest: the lens's rim dragged into rod 1's swirl.
@@ -637,7 +814,67 @@ escapement-book-27.png  Escapement 27 as dealt: pent, clocks 0+, scramble 0:-3,3
 escapement-book-28.png  Escapement 28 as dealt: hex, clocks 1+, scramble 1:-2,0:+5,1:-3,4:-5,3:+3,6:+4,1:-2,5:-4,2:+3,1:-2,4:+5,2:+4.
 escapement-book-29.png  Escapement 29 as dealt: hex, clocks 1+,3+,5+, scramble 5:-1,4:+3,5:-2,2:+3,0:-5,5:-5,2:+4,3:-2,1:-2,2:+2,3:-2,1:-2,4:+3.
 escapement-book-30.png  Escapement 30 as dealt: hex, clocks 1+,3+, scramble 1:-4,5:+2,4:+2,5:+3,6:-4,3:-2,1:-4,5:-4,4:+5,3:-2,5:-3,0:+2.
-escapement-card.png  Escapement's card, owned, scrolled to its levels under the book's five chapter headings.
+escapement-book-31.png  Escapement 31 as dealt: pent, clocks 0+, scramble 0:-1,1:-4,0:-1,1:-2,0:-1,4:+5,0:-2,3:+2,1:+5,0:-1,1:+2.
+escapement-book-32.png  Escapement 32 as dealt: hex, clocks 1+, scramble 1:-1,0:-4,1:-3,3:+2,4:+4,6:+5,1:-3,3:-2,4:+4,3:-5.
+escapement-book-33.png  Escapement 33 as dealt: pent, clocks 0+, scramble 0:-5,2:+5,3:+5,2:-5,3:+2,4:+2,0:-2,2:+5,3:+4.
+escapement-book-34.png  Escapement 34 as dealt: hex, clocks 1+, scramble 1:-2,3:-3,6:+3,1:-2,5:-2,2:-2,1:-4,4:-5,3:+5,4:+2,3:+5.
+escapement-book-35.png  Escapement 35 as dealt: pent, clocks 0+, scramble 0:-3,3:+3,2:-4,1:-3,0:-5,3:-4,2:-5,3:+3,2:-3,3:-4.
+escapement-book-36.png  Escapement 36 as dealt: hex, clocks 1+, scramble 1:-5,4:-4,3:+5,4:+5,3:-3,6:+4,1:-4,4:+5,3:+4,4:+3,3:+5.
+escapement-book-37.png  Escapement 37 as dealt: pent, clocks 0+,2+, scramble 2:-1,3:+3,2:-2,0:-3,3:+2,2:-3,4:-2,0:-2,3:+2,2:-1,1:-2,2:-1,0:-1,1:-3.
+escapement-book-38.png  Escapement 38 as dealt: hex, clocks 1+,3+, scramble 3:-5,6:-3,5:-2,6:+5,5:-3,1:-1,0:-3,3:-3,1:-2,5:+4,6:+5,1:-1,2:+2,3:-1,1:-1,5:-5.
+escapement-book-39.png  Escapement 39 as dealt: hex, clocks 1+,2+, scramble 2:-1,1:-1,5:+3,2:-1,1:-1,4:-5,2:-1,1:-1,5:-5,2:-1,1:-1,4:+5,2:-1,1:-1,5:-2,2:-1,1:-1,4:+3,2:-1,1:-1,5:+2,2:-1,1:-1,4:-2,2:-1,1:-1,5:-5.
+escapement-book-40.png  Escapement 40 as dealt: hex, clocks 1+,3+, scramble 3:-1,4:-2,3:-1,2:+3,3:-1,4:-4,3:-3,6:+4,5:+4,1:-3,4:-2,3:-3,5:+4,6:+3,1:-1,0:+4,3:-1,1:-1,5:+3.
+escapement-book-41.png  Escapement 41 as dealt: hex, clocks 1+,2+, scramble 1:-4,4:-2,3:-3,4:+2,5:+5,2:-1,1:-1,4:-5,2:-1,1:-1,3:+2,2:-1,1:-1,5:-5,2:-1,1:-1,4:-4,2:-1,1:-1,5:+3,2:-1,1:-1,4:+3,2:-1,1:-1,5:-2.
+escapement-book-42.png  Escapement 42 as dealt: hex, clocks 1+,3+, scramble 1:-2,5:-4,2:-5,1:-2,4:-3,6:+2,3:-2,1:-3,5:+5,4:-4,3:-5,6:-2,1:-2,5:-2,6:-3,1:-1,6:-5,1:-1,5:-3.
+escapement-book-43.png  Escapement 43 as dealt: pent, clocks 0+,1-, scramble 1:+2,3:+4,2:+4,1:+1,2:-5,1:+1,0:-1,2:+3,1:+1,0:-1,2:-2,1:+1,0:-1,1:+1,0:-1,2:+4,1:+1,0:-1,4:+3,1:+1,0:-1,2:+5.
+escapement-book-44.png  Escapement 44 as dealt: hex, clocks 1+,3-, scramble 3:+1,4:-3,3:+1,4:-4,3:+4,6:-2,5:-3,6:-5,1:-2,4:-3,3:+3,6:+2,1:-1,6:-2,1:-2,4:+5,3:+1,5:+5.
+escapement-book-45.png  Escapement 45 as dealt: hex, clocks 1+,2-, scramble 2:+1,0:+2,2:+5,4:-2,5:-5,6:+3,5:-4,1:-1,4:-5,2:+1,1:-1,5:+5,2:+1,1:-1,6:-4,2:+1,1:-1,4:+5,2:+1,1:-1,5:+4,2:+1,1:-1,4:+5.
+escapement-book-46.png  Escapement 46 as dealt: pent, clocks 0+,1-, scramble 1:+3,4:-4,3:+2,2:-5,1:+4,3:-3,4:+4,3:+4,0:-1,4:+4,1:+1,0:-1,3:+4,1:+1,0:-1,4:+2,1:+1,0:-1,3:-3,1:+1,0:-1,2:-2,1:+1,0:-1.
+escapement-book-47.png  Escapement 47 as dealt: hex, clocks 1+,3-, scramble 3:+2,5:+2,0:+5,3:+2,5:-4,1:-1,0:-4,3:+3,1:-1,6:-3,1:-2,5:+4,0:-2,3:+4,1:-2,5:-3,6:-5,1:-2,5:-5,0:+2,3:+1,1:-1,5:+2.
+escapement-book-48.png  Escapement 48 as dealt: hex, clocks 1+,2-, scramble 1:-5,5:+3,4:+3,5:-4,4:+3,0:-3,1:-1,3:-3,2:+1,1:-1,5:-2,2:+1,1:-1,4:-5,2:+1,1:-1,5:-4,2:+1,1:-1,4:+5,2:+1,1:-1,5:-2,2:+1,1:-1,0:+3.
+escapement-book-49.png  Escapement 49 as dealt: hex, clocks 1+,3+,5+, scramble 3:-1,1:-3,4:-2,3:-1,4:+5,5:-2,3:-1,2:+2,3:-1,1:-3,4:-5,5:-5,3:-2,2:-3,3:-1,1:-1,2:+4,3:-1,1:-1,2:+2,3:-1,1:-1,2:+4.
+escapement-book-50.png  Escapement 50 as dealt: hex, clocks 1+,2+,3+, scramble 3:-1,0:-3,3:-5,5:-2,6:-5,5:+5,6:+5,2:-1,1:-1,5:-3,3:-1,2:-1,1:-1,6:+4,3:-1,2:-1,1:-1,5:+3,3:-1,2:-1,1:-1,6:+3,3:-1,2:-1,1:-1,0:-2.
+escapement-book-51.png  Escapement 51 as dealt: hex, clocks 1+,2-,3+, scramble 2:+5,4:-3,5:-4,6:-5,5:+4,4:+4,3:-1,2:+1,1:-1,5:-3,3:-1,2:+1,1:-1,4:-3,3:-1,2:+1,1:-1,0:-2,3:-1,2:+1,1:-1,3:-1,2:+1,1:-1.
+escapement-book-52.png  Escapement 52 as dealt: hex, clocks 1+,3+,5+, scramble 3:-1,4:-4,3:-1,2:-5,3:-2,6:+5,0:+3,3:-2,6:-3,5:-1,1:-1,0:-5,5:-3,3:-3,1:-3,0:+2,5:-1,3:-2,1:-1,6:-2,5:-1,1:-1,6:+2.
+escapement-book-53.png  Escapement 53 as dealt: hex, clocks 1+,2+,3+, scramble 1:-5,5:+4,4:-5,5:-5,4:-4,5:+3,3:-1,2:-1,1:-1,0:+4,3:-1,2:-1,1:-1,5:-3,3:-1,2:-1,1:-1,4:+4,3:-1,2:-1,1:-1,0:+4,3:-1,2:-1,1:-1,5:+4.
+escapement-book-54.png  Escapement 54 as dealt: hex, clocks 1+,3+,5+, scramble 3:-1,0:-5,3:-1,4:-2,3:-1,2:+5,3:-2,6:-2,0:-5,3:-3,6:-2,5:-1,1:-1,6:-2,5:-4,1:-1,2:-2,3:-2,1:-2,2:+2,3:-1,1:-2,4:-3,5:-1,3:-1,2:-2.
+escapement-book-55.png  Escapement 55 as dealt: hex, clocks 1-, scramble 1:+2,4:+3,2:+4,1:+1,6:+5,1:+1,6:+4,1:+1,2:+4,1:+1,0:+4,1:+1,2:+3,1:+1,6:+5,1:+1,6:+4,1:+1,6:-2,1:+1.
+escapement-book-56.png  Escapement 56 as dealt: hex, clocks 1-,2-, scramble 1:+1,6:+5,1:+5,4:-5,5:+4,4:-2,5:+2,0:-3,2:+1,1:+1,4:-3,2:+1,1:+1,5:+2,2:+1,1:+1,4:-2,2:+1,1:+1,3:+3,2:+1,1:+1,5:-4,2:+1,1:+1,4:+3.
+escapement-book-57.png  Escapement 57 as dealt: hex, clocks 1-,3-, scramble 3:+3,4:+5,3:+4,5:+2,6:-5,5:-5,1:+1,0:+5,3:+2,1:+3,5:+5,4:-3,3:+1,0:+4,3:+1,1:+1,2:+5,3:+1,1:+2,4:-2,3:+1,5:+2.
+escapement-book-58.png  Escapement 58 as dealt: hex, clocks 1-, scramble 1:+2,3:+2,0:-2,1:+4,3:-3,4:-5,5:-4,6:-4,1:+1,6:+4,1:+5,4:+5,3:+2,4:-3,5:-4,2:-4,1:+2,4:-5,5:+3.
+escapement-book-59.png  Escapement 59 as dealt: hex, clocks 1-,2-, scramble 2:+3,0:+3,2:+2,6:+5,3:-4,2:+2,4:+3,1:+1,5:+3,2:+1,1:+1,4:-2,2:+1,1:+1,5:-5,2:+1,1:+1,4:+4,2:+1,1:+1,5:+2,2:+1,1:+1,4:+5.
+escapement-book-60.png  Escapement 60 as dealt: hex, clocks 1-, scramble 1:+1,0:+5,1:+4,5:-4,4:+2,3:+2,2:-3,1:+1,2:+4,1:+5,5:+4,4:-4,5:+3,4:+3,6:+2,1:+4,5:+2,4:+4,3:-2,2:-5.
+escapement-book-61.png  Escapement 61 as dealt: hex, clocks 1+,2+, scramble 1:-1,0:-4,1:-1,3:+2,2:-1,1:-1,6:-3,2:-1,1:-1,3:+3,2:-1,1:-1,3:+5,2:-1,1:-1,0:-5,2:-1,1:-1,0:+5,2:-1,1:-1,6:+4,2:-1,1:-1,6:-2,2:-1,1:-1,2:-1,1:-1,2:-1,1:-1,0:-3.
+escapement-book-62.png  Escapement 62 as dealt: pent, clocks 0+,1-, scramble 0:-2,3:-2,4:+4,0:-3,3:-3,2:-2,4:-4,0:-1,3:-5,1:+1,0:-1,2:-5,1:+1,0:-1,2:+4,1:+1,0:-1,3:-5,1:+1,0:-1,4:+5,1:+1,0:-1,3:+5,1:+1,0:-1,4:+2,1:+1,0:-1,4:+2.
+escapement-book-63.png  Escapement 63 as dealt: hex, clocks 1-,2-, scramble 2:+4,4:-2,5:+5,4:+5,0:-2,2:+1,0:+5,2:+2,5:+4,1:+1,4:+5,2:+1,1:+1,5:+4,2:+1,1:+1,4:+4,2:+1,1:+1,5:-3,2:+1,1:+1,4:-3,2:+1,1:+1,5:+3.
+escapement-book-64.png  Escapement 64 as dealt: hex, clocks 1+,2-, scramble 1:-1,0:+3,1:-5,5:-4,4:-5,5:+3,4:-4,5:-3,2:+1,1:-1,4:+2,2:+1,1:-1,3:+4,2:+1,1:-1,5:-4,2:+1,1:-1,0:+3,2:+1,1:-1,5:-3,2:+1,1:-1,4:+3.
+escapement-book-65.png  Escapement 65 as dealt: hex, clocks 1-,2-, scramble 2:+2,4:-2,3:+4,2:+5,4:-2,5:-3,6:-3,5:+3,1:+1,6:+5,2:+1,1:+1,4:+4,2:+1,1:+1,5:-4,2:+1,1:+1,4:-3,2:+1,1:+1,5:-5,2:+1,1:+1,4:+3.
+escapement-book-66.png  Escapement 66 as dealt: hex, clocks 1+,2+, scramble 1:-2,4:+4,6:+2,1:-4,5:+3,4:-5,5:+4,4:+3,2:-1,1:-1,5:-2,2:-1,1:-1,4:+3,2:-1,1:-1,5:+5,2:-1,1:-1,4:-5,2:-1,1:-1,5:+3,2:-1,1:-1,4:+3.
+escapement-book-67.png  Escapement 67 as dealt: hex, clocks 1+, scramble 1:-1,0:-4,1:-1,2:+2,1:-1,6:-3,1:-2,2:+3,1:-1,2:+5,1:-1,0:-5,1:-1,0:+5,1:-1,6:+4,1:-1,6:-2,1:-3,0:-3.
+escapement-book-68.png  Escapement 68 as dealt: pent, clocks 0+, scramble 0:-5,4:-5,0:-5,3:-3,2:-4,3:-2,2:-3,1:+3,0:-4,2:+2,3:+3,2:-3,4:-2.
+escapement-book-69.png  Escapement 69 as dealt: hex, clocks 1+, scramble 1:-3,2:-2,1:-1,2:+4,1:-1,0:+3,1:-2,5:-5,6:-3,1:-1,2:-2,1:-3,4:-5,3:+2,2:+4,1:-4,5:+2,4:-4,3:-3,4:+5.
+escapement-book-70.png  Escapement 70 as dealt: pent, clocks 0+, scramble 0:-3,1:-5,0:-2,2:-3,4:+5,0:-2,3:-5,4:+5,0:-2,3:-4,1:-5,0:-1,4:-5,0:-2,3:-2,4:-4,0:-4,2:+2,3:-3,2:+2,3:-2.
+escapement-book-71.png  Escapement 71 as dealt: hex, clocks 1+, scramble 1:-2,0:-2,1:-2,0:+2,1:-4,3:+2,4:+2,5:-2,0:+3,1:-2,5:-3,2:+3,1:-1,6:-3,1:-2,2:-3,1:-1,0:+3,1:-3,4:+5,3:-5,4:+4.
+escapement-book-72.png  Escapement 72 as dealt: hex, clocks 1+, scramble 1:-2,4:-4,0:-4,1:-2,4:-3,2:+2,1:-2,5:-4,2:+2,1:-5,4:-2,5:-5,4:-5,3:-4,2:+3,1:-2,5:+4,0:-4,1:-2,5:+5,6:+2,1:-3,0:+4.
+escapement-book-73.png  Escapement 73 as dealt: pent, clocks 0+, scramble 0:-2,2:-3,1:+3,0:-1,4:+5,0:-1,4:+3,0:-1,4:+2,0:-1,1:-3,0:-3,1:-4,0:-1,1:+4,0:-1,4:-3,0:-1,4:+2,0:-1,1:-2,0:-3,3:+4,2:+3,1:-2,0:-1,1:-4.
+escapement-book-74.png  Escapement 74 as dealt: hex, clocks 1+, scramble 1:-1,2:-5,1:-3,4:+2,3:+3,0:+3,1:-4,3:-5,4:+2,5:+5,6:-3,1:-5,4:+5,5:-3,4:+2,3:+2,0:-3,1:-3,0:+3,1:-2,4:-2,6:-5.
+escapement-book-75.png  Escapement 75 as dealt: pent, clocks 0+, scramble 0:-4,3:+5,2:+4,3:-4,1:-2,0:-2,2:+3,1:+4,0:-1,1:-3,0:-3,2:+4,3:-5,4:+5,0:-1,1:-4,0:-5,3:-4,2:-5,3:-5,2:-3,1:-3,0:-3,3:+2,2:+5,1:-4.
+escapement-book-76.png  Escapement 76 as dealt: hex, clocks 1+, scramble 1:-2,5:+4,2:+2,1:-4,3:+4,4:-2,5:-3,6:+4,1:-5,3:+5,4:-5,5:-3,4:+2,6:+3,1:-4,3:+5,4:-5,3:+3,0:+3,1:-1,0:+4,1:-2,3:-5,2:-4,1:-1,6:-4.
+escapement-book-77.png  Escapement 77 as dealt: pent, clocks 0+, scramble 0:-4,2:-4,3:-3,2:+2,4:-3,0:-1,4:+2,0:-4,3:-4,2:-4,3:+2,4:+2,0:-3,2:+2,3:-4,1:+2,0:-1,4:-3,0:-4,2:-5,3:-5,2:+2,4:+3,0:-2,3:+5,1:-4,0:-2,2:-3,3:-5.
+escapement-book-78.png  Escapement 78 as dealt: hex, clocks 1+, scramble 1:-5,4:+3,5:-4,4:+2,3:+4,2:-5,1:-5,5:-2,4:-4,5:-4,4:+4,2:+5,1:-4,5:+3,4:+2,3:-5,0:-3,1:-2,3:-2,6:-5,1:-1,2:-2,1:-1,6:-4,1:-1,4:+5.
+escapement-book-79.png  Escapement 79 as dealt: hex, clocks 1-, scramble 1:+2,5:-2,0:-3,1:+1,0:-2,1:+1,6:+5,1:+1,0:-4,1:+3,6:+2,1:+1,0:+3,1:+2,4:+3,2:-3,1:+1,0:+4,1:+2,3:-5,2:+2,1:+1,0:+3,1:+2,3:+4,2:+3.
+escapement-book-80.png  Escapement 80 as dealt: hex, clocks 1-, scramble 1:+2,5:+3,0:-4,1:+5,4:+3,5:+3,4:+4,3:+2,0:-3,1:+1,6:+5,1:+4,4:+4,5:-3,4:+2,0:+3,1:+2,4:-3,0:+4,1:+5,3:-4,4:+2,3:-3,4:+3,5:+3.
+escapement-book-81.png  Escapement 81 as dealt: hex, clocks 1-, scramble 1:+2,4:+5,0:-3,1:+1,6:-4,1:+4,3:-4,4:+2,5:+5,2:+2,1:+1,6:+4,1:+3,4:-2,5:-4,6:-4,1:+2,3:+3,2:-3,1:+5,5:+3,4:+3,5:+2,4:-4,3:+3.
+escapement-book-82.png  Escapement 82 as dealt: hex, clocks 1-, scramble 1:+2,5:+3,6:-3,1:+2,5:+5,6:-5,1:+3,4:+4,5:-2,2:+5,1:+1,2:+3,1:+5,4:+4,3:+5,4:-2,5:-3,6:-5,1:+3,3:-5,4:+3,6:+4,1:+3,3:+4,4:-4,0:-5.
+escapement-book-83.png  Escapement 83 as dealt: hex, clocks 1-, scramble 1:+3,4:+5,5:+5,6:+2,1:+2,5:+4,6:-5,1:+2,3:-3,6:-3,1:+3,4:-4,3:-3,2:+2,1:+5,5:-4,4:-3,5:-2,4:-3,6:+5,1:+4,5:+5,4:+3,3:-4,0:+5.
+escapement-book-84.png  Escapement 84 as dealt: hex, clocks 1-, scramble 1:+3,5:-3,4:-4,0:+3,1:+2,5:+2,0:+5,1:+5,5:-2,4:+3,5:-3,4:-3,0:-5,1:+3,5:+3,4:+4,0:+3,1:+4,3:-3,4:-3,5:+5,0:-5,1:+3,5:-4,4:+4,6:+5.
+escapement-book-85.png  Escapement 85 as dealt: hex, clocks 1+, scramble 1:-2,4:-2,2:+5,1:-3,5:+4,4:+2,0:+2,1:-3,3:-5,4:-3,0:+3,1:-1,6:-2,1:-2,5:+4,6:-4,1:-1,0:+2,1:-1,2:-4,1:-2,6:-4,1:-1,2:-3,1:-2,6:-4.
+escapement-book-86.png  Escapement 86 as dealt: hex, clocks 1+, scramble 1:-1,0:+5,1:-2,3:+4,0:+3,1:-3,4:+2,5:-5,2:+3,1:-3,4:+5,5:+3,6:-2,1:-5,4:+3,5:+4,4:-3,3:-5,0:+4,1:-2,3:-5,2:-2,1:-3,3:+2,4:+5,3:+5.
+escapement-book-87.png  Escapement 87 as dealt: hex, clocks 1+, scramble 1:-2,5:-4,2:+4,1:-2,3:-5,6:+5,1:-3,5:+2,4:+2,2:-4,1:-2,5:+5,2:-5,1:-3,3:-2,4:-3,2:+4,1:-2,3:-2,6:-4,1:-5,4:+4,3:-3,4:+5,3:+5,4:+2.
+escapement-book-88.png  Escapement 88 as dealt: hex, clocks 1+, scramble 1:-2,3:-2,6:+3,1:-2,4:-4,2:-5,1:-4,5:-3,4:+3,3:-3,6:+2,1:-3,4:+4,3:-5,2:-3,1:-5,4:+2,3:+5,4:+3,5:+4,0:-5,1:-2,4:-5,6:+5,1:-1,3:+3.
+escapement-book-89.png  Escapement 89 as dealt: hex, clocks 1+, scramble 1:-5,4:+2,3:-3,4:-5,3:-2,0:-3,1:-3,4:+2,3:+2,6:+4,1:-3,4:+3,5:-4,6:+2,1:-5,4:+4,3:+4,4:-2,3:-5,0:+2,1:-1,6:+2,1:-3,3:-3,4:-5,2:+2.
+escapement-book-90.png  Escapement 90 as dealt: hex, clocks 1+, scramble 1:-3,4:-3,3:-2,2:+2,1:-2,5:+4,6:+3,1:-5,4:-5,3:+3,4:+5,3:-4,6:+4,1:-3,4:+5,3:+5,2:-3,1:-2,5:+3,6:-4,1:-3,4:-2,3:-3,0:-4,1:-1,4:-3.
+escapement-card.png  Escapement's card, owned, scrolled to its levels under the book's fifteen chapter headings.
 escapement-2-ticked.png  Escapement 2 after rod 2 +4 heals: its tick has taken the clock's upper seam from -2 to -1, one tooth on, and the budget's flaps read 02.
 escapement-2-pushed.png  Escapement 2, then rod 1 -3: its tick finds no seam and pushes, the vermilion +1, and the tank plays on with 01 tick left, the caption saying That tick can't come back. Undo, or again.
 escapement-dead-tick.png  Escapement 04 after 1:+1, whose tick pushed: +1 stands vermilion and the caption says That tick can't come back. Undo, or again.
@@ -660,6 +897,9 @@ escapement-hubs-16-mid.png  Escapement 16 after 3:-2, 5:-2 and a wait: clock 1 r
 escapement-hubs-16-wrong.png  Escapement 16 after 3:-2, 5:-2 and a wrong 6:-4: clock 1's last tick pushed, grey at 0 over its +1; clock 4 at 3; header 03.
 escapement-hubs-16-out.png  Escapement 16, the wrong 6:-4 then three waits: both hubs grey at 0, header 00, out of ticks.
 escapement-hubs-22-dealt.png  Escapement 22 as dealt: clock 1 at 4, wound-back clock 4 at 7, its digit unmirrored; header 11.
+escapement-hubs-41-dealt.png  Escapement 41 as dealt: two cards on each hub, 11 and 07, as tall as a one-card hub's, header 18.
+escapement-hubs-41-mid.png  Escapement 41 after 5:+2, 4:-3 and 5:-3: hubs 08 and 04, header 12.
+escapement-hubs-90-mid.png  Escapement 90 after 4:+3, 0:+4, 3:+3, 4:+2 and 6:+4: its hub at 14, header 14.
 escapement-stopped-3-stamp.png  Escapement 3 after a wait and 1:-3: the clock stopped with knob 1's push and knob 2's seam still on the picture, out of ticks; look stamp.
 escapement-stopped-17-stamp.png  Escapement 17 after 3:-5, 4:-2, 3:+5, 4:+3 and a wait: both clocks stopped with knob 3's twist left, out of ticks; look stamp.
 escapement-stopped-3-left.png  Escapement 3 after a wait and 1:-3: the clock stopped with knob 1's push and knob 2's seam still on the picture, out of ticks; look left.
@@ -726,6 +966,186 @@ escapement-plate-29-dealt.png  Escapement 29 as dealt on its own plate.
 escapement-plate-29-solved.png  Escapement 29 solved on its own plate, the solve's ink ring run out.
 escapement-plate-30-dealt.png  Escapement 30 as dealt on its own plate.
 escapement-plate-30-solved.png  Escapement 30 solved on its own plate, the solve's ink ring run out.
+escapement-plate-31-dealt.png  Escapement 31 as dealt on its own plate.
+escapement-plate-31-third.png  Escapement 31 on its own plate a third of the way into its line, after 1:-2,1:-5.
+escapement-plate-31-solved.png  Escapement 31 solved on its own plate, the solve's ink ring run out.
+escapement-plate-32-dealt.png  Escapement 32 as dealt on its own plate.
+escapement-plate-32-third.png  Escapement 32 on its own plate a third of the way into its line, after 3:5,4:-4,3:2.
+escapement-plate-32-solved.png  Escapement 32 solved on its own plate, the solve's ink ring run out.
+escapement-plate-33-dealt.png  Escapement 33 as dealt on its own plate.
+escapement-plate-33-third.png  Escapement 33 on its own plate a third of the way into its line, after 3:-4,2:-5,4:-2.
+escapement-plate-33-solved.png  Escapement 33 solved on its own plate, the solve's ink ring run out.
+escapement-plate-34-dealt.png  Escapement 34 as dealt on its own plate.
+escapement-plate-34-third.png  Escapement 34 on its own plate a third of the way into its line, after 3:-5,4:-2,3:-5.
+escapement-plate-34-solved.png  Escapement 34 solved on its own plate, the solve's ink ring run out.
+escapement-plate-35-dealt.png  Escapement 35 as dealt on its own plate.
+escapement-plate-35-third.png  Escapement 35 on its own plate a third of the way into its line, after 3:4,2:3,3:-3.
+escapement-plate-35-solved.png  Escapement 35 solved on its own plate, the solve's ink ring run out.
+escapement-plate-36-dealt.png  Escapement 36 as dealt on its own plate.
+escapement-plate-36-third.png  Escapement 36 on its own plate a third of the way into its line, after 3:-5,4:-3,3:-4.
+escapement-plate-36-solved.png  Escapement 36 solved on its own plate, the solve's ink ring run out.
+escapement-plate-37-dealt.png  Escapement 37 as dealt on its own plate.
+escapement-plate-37-third.png  Escapement 37 on its own plate a third of the way into its line, after 1:3,1:2,3:-2.
+escapement-plate-37-solved.png  Escapement 37 solved on its own plate, the solve's ink ring run out.
+escapement-plate-38-dealt.png  Escapement 38 as dealt on its own plate.
+escapement-plate-38-third.png  Escapement 38 on its own plate a third of the way into its line, after 5:5,2:-2,6:-5.
+escapement-plate-38-solved.png  Escapement 38 solved on its own plate, the solve's ink ring run out.
+escapement-plate-39-dealt.png  Escapement 39 as dealt on its own plate.
+escapement-plate-39-third.png  Escapement 39 on its own plate a third of the way into its line, after 5:5,4:2,5:-2.
+escapement-plate-39-solved.png  Escapement 39 solved on its own plate, the solve's ink ring run out.
+escapement-plate-40-dealt.png  Escapement 40 as dealt on its own plate.
+escapement-plate-40-third.png  Escapement 40 on its own plate a third of the way into its line, after 5:-3,0:-4,6:-3,5:-4.
+escapement-plate-40-solved.png  Escapement 40 solved on its own plate, the solve's ink ring run out.
+escapement-plate-41-dealt.png  Escapement 41 as dealt on its own plate.
+escapement-plate-41-third.png  Escapement 41 on its own plate a third of the way into its line, after 5:2,4:-3,5:-3,4:4.
+escapement-plate-41-solved.png  Escapement 41 solved on its own plate, the solve's ink ring run out.
+escapement-plate-42-dealt.png  Escapement 42 as dealt on its own plate.
+escapement-plate-42-third.png  Escapement 42 on its own plate a third of the way into its line, after 5:3,6:5,6:3,5:2.
+escapement-plate-42-solved.png  Escapement 42 solved on its own plate, the solve's ink ring run out.
+escapement-plate-43-dealt.png  Escapement 43 as dealt on its own plate.
+escapement-plate-43-third.png  Escapement 43 on its own plate a third of the way into its line, after 2:-5,4:-3,2:-4.
+escapement-plate-43-solved.png  Escapement 43 solved on its own plate, the solve's ink ring run out.
+escapement-plate-44-dealt.png  Escapement 44 as dealt on its own plate.
+escapement-plate-44-third.png  Escapement 44 on its own plate a third of the way into its line, after 5:-5,4:-5,6:2,6:-2.
+escapement-plate-44-solved.png  Escapement 44 solved on its own plate, the solve's ink ring run out.
+escapement-plate-45-dealt.png  Escapement 45 as dealt on its own plate.
+escapement-plate-45-third.png  Escapement 45 on its own plate a third of the way into its line, after 4:-5,5:-4,4:-5,6:4.
+escapement-plate-45-solved.png  Escapement 45 solved on its own plate, the solve's ink ring run out.
+escapement-plate-46-dealt.png  Escapement 46 as dealt on its own plate.
+escapement-plate-46-third.png  Escapement 46 on its own plate a third of the way into its line, after 0:1,2:2,3:3,4:-2.
+escapement-plate-46-solved.png  Escapement 46 solved on its own plate, the solve's ink ring run out.
+escapement-plate-47-dealt.png  Escapement 47 as dealt on its own plate.
+escapement-plate-47-third.png  Escapement 47 on its own plate a third of the way into its line, after 5:-2,0:-2,5:5,6:5.
+escapement-plate-47-solved.png  Escapement 47 solved on its own plate, the solve's ink ring run out.
+escapement-plate-48-dealt.png  Escapement 48 as dealt on its own plate.
+escapement-plate-48-third.png  Escapement 48 on its own plate a third of the way into its line, after 0:-3,5:2,4:-5,5:4.
+escapement-plate-48-solved.png  Escapement 48 solved on its own plate, the solve's ink ring run out.
+escapement-plate-49-dealt.png  Escapement 49 as dealt on its own plate.
+escapement-plate-49-third.png  Escapement 49 on its own plate a third of the way into its line, after 2:-4,2:-2,2:-4.
+escapement-plate-49-solved.png  Escapement 49 solved on its own plate, the solve's ink ring run out.
+escapement-plate-50-dealt.png  Escapement 50 as dealt on its own plate.
+escapement-plate-50-third.png  Escapement 50 on its own plate a third of the way into its line, after 0:2,6:-3,5:-3,6:-4.
+escapement-plate-50-solved.png  Escapement 50 solved on its own plate, the solve's ink ring run out.
+escapement-plate-51-dealt.png  Escapement 51 as dealt on its own plate.
+escapement-plate-51-third.png  Escapement 51 on its own plate a third of the way into its line, after 1:1,1:1,0:2,4:3.
+escapement-plate-51-solved.png  Escapement 51 solved on its own plate, the solve's ink ring run out.
+escapement-plate-52-dealt.png  Escapement 52 as dealt on its own plate.
+escapement-plate-52-third.png  Escapement 52 on its own plate a third of the way into its line, after 6:-2,6:2,0:-2,1:1.
+escapement-plate-52-solved.png  Escapement 52 solved on its own plate, the solve's ink ring run out.
+escapement-plate-53-dealt.png  Escapement 53 as dealt on its own plate.
+escapement-plate-53-third.png  Escapement 53 on its own plate a third of the way into its line, after 5:-4,0:-4,4:-4,5:3.
+escapement-plate-53-solved.png  Escapement 53 solved on its own plate, the solve's ink ring run out.
+escapement-plate-54-dealt.png  Escapement 54 as dealt on its own plate.
+escapement-plate-54-third.png  Escapement 54 on its own plate a third of the way into its line, after 2:2,4:3,2:-2,1:1.
+escapement-plate-54-solved.png  Escapement 54 solved on its own plate, the solve's ink ring run out.
+escapement-plate-55-dealt.png  Escapement 55 as dealt on its own plate.
+escapement-plate-55-third.png  Escapement 55 on its own plate a third of the way into its line, after 1:1,6:2,6:-4,6:-5.
+escapement-plate-55-solved.png  Escapement 55 solved on its own plate, the solve's ink ring run out.
+escapement-plate-56-dealt.png  Escapement 56 as dealt on its own plate.
+escapement-plate-56-third.png  Escapement 56 on its own plate a third of the way into its line, after 4:-3,5:4,3:-3,4:2.
+escapement-plate-56-solved.png  Escapement 56 solved on its own plate, the solve's ink ring run out.
+escapement-plate-57-dealt.png  Escapement 57 as dealt on its own plate.
+escapement-plate-57-third.png  Escapement 57 on its own plate a third of the way into its line, after 5:-2,4:2,2:-5,0:-4,4:3.
+escapement-plate-57-solved.png  Escapement 57 solved on its own plate, the solve's ink ring run out.
+escapement-plate-58-dealt.png  Escapement 58 as dealt on its own plate.
+escapement-plate-58-third.png  Escapement 58 on its own plate a third of the way into its line, after 5:-3,4:5,2:4,5:4,4:3.
+escapement-plate-58-solved.png  Escapement 58 solved on its own plate, the solve's ink ring run out.
+escapement-plate-59-dealt.png  Escapement 59 as dealt on its own plate.
+escapement-plate-59-third.png  Escapement 59 on its own plate a third of the way into its line, after 4:-5,5:-2,4:-4,5:5.
+escapement-plate-59-solved.png  Escapement 59 solved on its own plate, the solve's ink ring run out.
+escapement-plate-60-dealt.png  Escapement 60 as dealt on its own plate.
+escapement-plate-60-third.png  Escapement 60 on its own plate a third of the way into its line, after 2:5,3:2,4:-4,5:-2,6:-2.
+escapement-plate-60-solved.png  Escapement 60 solved on its own plate, the solve's ink ring run out.
+escapement-plate-61-dealt.png  Escapement 61 as dealt on its own plate.
+escapement-plate-61-third.png  Escapement 61 on its own plate a third of the way into its line, after 0:3,1:1,1:1,6:2.
+escapement-plate-61-solved.png  Escapement 61 solved on its own plate, the solve's ink ring run out.
+escapement-plate-62-dealt.png  Escapement 62 as dealt on its own plate.
+escapement-plate-62-third.png  Escapement 62 on its own plate a third of the way into its line, after 4:-2,4:-2,3:-5,4:-5,3:5.
+escapement-plate-62-solved.png  Escapement 62 solved on its own plate, the solve's ink ring run out.
+escapement-plate-63-dealt.png  Escapement 63 as dealt on its own plate.
+escapement-plate-63-third.png  Escapement 63 on its own plate a third of the way into its line, after 5:-3,4:3,5:3,4:-4.
+escapement-plate-63-solved.png  Escapement 63 solved on its own plate, the solve's ink ring run out.
+escapement-plate-64-dealt.png  Escapement 64 as dealt on its own plate.
+escapement-plate-64-third.png  Escapement 64 on its own plate a third of the way into its line, after 4:-3,5:3,0:-3,5:4.
+escapement-plate-64-solved.png  Escapement 64 solved on its own plate, the solve's ink ring run out.
+escapement-plate-65-dealt.png  Escapement 65 as dealt on its own plate.
+escapement-plate-65-third.png  Escapement 65 on its own plate a third of the way into its line, after 4:-3,5:5,4:3,5:4.
+escapement-plate-65-solved.png  Escapement 65 solved on its own plate, the solve's ink ring run out.
+escapement-plate-66-dealt.png  Escapement 66 as dealt on its own plate.
+escapement-plate-66-third.png  Escapement 66 on its own plate a third of the way into its line, after 4:-3,5:-3,4:5,5:-5.
+escapement-plate-66-solved.png  Escapement 66 solved on its own plate, the solve's ink ring run out.
+escapement-plate-67-dealt.png  Escapement 67 as dealt on its own plate.
+escapement-plate-67-third.png  Escapement 67 on its own plate a third of the way into its line, after 0:3,1:1,1:1,6:2,6:-4.
+escapement-plate-67-solved.png  Escapement 67 solved on its own plate, the solve's ink ring run out.
+escapement-plate-68-dealt.png  Escapement 68 as dealt on its own plate.
+escapement-plate-68-third.png  Escapement 68 on its own plate a third of the way into its line, after 4:2,2:3,3:-3,2:-2,1:-3.
+escapement-plate-68-solved.png  Escapement 68 solved on its own plate, the solve's ink ring run out.
+escapement-plate-69-dealt.png  Escapement 69 as dealt on its own plate.
+escapement-plate-69-third.png  Escapement 69 on its own plate a third of the way into its line, after 4:-5,3:3,4:4,5:-2,2:-4.
+escapement-plate-69-solved.png  Escapement 69 solved on its own plate, the solve's ink ring run out.
+escapement-plate-70-dealt.png  Escapement 70 as dealt on its own plate.
+escapement-plate-70-third.png  Escapement 70 on its own plate a third of the way into its line, after 3:2,2:-2,3:3,2:-2,4:4,3:2.
+escapement-plate-70-solved.png  Escapement 70 solved on its own plate, the solve's ink ring run out.
+escapement-plate-71-dealt.png  Escapement 71 as dealt on its own plate.
+escapement-plate-71-third.png  Escapement 71 on its own plate a third of the way into its line, after 4:-4,3:5,4:-5,0:-3,2:3,1:1.
+escapement-plate-71-solved.png  Escapement 71 solved on its own plate, the solve's ink ring run out.
+escapement-plate-72-dealt.png  Escapement 72 as dealt on its own plate.
+escapement-plate-72-third.png  Escapement 72 on its own plate a third of the way into its line, after 0:-4,1:1,1:1,6:-2,5:-5,0:4.
+escapement-plate-72-solved.png  Escapement 72 solved on its own plate, the solve's ink ring run out.
+escapement-plate-73-dealt.png  Escapement 73 as dealt on its own plate.
+escapement-plate-73-third.png  Escapement 73 on its own plate a third of the way into its line, after 1:4,1:2,2:-3,3:-4,1:2,4:-2.
+escapement-plate-73-solved.png  Escapement 73 solved on its own plate, the solve's ink ring run out.
+escapement-plate-74-dealt.png  Escapement 74 as dealt on its own plate.
+escapement-plate-74-third.png  Escapement 74 on its own plate a third of the way into its line, after 6:5,4:2,0:-3,1:1,1:1,0:3.
+escapement-plate-74-solved.png  Escapement 74 solved on its own plate, the solve's ink ring run out.
+escapement-plate-75-dealt.png  Escapement 75 as dealt on its own plate.
+escapement-plate-75-third.png  Escapement 75 on its own plate a third of the way into its line, after 1:4,2:-5,3:-2,1:3,2:3,3:5,2:5.
+escapement-plate-75-solved.png  Escapement 75 solved on its own plate, the solve's ink ring run out.
+escapement-plate-76-dealt.png  Escapement 76 as dealt on its own plate.
+escapement-plate-76-third.png  Escapement 76 on its own plate a third of the way into its line, after 6:4,2:4,3:5,0:-4,0:-3,3:-3,4:5.
+escapement-plate-76-solved.png  Escapement 76 solved on its own plate, the solve's ink ring run out.
+escapement-plate-77-dealt.png  Escapement 77 as dealt on its own plate.
+escapement-plate-77-third.png  Escapement 77 on its own plate a third of the way into its line, after 3:5,2:3,1:4,3:-5,4:-3,2:-2,3:5.
+escapement-plate-77-solved.png  Escapement 77 solved on its own plate, the solve's ink ring run out.
+escapement-plate-78-dealt.png  Escapement 78 as dealt on its own plate.
+escapement-plate-78-third.png  Escapement 78 on its own plate a third of the way into its line, after 4:-5,6:4,2:2,6:5,3:2,0:3,3:5.
+escapement-plate-78-solved.png  Escapement 78 solved on its own plate, the solve's ink ring run out.
+escapement-plate-79-dealt.png  Escapement 79 as dealt on its own plate.
+escapement-plate-79-third.png  Escapement 79 on its own plate a third of the way into its line, after 2:-3,3:-4,0:-3,2:-2,3:5,0:-4.
+escapement-plate-79-solved.png  Escapement 79 solved on its own plate, the solve's ink ring run out.
+escapement-plate-80-dealt.png  Escapement 80 as dealt on its own plate.
+escapement-plate-80-third.png  Escapement 80 on its own plate a third of the way into its line, after 5:-3,4:-3,3:3,4:-2,3:4,0:-4,4:3.
+escapement-plate-80-solved.png  Escapement 80 solved on its own plate, the solve's ink ring run out.
+escapement-plate-81-dealt.png  Escapement 81 as dealt on its own plate.
+escapement-plate-81-third.png  Escapement 81 on its own plate a third of the way into its line, after 3:-3,4:4,5:-2,4:-3,5:-3,2:3.
+escapement-plate-81-solved.png  Escapement 81 solved on its own plate, the solve's ink ring run out.
+escapement-plate-82-dealt.png  Escapement 82 as dealt on its own plate.
+escapement-plate-82-third.png  Escapement 82 on its own plate a third of the way into its line, after 0:5,4:4,3:-4,6:-4,4:-3,3:5,6:5.
+escapement-plate-82-solved.png  Escapement 82 solved on its own plate, the solve's ink ring run out.
+escapement-plate-83-dealt.png  Escapement 83 as dealt on its own plate.
+escapement-plate-83-third.png  Escapement 83 on its own plate a third of the way into its line, after 0:-5,3:4,4:-3,5:-5,6:-5,4:3,5:2.
+escapement-plate-83-solved.png  Escapement 83 solved on its own plate, the solve's ink ring run out.
+escapement-plate-84-dealt.png  Escapement 84 as dealt on its own plate.
+escapement-plate-84-third.png  Escapement 84 on its own plate a third of the way into its line, after 6:-5,4:-4,5:4,0:5,5:-5,4:3,3:3.
+escapement-plate-84-solved.png  Escapement 84 solved on its own plate, the solve's ink ring run out.
+escapement-plate-85-dealt.png  Escapement 85 as dealt on its own plate.
+escapement-plate-85-third.png  Escapement 85 on its own plate a third of the way into its line, after 6:4,1:1,2:3,6:4,1:1,2:4.
+escapement-plate-85-solved.png  Escapement 85 solved on its own plate, the solve's ink ring run out.
+escapement-plate-86-dealt.png  Escapement 86 as dealt on its own plate.
+escapement-plate-86-third.png  Escapement 86 on its own plate a third of the way into its line, after 3:-5,4:-5,3:-2,2:2,3:5,0:-4,3:5.
+escapement-plate-86-solved.png  Escapement 86 solved on its own plate, the solve's ink ring run out.
+escapement-plate-87-dealt.png  Escapement 87 as dealt on its own plate.
+escapement-plate-87-third.png  Escapement 87 on its own plate a third of the way into its line, after 4:-2,3:-5,4:-5,3:3,4:-4,6:4,3:2.
+escapement-plate-87-solved.png  Escapement 87 solved on its own plate, the solve's ink ring run out.
+escapement-plate-88-dealt.png  Escapement 88 as dealt on its own plate.
+escapement-plate-88-third.png  Escapement 88 on its own plate a third of the way into its line, after 3:-3,6:-5,4:5,0:5,5:-4,4:-3,3:-5.
+escapement-plate-88-solved.png  Escapement 88 solved on its own plate, the solve's ink ring run out.
+escapement-plate-89-dealt.png  Escapement 89 as dealt on its own plate.
+escapement-plate-89-third.png  Escapement 89 on its own plate a third of the way into its line, after 2:-2,4:5,3:3,6:-2,0:-2,3:5,4:2.
+escapement-plate-89-solved.png  Escapement 89 solved on its own plate, the solve's ink ring run out.
+escapement-plate-90-dealt.png  Escapement 90 as dealt on its own plate.
+escapement-plate-90-third.png  Escapement 90 on its own plate a third of the way into its line, after 4:3,0:4,3:3,4:2,6:4,5:-3,2:3.
+escapement-plate-90-solved.png  Escapement 90 solved on its own plate, the solve's ink ring run out.
 escapement-plate-alt-7-dealt.png  Escapement 7 as dealt on level 7's alternate plate, a pause mark on a dial without hands.
 escapement-plate-alt-7-solved.png  Escapement 7 solved on level 7's alternate plate.
 escapement-plate-alt-9-dealt.png  Escapement 9 as dealt on Hourglass's alternate plate, the glass ending inside the top and bottom rods.
@@ -764,6 +1184,66 @@ prism-specimen-27.png  Prism specimen 27 as dealt (docs/prism-design.md), on its
 prism-specimen-28.png  Prism specimen 28 as dealt (docs/prism-design.md), on its tray's plate.
 prism-specimen-29.png  Prism specimen 29 as dealt (docs/prism-design.md), on its tray's plate.
 prism-specimen-30.png  Prism specimen 30 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-31.png  Prism specimen 31 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-32.png  Prism specimen 32 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-33.png  Prism specimen 33 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-34.png  Prism specimen 34 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-35.png  Prism specimen 35 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-36.png  Prism specimen 36 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-37.png  Prism specimen 37 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-38.png  Prism specimen 38 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-39.png  Prism specimen 39 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-40.png  Prism specimen 40 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-41.png  Prism specimen 41 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-42.png  Prism specimen 42 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-43.png  Prism specimen 43 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-44.png  Prism specimen 44 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-45.png  Prism specimen 45 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-46.png  Prism specimen 46 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-47.png  Prism specimen 47 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-48.png  Prism specimen 48 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-49.png  Prism specimen 49 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-50.png  Prism specimen 50 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-51.png  Prism specimen 51 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-52.png  Prism specimen 52 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-53.png  Prism specimen 53 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-54.png  Prism specimen 54 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-55.png  Prism specimen 55 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-56.png  Prism specimen 56 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-57.png  Prism specimen 57 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-58.png  Prism specimen 58 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-59.png  Prism specimen 59 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-60.png  Prism specimen 60 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-61.png  Prism specimen 61 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-62.png  Prism specimen 62 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-63.png  Prism specimen 63 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-64.png  Prism specimen 64 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-65.png  Prism specimen 65 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-66.png  Prism specimen 66 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-67.png  Prism specimen 67 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-68.png  Prism specimen 68 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-69.png  Prism specimen 69 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-70.png  Prism specimen 70 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-71.png  Prism specimen 71 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-72.png  Prism specimen 72 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-73.png  Prism specimen 73 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-74.png  Prism specimen 74 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-75.png  Prism specimen 75 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-76.png  Prism specimen 76 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-77.png  Prism specimen 77 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-78.png  Prism specimen 78 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-79.png  Prism specimen 79 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-80.png  Prism specimen 80 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-81.png  Prism specimen 81 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-82.png  Prism specimen 82 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-83.png  Prism specimen 83 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-84.png  Prism specimen 84 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-85.png  Prism specimen 85 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-86.png  Prism specimen 86 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-87.png  Prism specimen 87 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-88.png  Prism specimen 88 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-89.png  Prism specimen 89 as dealt (docs/prism-design.md), on its tray's plate.
+prism-specimen-90.png  Prism specimen 90 as dealt (docs/prism-design.md), on its tray's plate.
 prism-bare-quad.png  Prism's fern under quad's knobs, unstirred: some line in every core.
 prism-bare-eye.png  Prism's fern under eye's knobs, unstirred: some line in every core.
 prism-bare-pent.png  Prism's fern under pent's knobs, unstirred: some line in every core.
@@ -780,6 +1260,16 @@ prism-plate-seeds.png  Prism's seeds plate under pent's knobs, unstirred.
 prism-plate-medusae.png  Prism's medusae plate under pent's knobs, unstirred.
 prism-plate-radiolaria.png  Prism's radiolaria plate under pent's knobs, unstirred.
 prism-plate-nautilus.png  Prism's nautilus plate under pent's knobs, unstirred.
+prism-plate-leaves.png  Prism's leaves plate under pent's knobs, unstirred.
+prism-plate-moths.png  Prism's moths plate under pent's knobs, unstirred.
+prism-plate-reef.png  Prism's reef plate under pent's knobs, unstirred.
+prism-plate-diatoms.png  Prism's diatoms plate under pent's knobs, unstirred.
+prism-plate-fungi.png  Prism's fungi plate under pent's knobs, unstirred.
+prism-plate-feathers.png  Prism's feathers plate under pent's knobs, unstirred.
+prism-plate-starfish.png  Prism's starfish plate under pent's knobs, unstirred.
+prism-plate-beetles.png  Prism's beetles plate under pent's knobs, unstirred.
+prism-plate-seahorses.png  Prism's seahorses plate under pent's knobs, unstirred.
+prism-plate-octopus.png  Prism's octopus plate under pent's knobs, unstirred.
 prism-read-01-cyan-rest.png  Prism's read: Frond's cyan rod, its first move, held at 0 of +3.
 prism-read-01-cyan-short10.png  Prism's read: Frond's cyan rod, its first move, held at +2.0 of +3.
 prism-read-01-cyan-short5.png  Prism's read: Frond's cyan rod, its first move, held at +2.5 of +3.
@@ -816,6 +1306,19 @@ prism-read-15-magenta-short5.png  Prism's read: Sea nettle's magenta rod, stirre
 prism-read-15-magenta-on.png  Prism's read: Sea nettle's magenta rod, stirred twice, its first move, held at -5.0 of -5.
 prism-read-15-magenta-past5.png  Prism's read: Sea nettle's magenta rod, stirred twice, its first move, held at -5.5 of -5.
 prism-read-15-magenta-past10.png  Prism's read: Sea nettle's magenta rod, stirred twice, its first move, held at -6.0 of -5.
+prism-idea-white-mid.png  Rule idea: Spore with a white stir mid-stack (4:-2): a sheared white disc with no colour, the red and cyan over it.
+prism-idea-white-mid-before.png  Rule idea's control: Spore as dealt, the same stirs without the white one.
+prism-buried-76-third.png  Prism specimen 76 a third of the way into its untwist (3:-2,2:-5,3:-2,6:-3,1:-3).
+prism-buried-76-white.png  Prism specimen 76 with every entry over its buried white stir lifted: the white seam on top.
+prism-buried-77-third.png  Prism specimen 77 a third of the way into its untwist (1:-2,2:+2,0:-2,2:+4,0:-4).
+prism-buried-79-third.png  Prism specimen 79 a third of the way into its untwist (5:-3,6:-2,1:-5,2:+3,5:+4).
+prism-buried-79-white.png  Prism specimen 79 with every entry over its buried white stir lifted: the white seam on top.
+prism-buried-82-third.png  Prism specimen 82 a third of the way into its untwist (6:-4,1:-4,5:-5,4:-2,5:-5).
+prism-buried-82-white.png  Prism specimen 82 with every entry over its buried white stir lifted: the white seam on top.
+prism-buried-87-third.png  Prism specimen 87 a third of the way into its untwist (2:+3,4:+5,1:+2,0:-4,5:-3).
+prism-buried-87-white.png  Prism specimen 87 with every entry over its buried white stir lifted: the white seam on top.
+prism-buried-88-third.png  Prism specimen 88 a third of the way into its untwist (6:+5,5:+3,3:+2,6:+5,0:+4).
+prism-buried-88-white.png  Prism specimen 88 with every entry over its buried white stir lifted: the white seam on top.
 clean-plughole-05.png  Plughole 05 on the sunset, rod 0 held mid-turn, drawn clean (UNSTIR_CLEAN): the glass and picture in the bezel, no header, caption, controls, knobs, dial, count or status bar.
 clean-whirlpool-01.png  Whirlpool 01 on the live glass, rod 0 held mid-turn, drawn clean: nothing but the picture.
 clean-lens-03.png  Lens 03 on the halftone, its lens held mid-zoom, drawn clean: no iris, track or count.
@@ -832,7 +1335,7 @@ store-09-lens.png  Store 9: Lens 03, its lens held mid-zoom, dragged down 1.4 st
 store-10-escapement.png  Store 10: Escapement 02 after rod 2 +4: its tick landed, the ratchet a tooth on, 02 ticks left.
 duo-open-level.png  Duo open: plughole 11 five moves in, the tank wholly in the leading half, its header and title above it and its note and controls below, the menu in the trailing half.
 duo-open-result.png  Duo open: plughole 06 solved clean, the card headed by unstirred. over the menu in the trailing half, centred on the tank where it was played.
-duo-open-fullest.png  Duo open: plughole 27's fullest card (at par with an undo on a replay, what clean takes, new best, again, up a notch) whole over the menu in the trailing half.
+duo-open-fullest.png  Duo open: plughole 30's fullest card (at par with an undo on a replay, what clean takes, new best, again, up a notch) whole over the menu in the trailing half.
 duo-open-escapement.png  Duo open: Escapement 02 a move in, the ticks' counter over the tank, the leading half on paper and the trailing half the menu's black from the fold, the glass 9 pt smaller for the counter and the serif note.
 duo-open-prism.png  Duo open: Prism 01 with the colour letters, the swatches between the note and the controls under the tank, the glass 30 pt smaller for them.
 duo-open-endless.png  Duo open: endless at three notches, the brim round the tank between the title and the note, the menu beside it.
@@ -846,7 +1349,7 @@ duo-folded-book.png  Duo half open like a book: the split clear of the fold's ba
 duo-tabletop.png  Duo upright and folded on a table: header, note and controls in the upright half, the tank filling the half lying flat.
 duo-tabletop-result.png  Duo tabletop: plughole 06 solved clean, the card and unstirred. in the upright half, above the fold.
 duo-tabletop-daily-result.png  Duo tabletop: today's daily two over par, its card's again, share and next daily all above the fold.
-duo-tabletop-fullest.png  Duo tabletop: plughole 27 replayed at par with a stir undone against a best of +6, the fullest card a level shows (what clean takes, new best, again, up a notch): the caption risen so the card ends above unstirred., clear of the fold.
+duo-tabletop-fullest.png  Duo tabletop: plughole 30 replayed at par with a stir undone against a best of +6, the fullest card a level shows (what clean takes, new best, again, up a notch): the caption risen so the card ends above unstirred., clear of the fold.
 duo-tabletop-pack-complete.png  Duo tabletop: Lens 25 solved, Lens complete and its pointer under the card, all above unstirred. and the fold.
 duo-tabletop-escapement.png  Duo tabletop: Escapement 02 a move in, the ticks' counter in the upright half.
 duo-tabletop-prism.png  Duo tabletop: Prism 01 with the colour letters, the swatches under the note in the upright half.
@@ -857,7 +1360,7 @@ duo-tabletop-lesson-count.png  Duo tabletop: whirlpool 25 with knobs 2 and 5 sei
 duo-tabletop-lens-long.png  Duo tabletop: Lens 01's top lens held turned nine steps up (UNSTIR_LIVE, a held turn, not a drag), past the pane's top: the lens stops at +7, the last step its track shows inside the pane (d3-lenscap = B), its count and dashes clear of the fold.
 duo-phone-lens-long.png  A phone, for comparison: the same held turn of nine steps up in the column, which caps nothing, so the lens zooms all nine.
 duo-tabletop-ending.png  Duo tabletop: the night forwards 1 s in, its lines (the beat, the time, tap to skip) at the foot of the upright half, where unstirred. stands, as the glass fills the lower half.
-duo-tabletop-ladder-end-ax5.png  Duo tabletop at the largest accessibility text size: maelstrom 27 over par, its more puzzles in the packs line at that size, the card whole above unstirred. and the fold.
+duo-tabletop-ladder-end-ax5.png  Duo tabletop at the largest accessibility text size: the last tier's last level over par, its more puzzles in the packs line at that size, the card whole above unstirred. and the fold.
 duo-open-menu.png  Duo open: the menu with plughole 01 to 09 at par, the list and its dock at a phone's width in the leading half, the trailing half empty until a card opens.
 duo-open-card.png  Duo open: Prism's card from the dock, in the trailing half beside the list, which stays live, the dock's covers still turning; its way out reads ✕ close, as the menu is in sight (d4-menuback = B).
 duo-open-card-gate.png  Duo open: Lens 04 opened past the taste, its card beside the list, scrolled to buying under you've played the free three.
@@ -884,8 +1387,8 @@ duo-beside-card.png  Duo open: plughole 11 beside the menu, Lens's card opened f
 duo-beside-gate.png  Duo open: Lens 03 solved, Lens 04 picked past the taste: the gate's card over 03's result card in the trailing half on buying, its way out ✕ close (s5b-back = B), Lens 03 still in the tank.
 duo-beside-archive.png  Duo open: whirlpool 11 beside the menu, the archive opened 1.5 s in as its row opens it (UNSTIR_PICK=archive), over the trailing half, Lens owned.
 duo-beside-live-solve.png  Duo open: plughole 19 solved live at par (UNSTIR_MOVES), whirlpool's up a notch on the card over the menu.
-duo-beside-ax3.png  Duo open at accessibility3: plughole 27's fullest card over the menu at that size, the chrome round the tank fixed in size.
-duo-beside-ax5.png  Duo open at the largest accessibility size: maelstrom 27 over par, its more puzzles in the packs line at that size, the card whole over the menu, the chrome round the tank as at every size.
+duo-beside-ax3.png  Duo open at accessibility3: plughole 30's fullest card over the menu at that size, the chrome round the tank fixed in size.
+duo-beside-ax5.png  Duo open at the largest accessibility size: the last tier's last level over par, its more puzzles in the packs line at that size, the card whole over the menu, the chrome round the tank as at every size.
 duo-beside-pack-complete.png  Duo open: Lens 25 solved, Lens complete and its pointer on the card over the menu.
 duo-beside-lost.png  Duo open: Escapement 02 out of ticks beside the menu: the lost card over the trailing half on the level's paper, the stamp on the glass.
 duo-beside-pointer.png  Duo open: a fresh install's first screen, plughole 01 beside the menu, its note at rest and no settings line under it: the gear is beside the menu's title.
@@ -922,10 +1425,10 @@ type-menu-ax3.png  The same at accessibility3: each row's result under its title
 type-level-xxxl.png  Level 01 at xxxLarge type: the header, title, note and controls grown, the tank still the screen's width.
 type-level-ax5.png  Level 01 at accessibility5: the play screen capped at xxxLarge, the same frame as type-level-xxxl.
 type-result-xxxl.png  Level 05's result card at xxxLarge, over par against a stored best of +6: its lines and buttons at the larger size.
-type-result-fullest-xxxl.png  Plughole 27's fullest card at xxxLarge, replayed at par with a stir undone: clean needs no undo or reset, the new best's line, again, and up a notch, every line at xxxLarge, and the tank shrunk about its top by what the card lacked, so the card stands whole over the screen's foot.
+type-result-fullest-xxxl.png  Plughole 30's fullest card at xxxLarge, replayed at par with a stir undone: the new best's line, again, and up a notch, every line at xxxLarge, and the tank shrunk about its top by what the card lacked, so the card stands whole over the screen's foot.
 type-result-clean-xxxl.png  Level 06's clean result card at xxxLarge.
 type-result-par-xxxl.png  Level 06 solved at par on a replay with a stir undone, at xxxLarge.
-type-tier-up-xxxl.png  Vortex 27's result card at xxxLarge, maelstrom open: up a notch to MAELSTROM.
+type-tier-up-xxxl.png  Vortex 30's result card at xxxLarge, maelstrom open: up a notch to MAELSTROM.
 type-daily-result-xxxl.png  Today's daily's result card at xxxLarge, two over par: again, share and next daily in 7 h.
 type-menu-marks-xxxl.png  Plughole 01 to 07 solved and 08 tried at xxxLarge: each row's marks at its right.
 type-lost-xxxl.png  Escapement 2 out of ticks at xxxLarge: the lost card's line and buttons at the larger size.
@@ -939,9 +1442,9 @@ marks-menu.png  Plughole 01 to 07 solved, clean, at par, clean, +2, clean, at pa
 marks-menu-ax3.png  The same at accessibility3: each row's marks or lock under its title, the +2 before its disc.
 marks-card-lens.png  Lens's card, owned, scrolled to its levels: 01 clean, 02 at par, 03 +2 (the +2 in magenta before one disc), 04 clean, 05 tried.
 marks-card-lens-locked.png  Lens's card, unowned, scrolled to its levels: 01 clean and 02 at par, 03 open, a lock on 04 onwards.
-marks-result-par.png  Level 06 solved at par on a replay with a stir undone: two discs filled over at par, clean needs no undo or reset.
+marks-result-par.png  Level 06 solved at par on a replay with a stir undone: two discs filled over at par.
 ach-first-drop.png  Achievement First Drop: plughole 01 as dealt.
-ach-down-the-plughole.png  Achievement Down the Plughole: plughole 27, the tier's last, as dealt.
+ach-down-the-plughole.png  Achievement Down the Plughole: plughole 27, as dealt, as the image App Store Connect holds shows it.
 ach-into-the-vortex.png  Achievement Into the Vortex: vortex 14 (Monsoon) with its full scramble.
 ach-the-maelstrom.png  Achievement The Maelstrom: maelstrom 23 (Fathom) with its full scramble.
 ach-unstirred.png  Achievement Unstirred: plughole 13 solved, the solve wave at radius 0.8.
@@ -952,3 +1455,81 @@ ach-todays-tank.png  Achievement Today's Tank: the daily of 15 November 2026.
 ach-a-week-of-tanks.png  Achievement A Week of Tanks: the daily of 1 October 2026.
 ach-brim.png  Achievement Brim: endless with 5 of the brim's 8 notches.
 ach-over-the-lip.png  Achievement Over the Lip: endless's brim pouring over the rim, 1.1 s into the spill.
+mineral-strata.png  plughole 14 on strata, as dealt.
+mineral-strata-rest.png  The same with nothing stirred.
+mineral-strata-deep.png  plughole 27 on strata, as dealt.
+mineral-agate.png  whirlpool 9 on agate, as dealt.
+mineral-agate-rest.png  The same with nothing stirred.
+mineral-agate-deep.png  whirlpool 27 on agate, as dealt.
+mineral-lamellae.png  vortex 5 on lamellae, as dealt.
+mineral-lamellae-rest.png  The same with nothing stirred.
+mineral-lamellae-deep.png  vortex 27 on lamellae, as dealt.
+mineral-columns.png  maelstrom 5 on columns, as dealt.
+mineral-columns-rest.png  The same with nothing stirred.
+mineral-columns-deep.png  maelstrom 27 on columns, as dealt.
+menu-charybdis.png  Menu on charybdis with every row unlocked (UNSTIR_UNLOCK).
+menu-charybdis-locked.png  Menu looking at charybdis, maelstrom not yet solved: its gate line in charybdis's ink.
+charybdis01-open.png  Charybdis 01 with its key turned to the notch: the keyhole lit, both rings glowing.
+charybdis01-ax5.png  Charybdis 01 at the largest accessibility type: the title, count and buttons whole, the tank scaled.
+charybdis01.png  Charybdis level 01 as dealt.
+charybdis01-solved.png  Charybdis level 01 solved at par along the solver's line: 0:+3,2:-4,0:-3.
+charybdis02.png  Charybdis level 02 as dealt.
+charybdis02-solved.png  Charybdis level 02 solved at par along the solver's line: 0:-2,2:-4,0:-3.
+charybdis03.png  Charybdis level 03 as dealt.
+charybdis03-solved.png  Charybdis level 03 solved at par along the solver's line: 1:+3,3:-4,1:-3,0:+6,2:-2,0:-6.
+charybdis04.png  Charybdis level 04 as dealt.
+charybdis04-solved.png  Charybdis level 04 solved at par along the solver's line: 3:+2,1:-5,3:-2,2:-3,3:-4.
+charybdis05.png  Charybdis level 05 as dealt.
+charybdis05-solved.png  Charybdis level 05 solved at par along the solver's line: 4:-4,2:-1,4:+4,0:-2,4:+8,2:-2,4:-8.
+charybdis06.png  Charybdis level 06 as dealt.
+charybdis06-solved.png  Charybdis level 06 solved at par along the solver's line: 3:+2,1:+2,3:+4,4:-4,2:+6,3:+7,2:+9,0:+3,4:+7,0:+7,2:-9.
+charybdis07.png  Charybdis level 07 as dealt.
+charybdis07-solved.png  Charybdis level 07 solved at par along the solver's line: 1:+7,3:+5,1:-2,2:+7,4:-5,5:+2,4:-7,2:-10,0:-7,1:-3,2:+10,4:-5,2:-10,0:-5,5:-6,2:-2,4:+3,2:-2.
+charybdis08.png  Charybdis level 08 as dealt.
+charybdis08-solved.png  Charybdis level 08 solved at par along the solver's line: 0:+2,5:+2,1:-5,3:+3,1:-2,5:+4,6:-6,0:-3,2:-6,5:-4,1:+2,3:-6,1:+5,5:-3,0:+2,5:-4,4:-2,0:+7,5:+7,1:+7,3:+3,1:-7,5:-9,6:+4,4:-3.
+charybdis09.png  Charybdis level 09 as dealt.
+charybdis09-solved.png  Charybdis level 09 solved at par along the solver's line: 0:-5,1:+3,0:+7,1:-5,0:+5,3:-7,5:-2,6:-9,3:+7,4:+7,2:-3,3:+5,6:+9,5:-5,6:+5,5:+5,3:-7,1:+7,2:-6,1:+3,0:+2,6:+10,4:-7,6:-4,0:+6,6:+4,3:-3,4:+2,6:-4,1:+6.
+charybdis10.png  Charybdis level 10 as dealt.
+charybdis10-solved.png  Charybdis level 10 solved at par along the solver's line: 3:-7,4:+3,3:-6,0:-4,4:+5,1:-5,4:-9,0:-2,4:+9,1:+7,0:+5,2:+3,0:-5,1:+7,0:+5,2:-6,0:-5,1:-6,4:-6,3:+5,0:+5,2:+5,0:-2,4:+6,1:-5,4:-6,0:+2,3:-7,2:-3,3:-3,2:-2,0:-5.
+charybdis11.png  Charybdis level 11 as dealt.
+charybdis11-solved.png  Charybdis level 11 solved at par along the solver's line: 6:+1,3:+5,6:-1,2:-7,0:+4,2:+7,0:-3,1:-2,6:+2,4:-2,6:-2,5:-5,0:-5,5:-4,1:-4,0:-7,2:+6,1:+4,2:+2,1:+2,6:+1,3:-2,6:+1,4:+5,6:-9,5:+3,6:+9,4:+4,6:-11,2:-2,1:-3.
+charybdis12.png  Charybdis level 12 as dealt.
+charybdis12-solved.png  Charybdis level 12 solved at par along the solver's line: 1:-9,4:+4,1:+9,2:+6,1:-9,4:+2,3:-5,4:-2,1:+9,2:+6,1:+3,4:+5,3:-3,4:-5,1:+5,2:-5,1:+7,4:+5,1:-10,0:+4,1:-2,3:+7,4:+7,1:+2,2:-8,1:-2,4:-11,0:-6,4:+5,3:-5,4:+6,2:+2,4:-6,0:+6.
+charybdis13.png  Charybdis level 13 as dealt.
+charybdis13-solved.png  Charybdis level 13 solved at par along the solver's line: 1:+1,3:-4,6:+5,4:-5,6:-5,5:+3,3:-5,1:+5,0:-2,6:+5,4:+4,6:-8,5:+3,2:+5,1:+7,3:+2,2:-2,5:-5,6:-4,4:+7,6:-1,0:+7,5:+2,6:+4,3:+7.
+charybdis14.png  Charybdis level 14 as dealt.
+charybdis14-solved.png  Charybdis level 14 solved at par along the solver's line: 1:+7,3:+6,1:+4,4:+2,1:-11,0:+4,1:+11,4:-5,1:-11,2:+2,0:-2,1:+2,2:+4,1:+5,3:-5,1:+4,4:+3,1:-9,2:-6,0:+4,1:+5,3:+8,1:-8,4:-5,0:+7,4:+6,1:-2,0:+7,1:+2,4:+7,1:+3.
+charybdis15.png  Charybdis level 15 as dealt.
+charybdis15-solved.png  Charybdis level 15 solved at par along the solver's line: 3:-5,6:+6,1:+3,6:-2,3:+5,2:-2,3:+7,6:-5,5:-6,3:-7,0:-2,3:-5,6:+5,3:+5,2:+7,3:-2,4:+4,3:-3,6:-5,5:+4,6:+6,5:-4,1:-3,6:+2,1:-2,6:-3,2:+5,6:-2,3:+7,4:-5,0:-4,3:+5,6:-10,3:-2,2:-4,3:+2,6:+10,3:-2,0:-2.
+charybdis16.png  Charybdis level 16 as dealt.
+charybdis16-solved.png  Charybdis level 16 solved at par along the solver's line: 2:-5,3:-4,2:-1,0:+2,2:+7,0:+3,1:+3,2:+6,3:+4,2:+1,1:+3,0:-4,1:+5,0:-4,2:-1,3:+6,2:+8,1:-4,2:-8,3:-2,2:+8,0:-5,1:+5,0:-5,1:-5.
+charybdis17.png  Charybdis level 17 as dealt.
+charybdis17-solved.png  Charybdis level 17 solved at par along the solver's line: 1:+10,4:+6,1:-10,0:+2,2:+7,1:+10,4:+4,1:-10,0:-2,1:+10,4:+7,3:+2,4:-2,1:-10,0:+2,2:+2,0:+4,1:-7,0:+8,2:+6,0:-8,1:+5,3:+2,4:-4,1:-7,0:+8,3:+3,2:+6,3:-2,0:-2,1:+7,4:-7,3:+5,1:-7.
+charybdis18.png  Charybdis level 18 as dealt.
+charybdis18-solved.png  Charybdis level 18 solved at par along the solver's line: 2:+2,4:-5,2:+1,1:-3,0:+7,1:-4,2:+11,4:-7,2:-8,0:+7,2:-4,4:+9,6:+3,4:-9,2:+4,0:+5,1:+6,2:+8,4:+2,1:+5,5:+6,1:-5,4:+7,6:+3,4:-2,2:-3,1:+5,5:-5,1:-5,0:+3,2:+3,4:-3,2:-6.
+charybdis19.png  Charybdis level 19 as dealt.
+charybdis19-solved.png  Charybdis level 19 solved at par along the solver's line: 4:-4,0:+10,3:-4,0:-10,4:+2,0:-2,3:+1,0:+2,1:-5,0:-5,1:-7,0:-9,3:+2,2:+7,3:-2,0:+9,1:-7,0:+3,3:+6,0:+4,4:+7,0:-4,2:-4,3:-6,0:-1,1:+2,0:-11,3:-1,2:-2,3:-11,0:+11,1:-5,0:+1,3:+11,0:-1,4:-7,0:+1,2:-6,3:-3,0:+3.
+charybdis20.png  Charybdis level 20 as dealt.
+charybdis20-solved.png  Charybdis level 20 solved at par along the solver's line: 1:-2,6:-5,4:+4,0:-4,6:+4,4:+2,3:-2,5:+10,2:+3,5:-5,0:+6,1:+6,0:+4,6:-4,1:+6,4:+3,1:-6,0:+7,5:-7,2:-4,1:-6,5:+3,4:+7,3:-2,5:+6,4:-7,1:+6,6:-4,5:+3,1:-8,2:-6,5:-3,3:-3.
+charybdis21.png  Charybdis level 21 as dealt.
+charybdis21-solved.png  Charybdis level 21 solved at par along the solver's line: 1:+6,2:-2,4:+5,2:-3,3:-5,2:+9,0:+6,2:+6,4:-6,2:-8,3:+2,1:-7,2:+8,4:-6,2:-4,3:-7,2:+10,0:-7,2:-6,4:+4,2:+6,0:-4,2:-5,1:-2,2:+5,0:-6,2:-6,4:-2,2:+6,0:+4,2:+1,3:+6,1:+5,2:-7,4:+7,2:+6,0:+6,2:-2,3:-5.
+charybdis22.png  Charybdis level 22 as dealt.
+charybdis22-solved.png  Charybdis level 22 solved at par along the solver's line: 4:+5,2:+4,1:+2,6:-2,2:-6,4:-7,3:-6,4:+5,0:+2,3:+4,4:-10,6:-7,2:-9,4:+10,5:+4,4:+2,2:+9,4:-2,0:+7,4:+2,2:-9,6:+5,4:+2,5:-6,4:+10,2:+9,4:-10,3:-3,0:-5,4:-2,0:-5,3:-7,2:+3,5:+2,2:-3,0:+3,1:+4,2:+3,5:+3,2:+3,3:+3.
+charybdis23.png  Charybdis level 23 as dealt.
+charybdis23-solved.png  Charybdis level 23 solved at par along the solver's line: 1:+5,4:+2,1:-5,0:+9,2:+7,0:-7,1:+3,0:+7,3:-6,2:+3,0:-7,1:-2,0:+7,2:-6,0:-7,1:+4,4:+4,1:-1,0:+7,2:-3,0:-4,1:+1,4:+5,1:+3,0:+4,2:+2,3:+3,2:-5,0:-4,1:-6,0:-5,1:+3,4:+7,1:-8,0:-4.
+charybdis24.png  Charybdis level 24 as dealt.
+charybdis24-solved.png  Charybdis level 24 solved at par along the solver's line: 4:-2,0:+5,5:+8,3:+4,2:+3,3:+3,5:-8,2:+6,0:+4,5:+6,6:-2,5:+8,1:+7,5:-8,0:-4,5:+8,1:+3,5:-3,6:+3,4:-4,5:+3,1:-2,5:-6,4:-3,0:+7,3:-4,5:+6,2:+3,1:+5,2:+6,5:-6,6:+3,5:+6,1:-7,5:-6,3:-7.
+charybdis25.png  Charybdis level 25 as dealt.
+charybdis25-solved.png  Charybdis level 25 solved at par along the solver's line: 1:-3,4:-11,1:+3,2:-3,1:+9,4:+11,3:-2,4:+6,1:-9,0:-6,1:-3,4:-5,1:-2,2:-4,3:-6,0:-7,1:+2,2:+3,4:+6,0:-5,1:-3,0:-6,1:-9,4:-6,1:+9,2:+4,1:-9,4:+6,3:+3,4:-6,1:+9,2:+5,1:+3,4:+9,1:+4.
+charybdis26.png  Charybdis level 26 as dealt.
+charybdis26-solved.png  Charybdis level 26 solved at par along the solver's line: 1:-2,6:+5,1:+9,4:+3,5:-3,3:+7,4:-7,1:-9,0:-2,5:-7,6:+4,1:-3,6:+9,2:-6,6:-9,5:+7,4:+7,1:-7,6:-2,0:+7,1:+7,4:-6,1:-4,0:+4,6:+11,3:-2,2:+3,3:-6,6:-11,0:-5,6:+11,2:+5,6:-11,1:+4,4:+4,1:-4.
+charybdis27.png  Charybdis level 27 as dealt.
+charybdis27-solved.png  Charybdis level 27 solved at par along the solver's line: 1:-10,3:+6,5:+6,3:-6,1:+10,0:-7,6:+7,2:+2,1:+3,2:-1,4:-7,2:-4,0:-4,2:-4,1:+11,3:-7,1:-11,2:-6,1:+4,2:-7,0:+6,1:-5,3:+1,5:+3,3:-1,1:+5,0:-6,6:+6,1:-5,3:-6,2:+9,4:+3,2:-9,1:-1.
+charybdis28.png  Charybdis level 28 as dealt.
+charybdis28-solved.png  Charybdis level 28 solved at par along the solver's line: 0:-4,5:+7,1:+6,6:+2,3:+5,6:-9,4:-2,1:+6,5:-3,2:+2,5:-3,1:+2,6:+9,3:-7,6:-3,0:+2,5:-4,6:+3,3:+2,6:-3,0:+3,5:+4,1:-5,6:+2,5:-7,0:+5,5:-2,6:+1,2:-5,3:-7,6:-1,1:+7,2:-5,5:-3,0:+4,5:+5.
+charybdis29.png  Charybdis level 29 as dealt.
+charybdis29-solved.png  Charybdis level 29 solved at par along the solver's line: 5:+8,1:-6,5:-8,0:-7,4:-9,6:+6,2:-7,6:-6,4:+9,5:-4,0:-2,4:-9,6:+6,2:+3,6:-6,4:+9,5:-5,3:-5,0:+3,5:+5,1:+3,5:-5,4:+3,6:+6,2:+6,6:+1,4:+6,5:-2,4:+6,6:-7,5:+7,1:-5,5:-7,4:-9.
+charybdis30.png  Charybdis level 30 as dealt.
+charybdis30-solved.png  Charybdis level 30 solved at par along the solver's line: 6:-2,0:+4,4:+2,5:-6,6:+6,2:+6,6:-6,0:-5,1:+9,3:-2,1:-9,0:+7,6:+6,4:+3,5:+2,1:+6,6:+2,5:+7,1:-3,0:-2,6:+10,2:+6,6:-10,1:-7,5:+6,6:+5,5:-2,0:+2,1:+1,3:-5,4:+4,5:-4,1:-1,0:-6,6:+7,0:-5,6:-2,2:+4,6:+2.
+charybdis-curtain-large.png  The whole free game's curtain call after charybdis 30, at large type: five tiers' names, every tier unstirred, the credit.
+charybdis-curtain-accessibility5.png  The whole free game's curtain call after charybdis 30, at accessibility5 type: five tiers' names, every tier unstirred, the credit.

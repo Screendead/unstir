@@ -13,18 +13,23 @@ enum Picture: String, CaseIterable {
     case glassTwin, chainmailTwin, coralTwin, neuronsTwin, marblingTwin
     /// Vortex's own, drawn live the same way.
     case isobars, ephemeris, cords
+    /// Mineral, drawn live the same way: the rock cut and polished, sandstone's beds, agate's bands, a thin section of
+    /// slate between polarisers and basalt's columns end on: Charybdis's.
+    case strata, agate, lamellae, columns
     /// Lens's halftone panels (`Halftone.panel`), a level its own, baked a pixel at a time.
     case halftone
     /// Prism's engravings (`Engraving`), a plate a tray, white lines on black, baked.
     case fern, seeds, medusae, radiolaria, nautilus
+    case leaves, moths, reef, diatoms, fungi, feathers, starfish, beetles, seahorses, octopus
     /// Escapement's engine-turned plate, ink on paper, baked.
     case engineTurned
 
     var isLive: Bool {
         switch self {
         case .glass, .chainmail, .coral, .neurons, .marbling, .glassTwin, .chainmailTwin, .coralTwin, .neuronsTwin,
-             .marblingTwin, .isobars, .ephemeris, .cords: true
-        case .grid, .sunset, .city, .halftone, .fern, .seeds, .medusae, .radiolaria, .nautilus, .engineTurned: false
+             .marblingTwin, .isobars, .ephemeris, .cords, .strata, .agate, .lamellae, .columns: true
+        case .grid, .sunset, .city, .halftone, .fern, .seeds, .medusae, .radiolaria, .nautilus,
+             .leaves, .moths, .reef, .diatoms, .fungi, .feathers, .starfish, .beetles, .seahorses, .octopus, .engineTurned: false
         }
     }
 
@@ -40,7 +45,8 @@ enum Picture: String, CaseIterable {
         case .neurons: .neuronsTwin
         case .marbling: .marblingTwin
         case .grid, .sunset, .city, .glassTwin, .chainmailTwin, .coralTwin, .neuronsTwin, .marblingTwin, .isobars,
-             .ephemeris, .cords, .halftone, .fern, .seeds, .medusae, .radiolaria, .nautilus, .engineTurned: self
+             .ephemeris, .cords, .strata, .agate, .lamellae, .columns, .halftone, .fern, .seeds, .medusae, .radiolaria, .nautilus,
+             .leaves, .moths, .reef, .diatoms, .fungi, .feathers, .starfish, .beetles, .seahorses, .octopus, .engineTurned: self
         }
     }
 
@@ -50,7 +56,7 @@ enum Picture: String, CaseIterable {
     /// Seconds after which a live picture repeats. Its shader gets the clock mod this, so float32 keeps its precision.
     var period: Double {
         switch self {
-        case .chainmail, .coral: 20
+        case .chainmail, .coral, .strata, .agate, .lamellae, .columns: 20
         case .neurons: 12
         // A twin's heartbeat delays loop once a minute, and every sibling's period divides that.
         case .glassTwin, .chainmailTwin, .coralTwin, .neuronsTwin, .marblingTwin: 60
@@ -58,7 +64,8 @@ enum Picture: String, CaseIterable {
         case .ephemeris: 30
         case .glass, .marbling, .isobars, .cords: 10
         // Baked, so nothing uses it.
-        case .grid, .sunset, .city, .halftone, .fern, .seeds, .medusae, .radiolaria, .nautilus, .engineTurned: 10
+        case .grid, .sunset, .city, .halftone, .fern, .seeds, .medusae, .radiolaria, .nautilus,
+             .leaves, .moths, .reef, .diatoms, .fungi, .feathers, .starfish, .beetles, .seahorses, .octopus, .engineTurned: 10
         }
     }
 
@@ -74,7 +81,8 @@ enum Picture: String, CaseIterable {
     /// microbench); the others are the glass's scaled by their Mac GPU cost against it, not yet confirmed on the phone.
     var fillEntries: Int {
         switch self {
-        case .grid, .sunset, .city, .halftone, .fern, .seeds, .medusae, .radiolaria, .nautilus, .engineTurned: 0
+        case .grid, .sunset, .city, .halftone, .fern, .seeds, .medusae, .radiolaria, .nautilus,
+             .leaves, .moths, .reef, .diatoms, .fungi, .feathers, .starfish, .beetles, .seahorses, .octopus, .engineTurned: 0
         case .marbling: 3
         case .glass, .chainmail, .coral, .marblingTwin: 4
         case .neurons, .glassTwin, .chainmailTwin, .coralTwin: 5
@@ -82,12 +90,26 @@ enum Picture: String, CaseIterable {
         case .isobars: 2
         case .cords: 3
         case .ephemeris: 6
+        // Mineral's, by the picture lab's bench against the glass's four, on the Mac alone.
+        case .strata, .agate: 2
+        case .lamellae, .columns: 5
+        }
+    }
+
+    /// The salt of a Mineral picture's noise tables; nil for every other picture.
+    var mineralTable: UInt64? {
+        switch self {
+        case .strata: 0x534C_4F50
+        case .agate: 0x534C_4F51
+        case .lamellae: 0x534C_4F52
+        case .columns: 0x534C_4F53
+        default: nil
         }
     }
 
     /// The sandbox's: plughole's pictures, whirlpool's and vortex's, not the twins or the packs'.
     var next: Picture {
-        let all = Self.allCases.filter { $0.sibling == $0 && $0 != .halftone && $0.plate == nil && !$0.paper }
+        let all = Self.allCases.filter { $0.sibling == $0 && $0 != .halftone && $0.plate == nil && !$0.paper && $0.mineralTable == nil }
         return all[((all.firstIndex(of: sibling) ?? -1) + 1) % all.count]
     }
 
@@ -105,7 +127,9 @@ enum Picture: String, CaseIterable {
         case .isobars: Self.gradients(seed: seed, salt: 0x464C_4F57, count: 2)
         case .ephemeris: Self.ephemeris(seed: seed, t: t, period: period)
         case .cords: Self.gradients(seed: seed, salt: 0x4C4F_4F4D, count: 2)
-        case .grid, .sunset, .city, .halftone, .fern, .seeds, .medusae, .radiolaria, .nautilus, .engineTurned: nil
+        case .strata, .agate, .lamellae, .columns: Self.gradients(seed: seed, salt: mineralTable ?? 0, count: 2)
+        case .grid, .sunset, .city, .halftone, .fern, .seeds, .medusae, .radiolaria, .nautilus,
+             .leaves, .moths, .reef, .diatoms, .fungi, .feathers, .starfish, .beetles, .seahorses, .octopus, .engineTurned: nil
         // A sibling is never a twin.
         case .glassTwin, .chainmailTwin, .coralTwin, .neuronsTwin, .marblingTwin: nil
         }
@@ -191,7 +215,10 @@ enum Picture: String, CaseIterable {
     }
 
     /// `fieldLinear` on a 65-by-65 grid over the tank, each oklch solved once.
-    private static let fieldGrid: [SIMD3<Double>] = (0..<65 * 65).map { fieldLinear(Double($0 % 65) / 32 - 1, Double($0 / 65) / 32 - 1) }
+    private static let fieldGrid: [SIMD3<Double>] = (0..<65 * 65).map { (i: Int) -> SIMD3<Double> in
+        let x: Double = Double(i % 65) / 32 - 1, y: Double = Double(i / 65) / 32 - 1
+        return fieldLinear(x, y)
+    }
 
     /// `fieldLinear`, read bilinearly off `fieldGrid`.
     private static func fieldNear(_ x: Double, _ y: Double) -> SIMD3<Double> {
@@ -356,7 +383,7 @@ enum Picture: String, CaseIterable {
                 city(g, lit: true)
             }
 
-        case .fern, .seeds, .medusae, .radiolaria, .nautilus:
+        case .fern, .seeds, .medusae, .radiolaria, .nautilus, .leaves, .moths, .reef, .diatoms, .fungi, .feathers, .starfish, .beetles, .seahorses, .octopus:
             // White only, so every channel samples the same lines and an aligned one stays white.
             var strokes: [Double: Path] = [:]
             for line in Engraving.lines(plate!) {
@@ -371,7 +398,7 @@ enum Picture: String, CaseIterable {
 
         // Drawn by their shaders or `Halftone`, never here.
         case .glass, .chainmail, .coral, .neurons, .marbling, .glassTwin, .chainmailTwin, .coralTwin, .neuronsTwin,
-             .marblingTwin, .isobars, .ephemeris, .cords, .halftone:
+             .marblingTwin, .isobars, .ephemeris, .cords, .halftone, .strata, .agate, .lamellae, .columns:
             break
         }
     }
@@ -398,12 +425,26 @@ extension Picture {
         case .isobars: LocalizedStringResource("picture.isobars", defaultValue: "isobars", comment: "A picture's name on the sandbox's control")
         case .ephemeris: LocalizedStringResource("picture.ephemeris", defaultValue: "ephemeris", comment: "A picture's name on the sandbox's control")
         case .cords: LocalizedStringResource("picture.cords", defaultValue: "cords", comment: "A picture's name on the sandbox's control")
+        case .strata: LocalizedStringResource("picture.strata", defaultValue: "strata", comment: "A picture's name on the sandbox's control")
+        case .agate: LocalizedStringResource("picture.agate", defaultValue: "agate", comment: "A picture's name on the sandbox's control")
+        case .lamellae: LocalizedStringResource("picture.lamellae", defaultValue: "lamellae", comment: "A picture's name on the sandbox's control")
+        case .columns: LocalizedStringResource("picture.columns", defaultValue: "columns", comment: "A picture's name on the sandbox's control")
         case .halftone: LocalizedStringResource("picture.halftone", defaultValue: "halftone", comment: "A picture's name on the sandbox's control")
         case .fern: LocalizedStringResource("picture.fern", defaultValue: "fern", comment: "A picture's name on the sandbox's control")
         case .seeds: LocalizedStringResource("picture.seeds", defaultValue: "seeds", comment: "A picture's name on the sandbox's control")
         case .medusae: LocalizedStringResource("picture.medusae", defaultValue: "medusae", comment: "A picture's name on the sandbox's control")
         case .radiolaria: LocalizedStringResource("picture.radiolaria", defaultValue: "radiolaria", comment: "A picture's name on the sandbox's control")
         case .nautilus: LocalizedStringResource("picture.nautilus", defaultValue: "nautilus", comment: "A picture's name on the sandbox's control")
+        case .leaves: LocalizedStringResource("picture.leaves", defaultValue: "leaves", comment: "A picture's name on the sandbox's control")
+        case .moths: LocalizedStringResource("picture.moths", defaultValue: "moths", comment: "A picture's name on the sandbox's control")
+        case .reef: LocalizedStringResource("picture.reef", defaultValue: "reef", comment: "A picture's name on the sandbox's control")
+        case .diatoms: LocalizedStringResource("picture.diatoms", defaultValue: "diatoms", comment: "A picture's name on the sandbox's control")
+        case .fungi: LocalizedStringResource("picture.fungi", defaultValue: "fungi", comment: "A picture's name on the sandbox's control")
+        case .feathers: LocalizedStringResource("picture.feathers", defaultValue: "feathers", comment: "A picture's name on the sandbox's control")
+        case .starfish: LocalizedStringResource("picture.starfish", defaultValue: "starfish", comment: "A picture's name on the sandbox's control")
+        case .beetles: LocalizedStringResource("picture.beetles", defaultValue: "beetles", comment: "A picture's name on the sandbox's control")
+        case .seahorses: LocalizedStringResource("picture.seahorses", defaultValue: "seahorses", comment: "A picture's name on the sandbox's control")
+        case .octopus: LocalizedStringResource("picture.octopus", defaultValue: "octopus", comment: "A picture's name on the sandbox's control")
         case .engineTurned: LocalizedStringResource("picture.engineTurned", defaultValue: "engineTurned", comment: "A picture's name on the sandbox's control")
         }
     }

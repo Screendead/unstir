@@ -3,6 +3,68 @@
 Closed sections moved word for word out of `HANDOFF.md`, which every session reads at its start. Each section keeps its own
 headings; `HANDOFF.md` says where each was. Jack's calls in them are indexed in `docs/decisions.md`.
 
+### Open work (2026-11-15): its closed parts
+
+**Merged 2026-11-15:** #231, the open tank: no level, pack or daily shows the brim, a silent cap of 96, four taps
+whenever the stored map draws. Its side effect went to Jack as a call and he merged it: the four-tap budget now learns
+only from drags on stacks too shallow for a map. #233: after #231 a drawn fingertip's turn (lessons, films, the store
+preview) sometimes left the glass still until the release, which Jack saw in the retaken films. `Hand` now tells each
+change again once the value is in (`Hand.tell`, `docs/architecture.md`); the brim's ring had hidden the race since
+#218. A real finger's drag sets the angle without an animation and was not seen to fail; not checked on a phone.
+
+**Store media retaken (2026-11-15), awaiting Jack's look:** on master with #233, in the tools folder outside the repo
+(`store-media-2026-11-15`): the ten screenshots plain and captioned, the 25 s preview, four social clips (silent), the
+four promoted-purchase images, the editors' reel (62 s), `heartbeat-maelstrom22-chainmail` on its new deal, and
+contact sheets. Not done: the clips with sound (`store-media.sh sound` switches the Mac's audio output, so it waits
+for Jack's word), and the pack layers' films. Lens's promoted-purchase image had been blank since at least
+2026-11-12: its 860 px panel bakes in about 40 s on the simulator and the shot held 30, now 60. Drags were checked
+frame by frame in whirlpool 03's take and two of the reel's segments, not in every take. `shots/index.txt`'s three
+stale lines were shot again and none changed, so that loose end is closed. `film.sh` fails inside the agent
+sandbox (its process substitution), and a build there can fail on an unmounted Metal toolchain until `xcrun metal
+--version` is run outside it once.
+
+**Jack's five answers (2026-11-15, rows in `docs/decisions.md`):** Maelstrom's twelve re-dealt levels stay as
+dealt. `AGE_RANGE` defaults to YES for phone builds once the first upload proves the App ID takes it, without asking
+him again. The promoted-purchase images keep their knobs, as #149 built them. No rule keeps the swirl or the orbits
+from paid packs: open, and back to him when a pack wants one. The swirl's two calls and Escapement's two loss rules
+both stand: the rows are reworded, and the comment on the swirl's profile in Twist.swift now describes the one the
+game plays.
+
+- Promotional films' smoothness (from #291): the layer films were taken under #268's conditions (mains power, nothing
+  else rendering) and still looked loaded to Jack, so that is not quiet enough, or the take itself (simulator,
+  recordVideo, the sound recorder) costs frames. The Mac measures every promotional film (the preview and its takes,
+  the social clips silent and with sound, the editors' reel) and the layer films for dropped frames in motion, finds
+  the cause on one take filmed as is, completely quiet, and quiet with the sound recorder, and retakes whatever hitches
+  on a completely quiet Mac into a new folder (#293). From now on every film is taken only on a completely quiet Mac:
+  every other app, routine, simulator and build stopped, load under 1, `pmset -g therm` clear, on mains power. The Mac's first three passes (2026-11-23) measured the finished films and flagged for retakes the preview, the editors' reel, editors-vortex-02 (both), clean-whirlpool-01 with sound and the three layer films, but took nothing, as the load never fell under 1 and the runs would not close Jack's apps. Jack (2026-11-23): "You should be able to do #293 now. Feel free to push off the work currently running on my mac; this is higher priority." So the Mac may now pause other routines, jobs and simulators and quit apps gracefully to get quiet, then restore them after the takes (asked on #293). Jack (2026-11-23), watching a layer film wait over 10 s between moves: "yeah cap them", so `scripts/film.sh` cuts every pause in the layer films to 3 s (`layers.py moves` takes a cap); the three run 46 to 63 s.
+- The clips with sound: filmed on the Mac (#268, closed 2026-11-21) on mains power with nothing else running, but
+  every clip had 70 to 100 ms of digital silence every 1 to 1.5 s, at 96 kHz, and editors-vortex-02 at -19.2 LUFS.
+  The gaps were lost sound: about 8192 samples at a time from ffmpeg's avfoundation input, whose stamps
+  `aresample=async` filled with silence. `film.sh` now records BlackHole with its own CoreAudio recorder, which fails a
+  take whose sample clock skips, and the clips are cut at 48 kHz with two-pass loudnorm (#280). Filmed again on the
+  Mac with it (#281, closed 2026-11-21): all four clean, no take lost sound, no digital silence inside the sound and
+  no sample jumps; 48 kHz, -15.7 to -16.0 LUFS, true peak -1.5 dBTP but plughole 05's -1.4. They are mono: the
+  recorder took one channel. The Mac's run fixed four things on the way (plughole 05's take
+  too short for a first launch's late strike, the second loudness pass trimming the wrong input, the app playing on
+  through the speakers after a take, ffmpeg's summary after loudnorm's measure). The clips wait in the Mac's tools
+  folder (`store-media-sound-280/social/`) and on the Launchpad for Jack's listen before any post.
+- The promotional films' smoothness, measured and retaken (#293, closed 2026-11-23, at `a527f91`): the Mac paused
+  every other routine and job but closed no apps (Jack was using the Mac and asked for the films anyway), so the takes
+  ran at the lowest load reached, 2 to 5, with Spotlight indexing at times; mains power, `pmset -g therm` clear. Its
+  measure (`hitch3.py` in the tools folder's `promo-smooth-20261123/`) counts a raw take's gap over 40 ms only where
+  the picture moves on both sides; recordVideo writes jittered frames near 120 Hz in motion, so a share of 16.7 ms
+  frames says nothing. Load caused the 160 to 650 ms stalls Jack saw: on the quieter Mac they are gone. Retaken clean
+  and kept in `promo-smooth-20261123/`: the three layer films (with every pause cut to 3 s, Jack's word in PR #297),
+  the 25 s preview, the editors' reel (one borderline held frame at 8.27 s, at a move's start), and the clean
+  whirlpool 01, plughole 05 and store whirlpool 03 clips, silent and with sound. Step 2's three takes of store
+  whirlpool 03 (simulator booted inside the take, quiet silent, quiet with sound) each had 4 to 8 gaps of 85 to 100 ms
+  at the edges of slow motion; the sound recorder costs nothing measurable. Two hitches remain that load does not
+  explain: editors-vortex-02 has paired 65 to 100 ms gaps every 1.5 to 2 s through every take, idle retake too, at
+  the same places and not following the moves, so likely the recorder or the simulator; and Lens 25's layer film
+  has one 205 ms stall 1.2 to 1.6 s after the strike in both its takes. No vortex-02 clip is to be used until that is
+  settled. The Mac records vortex-02 and Lens 25's opening with a second recorder (a screen capture of the Simulator
+  window) beside recordVideo and, if the app is dropping the frames, traces it to name what runs then (#301).
+
 ### The heat investigation (2026-11-12, live)
 
 Jack's by-hand session of 2026-11-12 (launched 17:02) first logged thermal fair 9:15 after launch and serious at
@@ -2024,3 +2086,104 @@ Hz, the look only, never the stack's depth; whirlpool 27 sits over today's limit
 
 **Claude's view.** Cleverness costs maintainability, and the architecture pass comes straight after. Keep each trick in
 one place with its reason stated, and drop any that doesn't pay on the phone.
+
+### The design pass's directions (2026-11-23)
+
+**The design pass gets its direction (to-do 72):** Jack's brief of 2026-11-23, below under to-do 72. A dedicated cloud
+session started that day owns it; its draft PR is the claim, and the lead leaves the item alone.
+Built 2026-11-23 on `design/negative-space` (draft PR #298): three directions drawn by `design/negative-space/` over
+glass cut from master's shots, seven screens each (the menu mid-way and all done, plughole 01, plughole 27's result, Prism 01, Prism's card,
+settings), with films, Reduce Motion stills and B at the third accessibility size. A subtracts within today's look; B
+("still water") puts one thing in focus, SF Pro titles over mono numbers, colour as a glow behind the focus, a slow
+settle (Prism's number stays white: a red and blue edge read as off-register channels); C ("mist") whitens the chrome and moves colour into a drifting blurred light. Recommended: B (fewest things at
+once; its glows are still images, so no GPU cost in play, where C's moving light competes with the glass). Pitch page
+https://claude.ai/artifact/4GRkKarS6skJBqCkmWSyu4; the call is issue #302 (`needs-jack`). Waiting on Jack's pick; no
+SwiftUI changed. Each direction's removals, which Jack's pick approves as a set, are listed on the page.
+Jack's answer (2026-11-23): none looked different enough; keep Still Water, add three radical directions: a complete
+redesign of everything outside the tank, an experience rather than an app, custom-rendered (one Metal pass), no boxes,
+lists or straight lines, efficient on battery; then (same day) strictly 2D or 2.5D, and no stirring anywhere in the UI.
+He liked the Descent's idea and said Ink needed work for its stirring. Built on the same branch under
+`design/negative-space/world/` (a shader-and-type harness, `render.mjs`): the Descent (a side view down a water
+column, tiers as deeper water, levels as lanterns), Ink (ink blooming and dissolving in still water, a typographic
+page) and the Basin (a pool seen from above, levels as droplets on a current). Recommended: the Descent, keeping
+level numbers rather than its depth labels. Second pitch page https://claude.ai/artifact/AogjiJuH1w1hzJFZGaiGkm; the
+call is issue #303, which replaces #302 (closed).
+Jack picked the Descent (#303) and asked for three versions of it: the Plumb Line (a fine line from a float, levels as
+beads), Lamplight (dark water, a lamp at the next level, solved levels stay lit as a trail) and the Shelf (an
+illustrated slope of ledges, a pebble per level), in `world/plumb`, `world/lamplight` and `world/shelf`.
+Recommended: Lamplight, with dim levels naming themselves on a tap and a dithered ground. Third pitch page
+https://claude.ai/artifact/8HoL7AEGynDatt4QetdjFm (`page3.py`, `pitch3.html`); the call is issue #304.
+
+## Moved from HANDOFF on 2026-12-01
+
+Closed rows and bullets of "The current task", moved word for word to keep `HANDOFF.md` under its limit.
+
+| Merged 2026-10-28 and 29 | PRs #55 (the consent link opens and closes its list), #57 (a locked next tier's up-a-notch button opens its gate), #53 (Lens, lenses on rods of every size) and #58 (drag guard) on 2026-10-28; #50 (plughole eased), #56 (sound round 2), #51 (live pack clips), #54 (First Stir's 25 scenes, FS17 C), #60 (v1 without First Stir) and #52 (Escapement's book, the tick budget and the flip counter) on 2026-10-29. Jack's calls on them are in rounds 10 and 11 under "Jack's calls on the pitch" |
+
+| Merged 2026-11-01 | PR #72 turned Escapement's pawl to trail the wheel's free turn (it pointed against the turn), and let playtest builds (`scripts/run-ios.sh`) open every pack level with `UNSTIR_UNLOCK=1`, since the phone cannot buy through StoreKit. PR #73 added to-dos 72 to 74: the UI design pass, the level-name audit and the pedantic polish pass |
+
+| Open PRs and branches (2026-11-15) | None open. Merged 2026-11-13, late: #228 (the map for Prism and Lens), #230 (clean on any try for levels, again unless clean, No Wake on the daily, a result card that never scrolls), #232 (the layout tests trimmed, the simulator's first launch timed on CI). Merged 2026-11-15: #231 (the open tank) and #233 (a drawn finger's turn reaches the glass every time). (2026-11-13:) Merged 2026-11-13, later: #223 to #227 (see "Open work (2026-11-13)"). Merged 2026-11-12: #201 (the curtain call), #205 (Prism's held rod drawn in its own colours, white fading in near the count), #207 (Escapement's wait back as a labelled button), #209 (CI keeps the test log and result bundle), #210 (the solver's "needs a plan" verdict), #211 (frost days, marked "frost day" on the menu), #212 (Maelstrom's planning levels), #213 (the frost day's ice), #214 (Lens's dock cover and card clip drawn with the fine lens), #215 (the 10-minute CI line dropped) and #216 (`scripts/archive-ios.sh`, the rising build number and the `AGE_RANGE` switch). Merged 2026-11-13: #217 (the twist oracle and `PROBES`), #218 (drag invalidation), #219 (the step tap loop) and #220 (thermal state and charger logged). Branches in flight are under "Open work (2026-11-13)". (2026-11-08:) None open. Merged 2026-11-08: #144 (the proprietary licence), #145 and #146 (the dock covers), #147 (CI's 15-minute limit), #139 (the tick sounds), #140 (the four-tap budget, `ADAPTIVE_TAPS` on) and #135 (Duo stage 5, the menu beside play); #137 closed, superseded by #140. Merged 2026-11-03: #131 to #134 (round 16's records and follow-up picks, the iCloud picks, the tank's silent drag and the sandbox out of v1), #124 (Duo stage 4), #136 (the archive reads "✕ close" beside the list; the store copy drops the sandbox) and #138 (Escapement's steel ratchet tick, soundsk2 = D). Local, unpushed: `archive/present-probe` (the in-app presentation probe, off #140), `duo-feel` (the bench at every glass size, a playtest-only DuoFeel probe and `scripts/duo-feel.sh`; its frame readout is the display link, which the probe showed sees the render server's misses), `sound-packs` (the pack layers rendered under real play, `scripts/sounds.sh layers`, renders in the tools folder) and `archive/stage5-wip`. Merged on the night of 2026-11-02: #126 (the app-size guard and pipefail), #127 (iCloud sync of bests, behind `ICLOUD = NO`), #128 (store-media fixes), #129 (round 16's play calls) and #130 (Escapement on bone paper). Local, unpushed: `sound-packs` (the ratchet ticks C, D and E for soundsk2). Outside the repo: the Eyes Shut test site, a local repo in the tools folder (`eyes-shut-site`, no remote). Merged late on 2026-11-02: #115, #119 (LG3's leftovers), #121 (store media), #123 (round 16's calls), #120 (Duo stage 2) and #122 (Duo stage 3). Merged earlier on 2026-11-02: #85, #91, #100, #104, #107 to #114, #116 (the Duo's stage 1) and #117 (round 15's calls). Earlier: merged on 2026-11-01 in round 13's merge train, in this order: #81 (`store-polish`), #86 (`taste-end`), #87 (`play-polish`), #83 (`a11y-system`) and #84 (`nav-focus`, the menu's navigation, to-do 74's F1, F2 and F19 to F22); the lanes have their own rows and notes. Merged since 2026-11-01's first list: #74 to #78, #80, #82 (N1's names) and #88. Merged since 2026-10-29's list: #60 (v1 without First Stir, FS17 C), #62 (v1 ships with no analytics, AN1 = A), #64 (the store page and privacy policy, ST1 to ST7 = A), #65 (`esc-hub-flaps`, ES2 = B: each clock's own flip count in its hub, the header their sum), #59 and #67 to #71 (Prism: the prototype, the 30 specimens, colour-blind reading, the GPU bench, the ship PR, plates 3 and 4 as medusae and radiolarians, PL1), #63 and #66 (CI split, nightly without the slow tests), #72 and #73 (below); #61 recorded rounds 10 to 12. Prism is on the Release shelf. The Escapement book still waits on Jack's play on the phone. Local branch `keep-analytics` (the other side of AN1) has no PR |
+
+2026-10-25 overnight: built for Jack. Six PRs (#19 to #24), three prototypes (`lab-firststir`, `lab-lens`, `lab-escapement`, local) and the shelf mock-ups (`shelf-mockups`, local), each recorded against its item under "To do" in "Packs: the catalogue". Also PR #23, outside the list: TestFlight prep (version 1.0 (1), the export-compliance key, an asset catalog with a placeholder icon, three icon candidates; recommended: 3, the whole-tank swirl; no archive script until Jack's developer account is in Xcode). A trial merge of #19 to #24 in number order onto `master` passes all 146 tests; the conflicts are mechanical (CLAUDE.md prose, harness lines, shot lines, the generated project file). All seven PRs (#15, #19 to #24) are merged into `master` (2026-10-25). Jack answered the review page on 2026-10-25: see round 3 under "Jack's calls on the pitch".
+
+- Answered on his Calls page (2026-11-21, row in `docs/decisions.md`): whether the store media on the App Store page
+  is final (#263): "**Jack's answer:** B · Change some
+
+  the one thing i don't like is the search results page's image. it renders in the preview with the tank not in the
+  centre, instead touching the bottom side only and being cut off." Everything else on the page stays as uploaded.
+  Which image he means is not certain from here: a search result shows the app preview first, as its poster frame
+  (App Store Connect's default is said to be about 5 s in, which is whirlpool 03's play screen), else the first
+  screenshots. The Mac's look (#270, closed 2026-11-21) found no other match: in the preview's frames at 0 to 8 s
+  (the 5 s frame is whirlpool 03, its tank whole from 28% to 71% of the height), screenshots 01 to 03 plain and
+  captioned and the Duo shots, the tank is whole and centred. That left the 3:2 search results asset, which
+  `scripts/store-header.py` composed on 2026-11-18. A disc fit for its measure of the tank was written (#272) on the
+  guess that its scan down the shot's middle began inside the disc, but the Mac's render on the real shot (#273,
+  2026-11-21) disproved it: the old measure gave (47, 816, 1272, 2041), the fit (47, 815, 1273, 2041), and in the
+  search, header and universal art the whole bezel shows, round and centred in the safe area, as it did on 18 Nov.
+  So the script was kept as it was (#272 merged only this record), and the fault is downstream of its file: App
+  Store Connect's own crop or preview of the asset, or an older file than the 18 Nov render being the one uploaded.
+  The re-rendered art is in the tools folder outside the repo (`store-header-272`), the same as 18 Nov's.
+- Answered on his Calls page (2026-11-21, rows in `docs/decisions.md`): the clips with sound (#261): "**Jack's
+  answer:** A · Film them with sound. Make sure the other stuff running on the mac doesn't make the sound crackly etc.
+  That's happened before from CPU throttling." Claude's two picks (#262): "**Jack's answer:** A · Keep both": the open
+  tank's cap of 96 and the 30% floor the glass shrinks to under a card stay as built. The clips with sound are asked
+  of the Mac (#268), with nothing else rendering or building beside the takes.
+- Rendered on the Mac (2026-11-21, #260, closed): the packs' layers in play on master, Escapement 29 on its restored
+  deal, in the tools folder outside the repo (`layers-260`). The Escapement line runs to its solve at 196 s with the
+  reed at each move and the resolution after; `escapement.mp3` I -27.1 LUFS. How it sounds waits for Jack's ear. The
+  first try stopped on Homebrew's Csound 7, whose log no longer says "0 errors in performance": the fix to
+  `scripts/sounds.sh`'s check is #265, opened from the Mac.
+
+- The search results' image: the file is right (#273), so which file App Store Connect holds, and how it shows it,
+  was asked of Jack (#276, closed 2026-11-21). He answered with a screenshot, not an option: "**Jack's answer:**
+  [a 1699 x 860 screenshot] from [App Store Connect's URL, kept out of the repo]": the app's version page there, the
+  version in flight. So the cut-off tank shows on App Store Connect's own version page. The screenshot is a GitHub
+  attachment this Linux machine cannot fetch: the Mac compares it with `store-header-272`'s search, header and
+  universal art and says which file and which crop it shows (#278, closed 2026-11-21): it is App Store Connect's
+  Device Preview of the "Search Results Page" slot, showing `search.png` (3840 x 2560, 3:2) in a 2.22:1 card, cropped
+  from the top: the card keeps the file's top 67.7% and loses its bottom 32.3%, so the tank sits low with its rim on
+  the card's edge. The dialog says the preview may not match what customers see. The art that survives it is below.
+- Jack's listen to the layers in play, Escapement 29's above all: asked on his Calls page (#284, closed 2026-11-21):
+  "**Jack's answer:** C · Hear them in the game first". #280's recorder is checked on the Mac (#281) and merged, so
+  the Mac is asked to film the three levels with sound (#289, 2026-11-22: `scripts/layers-film.sh` on master, under
+  #268's conditions: mains power, `pmset -g therm` clear, nothing else running beside the takes) and check each film
+  for dropouts. Filmed (#289, closed 2026-11-22, at `8c16c31`, `FILM_FULL=1`): the recorder failed no take; no
+  digital silence between the first and last sound and no sample-clock jumps; 48 kHz, mono. Takes run 156.3 s (Lens
+  25), 144.5 s (Escapement 29) and 141.8 s (Prism 30): the harness halves the studies, so Escapement plays its line in
+  about 145 s, not the TSV's 196. Loudness as captured, not normalised: Lens -36.9 LUFS, peak -18.3 dBFS; Escapement
+  -38.1, -13.3; Prism -37.1, -18.9. Each plays its line, wrong moves and undos too, to the solve at par, the picture
+  striking and moving with the drawn finger; Lens's and Escapement's films stop on the solved screen before the card,
+  as recordVideo writes no frame on a still screen. Films in the tools folder outside the repo
+  (`layers-film-20261122`). Jack watches them and keeps, changes or drops the layers: asked on his Calls page (#291).
+  Answered (#291, 2026-11-23, row in `docs/decisions.md`): "**Jack's answer:** A · Keep all three
+
+  There is a quality issue with the videos. It seems they've been recorded on a system under load, so they're not as
+  smooth as the actual game is. We need to be really sure that any promotional videos aren't like that, so double-check
+  them, and then ensure the MacBook is completely quiet before recording any corrections." The layers ship as rendered.
+- Promotional films' smoothness, the plan (#291, #293, closed): in `docs/history.md` under "Open work (2026-11-15):
+  its closed parts". Standing: every film is taken only on a completely quiet Mac (every other app, routine,
+  simulator and build stopped, load under 1, `pmset -g therm` clear, on mains power), and the Mac may pause other
+  routines, jobs and simulators and quit apps gracefully to get quiet, restoring them after (Jack, 2026-11-23).
+- The clips with sound (#268, #280, #281) and the films' smoothness, measured and retaken (#293): closed, in
+  `docs/history.md` under "Open work (2026-11-15): its closed parts". The four clips with sound wait in the Mac's
+  tools folder (`store-media-sound-280/social/`) and on the Launchpad for Jack's listen before any post.

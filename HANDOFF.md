@@ -1,6 +1,6 @@
 # Handoff — Unstir
 
-*Updated 2026-11-15. Audience: the next agent, or Jack. This file holds the current task: the plan, where it stands,
+*Updated 2026-12-01. Audience: the next agent, or Jack. This file holds the current task: the plan, where it stands,
 open thoughts, and the options set aside. Update it when a step closes or a call is made. Git holds the history. The repo is public: personal and account
 details go in `HANDOFF.private.md`, which is gitignored.*
 
@@ -27,129 +27,162 @@ the share line, the privacy manifest and TestFlight prep are merged (2026-10-25)
 | README | Merged 2026-09-28 (PR #3), with the four suggested images (Jack's pick); the rename updated it to plughole, whirlpool and maelstrom (PR #7); see below |
 | Copyright headers | Decided (Jack, 2026-09-28): every code file names Jack in full as the copyright holder, 2026. His name is public already (the commit email's domain). Merged 2026-09-28 (PR #3); see below |
 | Sound | Jack wants a bespoke soundscape, music and effects (2026-09-28). Tools agreed (Jack, 2026-09-28): everything synthesized from scratch in Csound (Homebrew), with no samples or stock loops; MuseScore 4 only if a written tune is wanted later, with a Muse Sounds Pro licence if its audio ships; GarageBand has no scripting and Audacity adds nothing. Claude can't hear, so Jack listens at the end of every round. Two sketches (Python): "glass and water" and "neon hum". Jack played both on the phone in a prototype (branch `sound`, uncommitted) and chose **glass** (2026-09-28), asking for quieter effects against the music, neon's low synth hum brought in, music on the menu, and a sound for every button. Round 2 is built (2026-09-29): Csound sources in `sound-src/`, rendered and measured by `scripts/sounds.sh`; a detuned saw hum in D under every bed; a heal about 8 LU over its bed (the phone-speaker model says 10–12); beds for the menu and each tier, crossfading over 1.5 s between screens and stepping aside while another app plays music; tap, tier-switch, undo and reset sounds. Round 2 on today's game (2026-10-27, branch `sound-r2`, PR #56): `sound` merged with master and passing every test; the heal's note now counts moves that pop one of the scramble's entries, as endless's brim does; vortex has its own bed (open fifths and a ninth, high sparse pings, water circling three times a loop); every button added since September taps (the consent card, the settings sheet, the pack cards, the dock, the tier-up); a push that fills the brim sounds only as the spill. Jack's call (2026-10-28, SN1 = A): "In, with early undo and step-back heals. Keep the vortex bed." So the undo is the early one (its body peaks about 0.2 s after the press, against September's 0.5 s), an undo steps the heal notes back, and the vortex bed stays; the three temporary switches under the menu's list (`sound`, `undo`, `heal undo`) and the first sketch (`sound-src/sketch.py`, `scripts/sounds.sh sketch`) are gone, applied on PR #56. `scripts/sounds.sh listen <dir>` writes every sound and bed to m4a for a listen off the phone. The sounds add about 9 MB of CAF and AAC to git (rendered from `sound-src/`, so they could be rendered at build time instead, at the cost of Csound in CI). Endless has no par now, so the old question of a solve one over par is gone. The smaller list is closed by round 16 (PR #129, merged 2026-11-02): the detent's tick during a drag is dropped (SND1 = B), cancelling the player's own push flashes white everywhere, magenta and the heavy tap meaning a real heal (SND2 = A), and the share links tap through `ShareButton`, which opens the share sheet itself (SND3 = B). Its side effects went to Jack as snd1-clunk (B, the tank's drag silent too) and snd2-sandbox (the sandbox out of v1), both merged in #133. Escapement's ratchet tick is the steel pawl (soundsk2 = D, #138). A purchase landing on an open card plays the solve's chime and a success haptic since round 13's F38 (PR #81). Rule: a sound never tells the player anything the picture doesn't, so nothing sounds during a drag and a heal's pitch follows heals done, never heals left. Claude recommends building it in after the new level set and before TestFlight; not decided |
-| Merged 2026-10-28 and 29 | PRs #55 (the consent link opens and closes its list), #57 (a locked next tier's up-a-notch button opens its gate), #53 (Lens, lenses on rods of every size) and #58 (drag guard) on 2026-10-28; #50 (plughole eased), #56 (sound round 2), #51 (live pack clips), #54 (First Stir's 25 scenes, FS17 C), #60 (v1 without First Stir) and #52 (Escapement's book, the tick budget and the flip counter) on 2026-10-29. Jack's calls on them are in rounds 10 and 11 under "Jack's calls on the pitch" |
-| Open PRs and branches (2026-11-15) | None open. Merged 2026-11-13, late: #228 (the map for Prism and Lens), #230 (clean on any try for levels, again unless clean, No Wake on the daily, a result card that never scrolls), #232 (the layout tests trimmed, the simulator's first launch timed on CI). Merged 2026-11-15: #231 (the open tank) and #233 (a drawn finger's turn reaches the glass every time). (2026-11-13:) Merged 2026-11-13, later: #223 to #227 (see "Open work (2026-11-13)"). Merged 2026-11-12: #201 (the curtain call), #205 (Prism's held rod drawn in its own colours, white fading in near the count), #207 (Escapement's wait back as a labelled button), #209 (CI keeps the test log and result bundle), #210 (the solver's "needs a plan" verdict), #211 (frost days, marked "frost day" on the menu), #212 (Maelstrom's planning levels), #213 (the frost day's ice), #214 (Lens's dock cover and card clip drawn with the fine lens), #215 (the 10-minute CI line dropped) and #216 (`scripts/archive-ios.sh`, the rising build number and the `AGE_RANGE` switch). Merged 2026-11-13: #217 (the twist oracle and `PROBES`), #218 (drag invalidation), #219 (the step tap loop) and #220 (thermal state and charger logged). Branches in flight are under "Open work (2026-11-13)". (2026-11-08:) None open. Merged 2026-11-08: #144 (the proprietary licence), #145 and #146 (the dock covers), #147 (CI's 15-minute limit), #139 (the tick sounds), #140 (the four-tap budget, `ADAPTIVE_TAPS` on) and #135 (Duo stage 5, the menu beside play); #137 closed, superseded by #140. Merged 2026-11-03: #131 to #134 (round 16's records and follow-up picks, the iCloud picks, the tank's silent drag and the sandbox out of v1), #124 (Duo stage 4), #136 (the archive reads "✕ close" beside the list; the store copy drops the sandbox) and #138 (Escapement's steel ratchet tick, soundsk2 = D). Local, unpushed: `archive/present-probe` (the in-app presentation probe, off #140), `duo-feel` (the bench at every glass size, a playtest-only DuoFeel probe and `scripts/duo-feel.sh`; its frame readout is the display link, which the probe showed sees the render server's misses), `sound-packs` (the pack layers rendered under real play, `scripts/sounds.sh layers`, renders in the tools folder) and `archive/stage5-wip`. Merged on the night of 2026-11-02: #126 (the app-size guard and pipefail), #127 (iCloud sync of bests, behind `ICLOUD = NO`), #128 (store-media fixes), #129 (round 16's play calls) and #130 (Escapement on bone paper). Local, unpushed: `sound-packs` (the ratchet ticks C, D and E for soundsk2). Outside the repo: the Eyes Shut test site, a local repo in the tools folder (`eyes-shut-site`, no remote). Merged late on 2026-11-02: #115, #119 (LG3's leftovers), #121 (store media), #123 (round 16's calls), #120 (Duo stage 2) and #122 (Duo stage 3). Merged earlier on 2026-11-02: #85, #91, #100, #104, #107 to #114, #116 (the Duo's stage 1) and #117 (round 15's calls). Earlier: merged on 2026-11-01 in round 13's merge train, in this order: #81 (`store-polish`), #86 (`taste-end`), #87 (`play-polish`), #83 (`a11y-system`) and #84 (`nav-focus`, the menu's navigation, to-do 74's F1, F2 and F19 to F22); the lanes have their own rows and notes. Merged since 2026-11-01's first list: #74 to #78, #80, #82 (N1's names) and #88. Merged since 2026-10-29's list: #60 (v1 without First Stir, FS17 C), #62 (v1 ships with no analytics, AN1 = A), #64 (the store page and privacy policy, ST1 to ST7 = A), #65 (`esc-hub-flaps`, ES2 = B: each clock's own flip count in its hub, the header their sum), #59 and #67 to #71 (Prism: the prototype, the 30 specimens, colour-blind reading, the GPU bench, the ship PR, plates 3 and 4 as medusae and radiolarians, PL1), #63 and #66 (CI split, nightly without the slow tests), #72 and #73 (below); #61 recorded rounds 10 to 12. Prism is on the Release shelf. The Escapement book still waits on Jack's play on the phone. Local branch `keep-analytics` (the other side of AN1) has no PR |
-| Merged 2026-11-01 | PR #72 turned Escapement's pawl to trail the wheel's free turn (it pointed against the turn), and let playtest builds (`scripts/run-ios.sh`) open every pack level with `UNSTIR_UNLOCK=1`, since the phone cannot buy through StoreKit. PR #73 added to-dos 72 to 74: the UI design pass, the level-name audit and the pedantic polish pass |
+| Open PRs and branches | Closed rows (merged lists to 2026-11-15) moved word for word to `docs/history.md`, "Moved from HANDOFF on 2026-12-01" |
 | Round 13's store lane (2026-11-01, PR #81, `store-polish`) | Built: F13 (a) to (e), F14, F15, F16 (Lens keeps "four issues", now N1b heads its list), F29's restore and version, F34, F35, F36, F38; F13 (f), a stored "asked" date, is not, so the store still stores nothing. A review's fixes are on the branch: the pending pill reads "asked" (F13c's word) and asks again only for the product's own request; a pack waiting on Complete's Ask to Buy says Complete is waiting, its pill buys the pack alone (Claude's reading; master disabled it) and Complete's line waits; an ask again that fails keeps the request pending and says why; the launch's first read never chimes on an open card (F14's "checking purchases…" placeholder on the card is not built); a restore is announced to VoiceOver and said only on its own card; back from a pack's card opened on Complete's returns there, its button reading "‹ Complete" (Claude's call in the merge, `108901c`; Jack kept it, 2026-11-01); an owned Complete card plays on in the first pack with a level left. CI passed on the fixes (2026-11-01). Waiting on: the shots retaken when the Mac is free (those indexed predate N1's titles and Lens's chapters), then Jack's review |
 | Round 13's F8, F9, F26, F27 and F28 (PR #83, `a11y-system`) | Built: VoiceOver basics (F8); Reduce Motion where it was missing (F9); the dock's covers and the card's clip held still under the settings sheet, Low Power Mode, a hot phone, 20 s idle or out of sight, carrying on from the frame they held (F26); Lens's halftone bake cached in every build, the opening waiting for its strike (F27); a black launch screen, the log cut after the first frame off the main actor, and a device line (F28). A review's fixes went in on 2026-11-01. Open checks, on a device: the light-appearance cold launch; the halftone's bake time on the oldest phone (the XS, C22), to record in CLAUDE.md's halftone paragraph in place of "unmeasured on a phone"; VoiceOver end to end, the finish taking focus as the card shows among it; the GPU bench (`scripts/gpu-bench.sh phone`). Films to take once the Mac is free: `scripts/film.sh calm-` (the Reduce Motion opening and solve) and the dock waking from idle |
 | Round 14's F2 and F3 (`r14-a11y`) | Built: under Reduce Motion every live picture holds one frame (`Picture.rest`, between the twins' beats) and endless's rim cuts to where each change settles, a spill to its end (F2); plughole 01's first open hangs one line under its note, "sound, haptics, colour letters: ⚙ on the menu" (sound for both the music and sounds switches), once (F3). Merged (PR #110). Round 15: R-motion = A (the line leaves out motion, as settings has no motion switch); R-spill = B (the spill's card shows at once under Reduce Motion, on `r15-calls`) |
-| Round 12 (decided, 2026-10-29) | AN1 = A (v1 ships with no analytics), EU1 = B (no EU storefronts at launch; revisit when sales cover a business address), PK1 = A (Prism replaces First Stir as the third pack, capped at depth 8), ES2 = B (each hub shows its own flip clock, plus a total counter elsewhere; a hub that reaches 0 shows plainly that it has run out; built on `esc-hub-flaps`), PL1 (Prism's plates 3 and 4 redrawn as Haeckel's medusae and radiolarians). See round 12 under "Jack's calls on the pitch" |
+| Round 12 (decided, 2026-10-29) | AN1 = A (v1 ships with no analytics), EU1 = B (no EU storefronts at launch; revisit when sales cover a business address; added to 2026-11-30: off until Unstir is released and doing well in its existing markets and earns enough to justify a published trader address, a PO box the usual solo route), PK1 = A (Prism replaces First Stir as the third pack, capped at depth 8), ES2 = B (each hub shows its own flip clock, plus a total counter elsewhere; a hub that reaches 0 shows plainly that it has run out; built on `esc-hub-flaps`), PL1 (Prism's plates 3 and 4 redrawn as Haeckel's medusae and radiolarians). See round 12 under "Jack's calls on the pitch" |
 | Round 14's store lane (2026-11-02, branch `r14-store`) | Jack's call M6 = A (all six), this lane's four: promoted purchases (`PurchaseIntent` opens the offer's card and buys there; the four 1024 px images from `scripts/promo.sh`), the supporter mark (to-do 48), "more puzzles in the packs ›" once on maelstrom 27's card, and the known dailies below. The daily archive is lane `r14-archive`; mid-level state surviving a kill is C2, built. `Store.bought` is the one "has the player bought anything" check both lanes read |
 | Dailies the solver beats (known, 2026-11-02) | On 4 of 2027's 365 dailies the solver's optimum is one under par (`par` = `scramble.count`): 2027-03-08 hex 14→13, 2027-08-29 pent 12→11, 2027-08-30 pent 13→12 (plain untwisting takes 13), 2027-12-29 pent 10→9 (measured for round 14's gap 1 against the frozen generator). Recorded as known: the generator is frozen (`testDailyVectors`) and stays unchanged (Jack's call M6). A player can finish those four under par; no test pins a daily's par to the optimum |
 | Frost days (2026-11-12, `frost-days`) | Jack's call: build them, then he decides from films whether they ship. Built: on about one daily in seven (`Frost.days`, 2026-10-01 to 2029-12-31), after the frozen draws, two knobs seize on a turning tank where every rule of thumb misses par; par is the solver's optimum. A table, not an on-device solve. Films `frost-park-over` (the park rule, 17 against par 15) and `frost-at-par`. Jack's call: ship, and the menu's daily row says "frost day" on one (`MenuView.dailyLines`). Endless left out. The ice merged as #213 (2026-11-12): the frozen knobs under one pane of frosted glass with the lusher feathers, thawing on the solve, a thawed knob a plain knob (Jack's calls, round 20 of `docs/decisions.md`) |
 | Apple Developer membership | See `HANDOFF.private.md` |
 
-2026-10-25 overnight: built for Jack. Six PRs (#19 to #24), three prototypes (`lab-firststir`, `lab-lens`, `lab-escapement`, local) and the shelf mock-ups (`shelf-mockups`, local), each recorded against its item under "To do" in "Packs: the catalogue". Also PR #23, outside the list: TestFlight prep (version 1.0 (1), the export-compliance key, an asset catalog with a placeholder icon, three icon candidates; recommended: 3, the whole-tank swirl; no archive script until Jack's developer account is in Xcode). A trial merge of #19 to #24 in number order onto `master` passes all 146 tests; the conflicts are mechanical (CLAUDE.md prose, harness lines, shot lines, the generated project file). All seven PRs (#15, #19 to #24) are merged into `master` (2026-10-25). Jack answered the review page on 2026-10-25: see round 3 under "Jack's calls on the pitch".
+The 2026-10-25 overnight note: moved word for word to `docs/history.md`, "Moved from HANDOFF on 2026-12-01".
+
+### Launch: Arcade pitch, then the App Store (2026-11-30)
+
+Jack's plan of 2026-11-30 (`docs/decisions.md`, its rows of that date): Apple Arcade first, checked on 15 January
+2027, then the App Store in the 18-29 January 2027 window. This section holds the dates; the items sit where their kind
+lives: Claude's under "Open work (2026-11-30): the launch", the pass and later packs as to-dos 75 and 76 under "Packs:
+the catalogue", Jack's under "Open for Jack", the account steps under "The Apple Developer account". Private parts
+(the pitch text, prices under discussion) are in `HANDOFF.private.md`.
+
+| When | What | Owner |
+|---|---|---|
+| By about 2026-12-11 | The pitch film cut; the pitch text final; the Arcade form submitted | Claude (film, text); Jack (form) |
+| By Friday 2026-12-18 | The App Launch featuring nomination submitted; earlier is better, for the holidays | Jack |
+| December to mid-January | The account and upload steps; the pass built; the share page and policy page live; iPad if approved; TestFlight measurements; the store copy's counts final | Jack (account); Claude (the rest) |
+| Friday 2027-01-15 | The Arcade check: no reply means the App Store in the window; real interest means Jack weighs the offer | Jack |
+| 2027-01-18 to 2027-01-29 | The launch window; the launch-day branch merges on Jack's date | Jack (date); Claude (branch) |
+
+### Open work (2026-11-30): the launch
+
+Claude's items for the launch, each its own later PR; this list records them. Owner Claude unless marked.
+
+- **Pitch film.** 60-90 s through `scripts/film.sh`: one twist that hooks, a deep scramble unwound, whirlpool's live
+  pictures, one shot from each pack, a frost day. Kept in the tools folder, not git; Release and HEVC on a quiet Mac,
+  as every promotional film. Not started. Waits on the level and menu work settling. Due about 2026-12-11.
+- **Arcade pitch text.** Final, paste-ready, checked claim by claim against `master`, kept in `HANDOFF.private.md`
+  (a starting draft is there, 2026-12-01). It says "no third-party tracking", never "no tracking" (Game Center
+  ships); "runs smoothly on older iPhones" only once `scripts/gpu-bench.sh phone` on Jack's oldest phone shows it;
+  "passed App Store review" only once that is verified (see "The Apple Developer account"). Due about 2026-12-11.
+- **The forever pass:** to-do 75. Waits on its price and product id (Jack's calls) and the menu remake landing.
+- **The share landing page.** A static page: the name, one looping clip, the App Store badge once the link exists, a
+  line on the daily. Plus a launch-day branch that sets `Share.url` and `Share.firstDay` from one value, with a pinned
+  test that day one numbers correctly (a stored value players' shares rest on). Waits on Jack choosing the host and
+  the launch date. M2's tracked App Store link is the same line.
+- **Privacy policy page.** Rendered from `docs/privacy-policy.md` on the same static host. As of 2026-12-01 it is a
+  draft marked "not for publishing yet", hosted nowhere this session could find, with five tokens unfilled:
+  `{{DEVELOPER_NAME}}`, `{{CONTACT_ADDRESS}}`, `{{EMAIL_PROVIDER}}`, `{{EMAIL_PROVIDER_COUNTRY}}` and `{{WEB_HOST}}`,
+  each filled only at publishing, off the repo (C17 = A); none can be filled from the repo. Its missing legal basis is
+  still open (loose ends). Then `POLICY_URL` points at the hosted page. Waits on the host.
+- **Store copy counts.** `docs/store-page.md`, the StoreKit descriptions and every player-facing count. The store page
+  still says Lens 25, Escapement 30, Prism 30, where `master` has 90 each and more are being added. Waits on the level
+  agents finishing.
+- **iPad prototype**, on its own branch, to Jack as a call with before and after shots; not merged before he
+  decides, as it would reverse F6 (native iPad as the first big update after launch). It strengthens the pitch and
+  featuring. Mac stays unpromised: pointer input needs a rethink.
+- **App Store Connect through the API**, once a key exists: create or verify the store metadata from
+  `docs/store-page.md`, every in-app purchase including the pass, the TestFlight groups; upload with
+  `scripts/archive-ios.sh`. Check whether the API can draft the featuring nomination: if it can, leave it unsubmitted
+  for Jack; if not, its text goes in `HANDOFF.private.md` for him to paste. Waits on the API key.
+- **TestFlight measurements**, recorded in `docs/testflight.md` ("What launch needs from TestFlight"). Waits on the
+  first upload and testers other than Jack.
 
 ### The heat investigation (2026-11-12, live)
 
 Closed: moved word for word to `docs/history.md`.
 
+### Open work (2026-11-27): the packs trebled and a fifth chapter
+
+Jack's calls of 2026-11-27 (`docs/decisions.md`, "Packs trebled" and "Mineral kept, as a fifth chapter"). Owned by the
+session on `packs/treble`; its draft PR is the claim.
+
+- **Packs.** Lens 25 to 75, Escapement 30 to 90, Prism 30 to 90. New ids append after today's finale, so today's
+  levels keep their slope and the faster ramp starts at level 26 or 31. A deal is chosen on what makes it hard to
+  crack (right moves per step, forced steps, blocked knobs, decoys, planning gap), not depth alone. Lens needs a drawn
+  panel per level; Prism's titles are a plate's specimens, so 60 more need new plates or more names per plate. A rule
+  change to make a pack tougher goes to Jack as a pitch. Proofs that run past CI's 15 minutes go behind
+  `UNSTIR_SLOW_TESTS`.
+- **Fifth chapter: Charybdis (C), keys on Mineral's pictures, 30 levels** (Jack, 2026-11-28). Built on
+  `chapter5/mineral` (`docs/fifth-chapter.md`): `Level.wards`, the keys' look and VoiceOver, `Tier.charybdis` last,
+  `KeySolver` behind `scripts/solve.sh ... keys=`, levels dealt by `scripts/charybdis-levels.py`. Its PR is #316,
+  on master with every chapter at 30. Open: a bed of its own (maelstrom's for now) and the
+  orbits, still reserved. Its finishing achievement, Past Charybdis (25 points, `past_charybdis`), is built (Jack, 2026-11-30,
+  option A); App Store Connect needs it entered. Finishing maelstrom, which opens charybdis, earns no achievement.
+- **Prism's buried white stir** (Jack's call, 2026-11-28): built on `packs/prism-white`, off `packs/treble`.
+  Specimens 76, 77, 79, 82, 87 and 88 give the white rod a second stir mid-stack, each proven at par and as hard or
+  harder on every measure; 76 carries the note "White blocks every colour stirred over it." (`docs/prism-design.md`,
+  "A buried white stir").
+- Measured 2026-11-27: today's pars run Lens 1 to 12, Escapement 2 to 9, Prism 3 to 8, maelstrom up to 26. At par the
+  solvers deal Prism depth 11 on hex and Escapement 12 with two clocks.
+
+### Open work (2026-11-28): every free chapter 30
+
+Jack's call "Thirty and ninety", on `levels/thirty`: plughole, whirlpool, vortex and maelstrom gain 28–30 as finales,
+dealt by each tier's own tool (maelstrom's each need a plan); what assumed 27 now derives from the level count or says
+30 (gates, the ladder's end, the curtain call, shots, store copy). With Charybdis's 30 the free game is five chapters,
+150 levels; Lens's 90 is another owner's. Not yet seen: how the finales play on the phone.
+
+### Open work (2026-11-23)
+
+The design pass's three rounds of directions (to-do 72, #302 to #304) are closed: moved word for word to
+`docs/history.md`.
+Jack picked the Shelf (#304): build it for real, and pitch easter egg ideas (e.g. something seen or done on an
+overscroll). In code the world is called the slope (`Slope*`), as `Shelf.swift` and "the shelf" already mean the pack
+dock and shop. The build lands on its own branch and PR, screen by screen, each shown to Jack before it merges.
+
 ### Open work (2026-11-15)
 
-**Merged 2026-11-15:** #231, the open tank: no level, pack or daily shows the brim, a silent cap of 96, four taps
-whenever the stored map draws. Its side effect went to Jack as a call and he merged it: the four-tap budget now learns
-only from drags on stacks too shallow for a map. #233: after #231 a drawn fingertip's turn (lessons, films, the store
-preview) sometimes left the glass still until the release, which Jack saw in the retaken films. `Hand` now tells each
-change again once the value is in (`Hand.tell`, `docs/architecture.md`); the brim's ring had hidden the race since
-#218. A real finger's drag sets the angle without an animation and was not seen to fail; not checked on a phone.
-
-**Store media retaken (2026-11-15), awaiting Jack's look:** on master with #233, in the tools folder outside the repo
-(`store-media-2026-11-15`): the ten screenshots plain and captioned, the 25 s preview, four social clips (silent), the
-four promoted-purchase images, the editors' reel (62 s), `heartbeat-maelstrom22-chainmail` on its new deal, and
-contact sheets. Not done: the clips with sound (`store-media.sh sound` switches the Mac's audio output, so it waits
-for Jack's word), and the pack layers' films. Lens's promoted-purchase image had been blank since at least
-2026-11-12: its 860 px panel bakes in about 40 s on the simulator and the shot held 30, now 60. Drags were checked
-frame by frame in whirlpool 03's take and two of the reel's segments, not in every take. `shots/index.txt`'s three
-stale lines were shot again and none changed, so that loose end is closed. `film.sh` fails inside the agent
-sandbox (its process substitution), and a build there can fail on an unmounted Metal toolchain until `xcrun metal
---version` is run outside it once.
-
-**Jack's five answers (2026-11-15, rows in `docs/decisions.md`):** Maelstrom's twelve re-dealt levels stay as
-dealt. `AGE_RANGE` defaults to YES for phone builds once the first upload proves the App ID takes it, without asking
-him again. The promoted-purchase images keep their knobs, as #149 built them. No rule keeps the swirl or the orbits
-from paid packs: open, and back to him when a pack wants one. The swirl's two calls and Escapement's two loss rules
-both stand: the rows are reworded, and the comment on the swirl's profile in Twist.swift now describes the one the
-game plays.
+The merges, the store media's retake and Jack's five answers of 2026-11-15 are closed: moved word for word to
+`docs/history.md`.
 
 **Open for Jack:**
 
-- Still his own: the account night (not started, Jack 2026-11-15), ICO registration,
-  hosting the privacy policy, the policy's remaining tokens, a trademark search, a launch date.
-- Answered on his Calls page (2026-11-21, row in `docs/decisions.md`): whether the store media on the App Store page
-  is final (#263): "**Jack's answer:** B · Change some
-
-  the one thing i don't like is the search results page's image. it renders in the preview with the tank not in the
-  centre, instead touching the bottom side only and being cut off." Everything else on the page stays as uploaded.
-  Which image he means is not certain from here: a search result shows the app preview first, as its poster frame
-  (App Store Connect's default is said to be about 5 s in, which is whirlpool 03's play screen), else the first
-  screenshots. The Mac's look (#270, closed 2026-11-21) found no other match: in the preview's frames at 0 to 8 s
-  (the 5 s frame is whirlpool 03, its tank whole from 28% to 71% of the height), screenshots 01 to 03 plain and
-  captioned and the Duo shots, the tank is whole and centred. That left the 3:2 search results asset, which
-  `scripts/store-header.py` composed on 2026-11-18. A disc fit for its measure of the tank was written (#272) on the
-  guess that its scan down the shot's middle began inside the disc, but the Mac's render on the real shot (#273,
-  2026-11-21) disproved it: the old measure gave (47, 816, 1272, 2041), the fit (47, 815, 1273, 2041), and in the
-  search, header and universal art the whole bezel shows, round and centred in the safe area, as it did on 18 Nov.
-  So the script was kept as it was (#272 merged only this record), and the fault is downstream of its file: App
-  Store Connect's own crop or preview of the asset, or an older file than the 18 Nov render being the one uploaded.
-  The re-rendered art is in the tools folder outside the repo (`store-header-272`), the same as 18 Nov's.
-- Answered on his Calls page (2026-11-21, rows in `docs/decisions.md`): the clips with sound (#261): "**Jack's
-  answer:** A · Film them with sound. Make sure the other stuff running on the mac doesn't make the sound crackly etc.
-  That's happened before from CPU throttling." Claude's two picks (#262): "**Jack's answer:** A · Keep both": the open
-  tank's cap of 96 and the 30% floor the glass shrinks to under a card stay as built. The clips with sound are asked
-  of the Mac (#268), with nothing else rendering or building beside the takes.
-- Rendered on the Mac (2026-11-21, #260, closed): the packs' layers in play on master, Escapement 29 on its restored
-  deal, in the tools folder outside the repo (`layers-260`). The Escapement line runs to its solve at 196 s with the
-  reed at each move and the resolution after; `escapement.mp3` I -27.1 LUFS. How it sounds waits for Jack's ear. The
-  first try stopped on Homebrew's Csound 7, whose log no longer says "0 errors in performance": the fix to
-  `scripts/sounds.sh`'s check is #265, opened from the Mac.
+- Still his own, in order (2026-12-01; the dates are in "Launch: Arcade pitch, then the App Store"). ICO
+  registration is done (Jack, 2026-12-01).
+  1. The account night: confirm the steps no session could verify and finish the rest ("The Apple Developer
+     account" lists each step's state): Xcode sign-in (Xcode, Settings, Accounts); the API key (App Store Connect,
+     Users and Access, Integrations, the `.p8` kept outside the repo); the app record; Declared Age Range on the App ID
+     (developer.apple.com, Certificates, Identifiers and Profiles); the Paid Apps agreement with tax and banking (App
+     Store Connect, Business); the in-app purchases unless the API creates them. Unblocks every upload, the API work
+     and selling.
+  2. The privacy policy: host it, or approve the prepared page and its host; fill the remaining tokens; set
+     `POLICY_URL` and `SUPPORT_ADDRESS` (shell or `Config/Local.xcconfig`, never a tracked file). Unblocks
+     `scripts/archive-ios.sh`'s upload and the store page's policy link.
+  3. The calls, on one Calls page made after this record by the session that builds the pieces: iPad before or
+     after launch; the pass's starting price and product id; whether the pitch names his town (`HANDOFF.private.md`); dropping the
+     pre-order (it would supersede F9's plan that the pre-order waits on Arcade's reply: to confirm); the landing
+     page's host; the launch date inside 18-29 January 2027. Unblocks the pass, the share page, the policy page and
+     the launch-day branch.
+  4. The Arcade form at developer.apple.com/apple-arcade ("Tell us about your game"), with the film and the
+     paste-ready text, as soon as both exist, ideally in the first half of December.
+  5. The App Launch featuring nomination in App Store Connect, by Friday 2026-12-18.
+  6. TestFlight's public link, turned on only once the build is good enough for an Apple editor to see.
+  7. A trademark search on "Unstir".
+  8. The search results image replaced in App Store Connect with `store-header-282/search.png` (under "Next").
+  9. On Friday 2027-01-15: Arcade or the App Store. Then a press release inside the window.
+  10. After launch, the pass's price rises at 6 and at 9 packs in total.
+- Answered and closed (2026-11-21): the store media, the clips with sound, the layers in play rendered: moved word
+  for word to `docs/history.md`, "Moved from HANDOFF on 2026-12-01".
 
 **Next:**
 
-- The search results' image: the file is right (#273), so which file App Store Connect holds, and how it shows it,
-  was asked of Jack (#276, closed 2026-11-21). He answered with a screenshot, not an option: "**Jack's answer:**
-  [a 1699 x 860 screenshot] from [App Store Connect's URL, kept out of the repo]": the app's version page there, the
-  version in flight. So the cut-off tank shows on App Store Connect's own version page. The screenshot is a GitHub
-  attachment this Linux machine cannot fetch: the Mac compares it with `store-header-272`'s search, header and
-  universal art and says which file and which crop it shows (#278, closed 2026-11-21): it is App Store Connect's
-  Device Preview of the "Search Results Page" slot, showing `search.png` (3840 x 2560, 3:2) in a 2.22:1 card, cropped
-  from the top: the card keeps the file's top 67.7% and loses its bottom 32.3%, so the tank sits low with its rim on
-  the card's edge. The dialog says the preview may not match what customers see. The art that survives it is below.
-- Jack's listen to the layers in play, Escapement 29's above all: asked on his Calls page (#284, closed 2026-11-21):
-  "**Jack's answer:** C · Hear them in the game first". #280's recorder is checked on the Mac (#281) and merged, so
-  the Mac is asked to film the three levels with sound (#289, 2026-11-22: `scripts/layers-film.sh` on master, under
-  #268's conditions: mains power, `pmset -g therm` clear, nothing else running beside the takes) and check each film
-  for dropouts. Filmed (#289, closed 2026-11-22, at `8c16c31`, `FILM_FULL=1`): the recorder failed no take; no
-  digital silence between the first and last sound and no sample-clock jumps; 48 kHz, mono. Takes run 156.3 s (Lens
-  25), 144.5 s (Escapement 29) and 141.8 s (Prism 30): the harness halves the studies, so Escapement plays its line in
-  about 145 s, not the TSV's 196. Loudness as captured, not normalised: Lens -36.9 LUFS, peak -18.3 dBFS; Escapement
-  -38.1, -13.3; Prism -37.1, -18.9. Each plays its line, wrong moves and undos too, to the solve at par, the picture
-  striking and moving with the drawn finger; Lens's and Escapement's films stop on the solved screen before the card,
-  as recordVideo writes no frame on a still screen. Films in the tools folder outside the repo
-  (`layers-film-20261122`). Jack watches them and keeps, changes or drops the layers: asked on his Calls page (#291).
-  Answered (#291, 2026-11-23, row in `docs/decisions.md`): "**Jack's answer:** A · Keep all three
-
-  There is a quality issue with the videos. It seems they've been recorded on a system under load, so they're not as
-  smooth as the actual game is. We need to be really sure that any promotional videos aren't like that, so double-check
-  them, and then ensure the MacBook is completely quiet before recording any corrections." The layers ship as rendered.
-- Promotional films' smoothness (from #291): the layer films were taken under #268's conditions (mains power, nothing
-  else rendering) and still looked loaded to Jack, so that is not quiet enough, or the take itself (simulator,
-  recordVideo, the sound recorder) costs frames. The Mac measures every promotional film (the preview and its takes,
-  the social clips silent and with sound, the editors' reel) and the layer films for dropped frames in motion, finds
-  the cause on one take filmed as is, completely quiet, and quiet with the sound recorder, and retakes whatever hitches
-  on a completely quiet Mac into a new folder (#293). From now on every film is taken only on a completely quiet Mac:
-  every other app, routine, simulator and build stopped, load under 1, `pmset -g therm` clear, on mains power. The Mac's first three passes (2026-11-23) measured the finished films and flagged for retakes the preview, the editors' reel, editors-vortex-02 (both), clean-whirlpool-01 with sound and the three layer films, but took nothing, as the load never fell under 1 and the runs would not close Jack's apps. Jack (2026-11-23): "You should be able to do #293 now. Feel free to push off the work currently running on my mac; this is higher priority." So the Mac may now pause other routines, jobs and simulators and quit apps gracefully to get quiet, then restore them after the takes (asked on #293).
-- The clips with sound: filmed on the Mac (#268, closed 2026-11-21) on mains power with nothing else running, but
-  every clip had 70 to 100 ms of digital silence every 1 to 1.5 s, at 96 kHz, and editors-vortex-02 at -19.2 LUFS.
-  The gaps were lost sound: about 8192 samples at a time from ffmpeg's avfoundation input, whose stamps
-  `aresample=async` filled with silence. `film.sh` now records BlackHole with its own CoreAudio recorder, which fails a
-  take whose sample clock skips, and the clips are cut at 48 kHz with two-pass loudnorm (#280). Filmed again on the
-  Mac with it (#281, closed 2026-11-21): all four clean, no take lost sound, no digital silence inside the sound and
-  no sample jumps; 48 kHz, -15.7 to -16.0 LUFS, true peak -1.5 dBTP but plughole 05's -1.4. They are mono: the
-  recorder took one channel. The Mac's run fixed four things on the way (plughole 05's take
-  too short for a first launch's late strike, the second loudness pass trimming the wrong input, the app playing on
-  through the speakers after a take, ffmpeg's summary after loudnorm's measure). The clips wait in the Mac's tools
-  folder (`store-media-sound-280/social/`) and on the Launchpad for Jack's listen before any post.
+- Closed (2026-11-21 to 23): which search image App Store Connect shows, the layers heard in play, the films'
+  smoothness and the clips with sound: moved word for word to `docs/history.md`, "Moved from HANDOFF on 2026-12-01".
+- The two hitches, settled (2026-11-23): vortex-02's paired gaps are recordVideo's H.264. On an idle Mac a Release
+  build's take still repeated 29 frames in 20 s at 30 a second, in pairs every two seconds; recorded as HEVC the same
+  take repeats 2, both at the strike's still. `film.sh` records HEVC now (`FILM_CODEC`), and `FILM_CONFIG=Release`
+  films the Release build, the promotional scripts' default (Jack, 2026-11-23: a promotional film is never a Debug
+  build's), in which Lens 25's wind-in
+  holds 62 and 87 ms where Debug's stalled 205 ms and more. Both films retaken that way with sound, in the tools
+  folder (`promo-smooth-20261123/*-release-hevc-sound.mp4`). The sound recorder now refuses a shell whose app has no
+  Microphone permission, which macOS answers with silence: a session's own shell has none, the desktop app's
+  Terminal panel has. The phone showed neither hitch (13 Pro Max, tables in `promo-smooth-20261123/phone/RESULTS.md`);
+  filming from the phone was tried and dropped (PR #305, closed). A drawn fingertip's turn now clicks as a
+  finger's does (it animated the angle past `Detent`, so no film had the rod's tick). Open: the store set, the reel and the other layer
+  films retaken as Release and HEVC; the app's own one-frame holds on the phone (recommended, not decided: cache
+  `TypeRole.font`, then measure).
 - A phone bench of Prism's and Lens's maps (memory, timings). iOS 17 is untested for the map (no runtime here).
 - The search results art that survives App Store Connect's crop (#278: its preview shows the 3:2 file's top 67.7% in a
   2.22:1 card): #282's `store-header.py` centres the glass in that card at 860 px (990 before), whole too in a 2.22:1
@@ -163,7 +196,8 @@ game plays.
   replaces the search results image in App Store Connect with `store-header-282/search.png` from the tools folder;
   the header and universal images stay as uploaded. The upload is his (App Store Connect); nothing else waits here.
 - The account night and the first upload (`scripts/archive-ios.sh`), with Jack at the Mac. It needs `POLICY_URL` set:
-  the hosted policy, or until then the draft's github.com page on purpose.
+  the hosted policy, or until then the draft's github.com page on purpose. Each step's state (2026-12-01) is under
+  "The Apple Developer account"; Jack's item 1 under "Open for Jack".
 
 **Loose ends:** carried from 2026-11-13's list in `docs/history.md`, less the index lines and the TestFlight retention
 (`tools/tf-poll.py` now forgets polls past 12 months on every run, 2026-11-20) and the archive without a policy
@@ -930,7 +964,8 @@ Closed: moved word for word to `docs/history.md`.
    LG1 = C conditionally (no EU release if the EU hurdles can't be cleared), LG2 = A (an age bracket), LG3 unanswered.
    Round 12, AN1 = A: v1 ships no analytics (`v1-no-analytics`); `keep-analytics` holds the other side.
    TestFlight prep merged 2026-10-25 (PR #23); the icon is candidate 1, the neon grid (Jack, 2026-10-25, I1).
-58. Apple's featuring nomination, then launch.
+58. Apple's featuring nomination, then launch. Dated (2026-11-30): the App Launch nomination by 2026-12-18 for the
+    18-29 January 2027 window, after the Arcade check; see "Launch: Arcade pitch, then the App Store".
 59. ~~Prism: per-channel `same`, `commutes` and `looksSolved` on each channel's restricted word, with tests that
     overlapping entries with disjoint masks commute.~~ Done: PR #59, merged 2026-10-29.
 60. Prism: the shader's per-channel chains (built, #59), their cost (assumed 2 plus a map per channel held) benched on
@@ -977,6 +1012,13 @@ Closed: moved word for word to `docs/history.md`.
     (`scripts/shots.sh`), critiqued and redrawn as a design system and mock-ups for Jack's call before any SwiftUI
     changes. Claude Design (now Artifact types in Claude: Design System and Design) is the review surface: Jack
     comments inline on the mock-ups, and Claude ports the agreed design to SwiftUI.
+    **Direction (Jack, 2026-11-23):** the chrome is too busy. Like most machine-made design it never lets anything
+    rest: no negative space. Jack wants it in theme with the tank: airy (or "fluid"), spacious, gently animated, UI that
+    looks and feels custom without being trashy. Fewer things on screen at once, room around what stays, motion that
+    breathes rather than decorates. The pass starts as options, not code: a few distinct directions shown on the
+    same screens as images and films, each with a Reduce Motion still, one recommended, to Jack as a call. C9's result
+    marks and Prism's level colour (P2), both left to this pass, are drawn in it. The glass stays as it is; text never
+    shrinks (the tank scales instead). Owned by a dedicated cloud session from 2026-11-23 (its draft PR is the claim).
 73. A full audit of every level name, tiers and packs alike (Jack, 2026-11-01). Many read as nonsense, as in-jokes
     too technical or niche for a mass market, or as unrelated to their level. They need not all be clever or
     descriptive: a naming system per tier or pack (or one for the game) is welcome. Jack gave philosophers
@@ -1009,6 +1051,17 @@ Closed: moved word for word to `docs/history.md`.
     Open, a plain fix for this pass: a pack card scrolled down draws its pill and "restore purchases" under the status
     bar, over the clock (`card-prism-levels`, `card-lens-tried`), since its scroll content runs under the top safe area
     unclipped; it wants a black backing or a mask there. Found in `r13-menu`'s review, outside its lane.
+75. The "every pack, forever" pass (Jack, 2026-11-30). A non-consumable covering every current and future pack,
+    shown first on the store, its copy "every pack we release", never a number. Owner Claude: the StoreKit product;
+    the logic that grants every current and future pack; a store card shown first; store copy; one pinned test that
+    the entitlement loads under its stored key and unlocks a pack added after the purchase; then the App Store
+    Connect product to add. Its price rises at 6 and at 9 packs in total (Jack triggers them after launch). The packs
+    and Complete keep their prices. Not started. Waits on the starting price and product id (Jack's calls; the
+    candidates are in `HANDOFF.private.md`) and the menu remake landing. Its strongest evidence for a higher start is
+    Complete's conversion on TestFlight (`docs/testflight.md`).
+76. Later packs (Jack, 2026-11-30): 6 to 12 over at least two years of support. Each gets a "New Content" featuring
+    nomination at least 3 weeks before it ships, and the Texas notice ("The Apple Developer account"). Owner Claude,
+    the nomination Jack's.
 
 ## Side task: the difficulty tiers (started 2026-09-28)
 
@@ -1064,18 +1117,28 @@ TestFlight is ready, not earlier; that gives the first year the most selling tim
   Store Connect can confirm it
 
 **Before the first TestFlight build (remind Jack):**
-- Check in with the ICO (LG3 = A): ask whether a home-based sole trader's register entry can show "Address: Withheld",
+- ~~Check in with the ICO (LG3 = A): ask whether a home-based sole trader's register entry can show "Address: Withheld",
   then register and pay before the first emailed tester, received log or support email. If the ICO won't withhold the
-  address, bring it back to Jack (the fallback was: no fee, send log out, TestFlight's public link only).
+  address, bring it back to Jack (the fallback was: no fee, send log out, TestFlight's public link only).~~ Done:
+  registered (Jack, 2026-12-01); the entry's details are in `HANDOFF.private.md`.
 - The account night, in order: buy the membership; sign in to Xcode again; make an App
   Store Connect API key (the `.p8` outside the repo; `archive-ios.sh` reads `ASC_KEY_PATH`, `ASC_KEY_ID`,
   `ASC_ISSUER_ID`); create the app record; give the App ID the Declared Age Range capability; accept the Paid Apps
   agreement with tax and banking; add the four in-app purchases; then the first archive and upload
   (`scripts/archive-ios.sh`), which needs `SUPPORT_ADDRESS` set.
+  State, 2026-12-01: Jack said on 2026-11-30 that the build has already passed App Store review; the membership's
+  state is in `HANDOFF.private.md`. No step could be verified from the cloud session that recorded this: it had no
+  `HANDOFF.private.md`, no API key (`ASC_KEY_PATH`, `ASC_KEY_ID`, `ASC_ISSUER_ID` unset), no `Config/Local.xcconfig`
+  and no archive or upload log, and the Mac was not reachable. So each step stays unverified until Jack confirms it
+  or a session with the key reads App Store Connect: membership; Xcode sign-in; the API key; the app record;
+  Declared Age Range on the App ID; Paid Apps with tax and banking; the in-app purchases (four, the pass to come);
+  the first archive and upload. A build that passed review implies the membership, a sign-in, the app record and an
+  upload, but nothing here shows which build or how it was signed.
 - Declared Age Range's entitlement: `AGE_RANGE=YES` signs it in and `scripts/archive-ios.sh` sets it (2026-11-12).
   Still owed: the first signed archive shows the App ID takes it (the script refuses to export one without it); then
   make `AGE_RANGE` default to YES for phone builds too, without asking (Jack, 2026-11-15).
-- Before each paid pack ships, send Apple the significant-change notice Texas requires (a new purchase is one).
+- Before each paid pack ships, send Apple the significant-change notice Texas requires (a new purchase is one). The
+  pass (to-do 75) is one too, and each later pack (to-do 76).
 - Once a year, with the ICO renewal (remind Jack): delete Unstir support mail and logs older than 12 months, and
   complaint records older than two years, as the privacy policy promises.
 

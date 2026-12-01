@@ -224,3 +224,18 @@ Measured with a script: 765 characters (646 before the purchases line, proposed 
 Why these five: 1 cross-checks the day-2 number with the reason behind it; 2 finds where testers get stuck; 3 asks
 of each opening, where the game teaches itself (Plughole, Whirlpool, Vortex, Maelstrom, Lens, Escapement, Prism);
 4 points at what the log should show; 5 tests whether they got the goal without help, plan step 1's first question.
+
+## What launch needs from TestFlight (2026-11-30)
+
+Measured before the launch window (18-29 January 2027) and recorded here, from testers other than Jack. Owner Claude;
+none recorded here yet.
+
+- Real play time per pack: how long a tester plays inside Lens, Escapement and Prism.
+- Conversion from each pack's three free levels to a purchase (purchases are free in TestFlight, so this reads
+  intent, not money).
+- Whether the daily share line spreads: asked in the survey and read from TestFlight's feedback, as the game sends
+  nothing.
+- Complete's conversion against the pass's: strong Complete conversion argues for starting the pass higher.
+
+After launch, App Store Connect's own analytics covers installs and purchases without the game sending anything, so
+AN1 = A (no analytics in v1) stands.

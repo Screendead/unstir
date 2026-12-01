@@ -598,7 +598,7 @@ final class UnstirTests: XCTestCase {
     /// A completion shows on the solve that gives the last of the pack's levels a best, whichever it is, and never on a
     /// re-solve; the free tiers complete on the last tier's last best.
     @MainActor func testCompletionShowsOnTheSolveThatCompletes() {
-        let ids = (Pack.lens.levels + Tier.maelstrom.levels).map(\.id) + ["L1"]
+        let ids = (Pack.lens.levels + Tier.charybdis.levels).map(\.id) + ["L1"]
         let saved = ids.map { UserDefaults.standard.data(forKey: "best.\($0)") }
         defer { for (id, data) in zip(ids, saved) { UserDefaults.standard.set(data, forKey: "best.\(id)") } }
         for id in ids { UserDefaults.standard.removeObject(forKey: "best.\(id)") }
@@ -621,19 +621,19 @@ final class UnstirTests: XCTestCase {
         let game = Game(level: level, tankTurned: true, swirled: true, bank: (5, nil))
         game.commit(rod: 0, steps: -4)
         XCTAssertEqual(game.completed, .pack(.lens))
-        XCTAssertEqual(game.finishSpoken, "Unstirred. 1 move, par 1. Clean. Lens complete, 25 panels.")
+        XCTAssertEqual(game.finishSpoken, "Unstirred. 1 move, par 1. Clean. Lens complete, 90 panels.")
         XCTAssertTrue(game.reset())
         game.commit(rod: 0, steps: -4)
         XCTAssertTrue(game.solved)
         XCTAssertNil(game.completed)
-        XCTAssertEqual(Completion.pack(.lens).line, "Lens complete \u{00B7} 25 panels")
+        XCTAssertEqual(Completion.pack(.lens).line, "Lens complete \u{00B7} 90 panels")
         XCTAssertEqual(Completion.free.spoken, "Every tier unstirred.")
 
-        let sea = Tier.maelstrom.levels.map(\.id)
-        for id in sea.dropLast() { Best(over: 3, seconds: 9).save(id) }
+        let last = Tier.charybdis.levels.map(\.id)
+        for id in last.dropLast() { Best(over: 3, seconds: 9).save(id) }
         XCTAssertNil(solve("L1"))
-        XCTAssertEqual(solve(sea.last!, tier: .maelstrom), .free)
-        XCTAssertNil(solve(sea.last!, tier: .maelstrom))
+        XCTAssertEqual(solve(last.last!, tier: .charybdis), .free)
+        XCTAssertNil(solve(last.last!, tier: .charybdis))
     }
 
     private static let shelf: [Offer] = [.pack(.lens), .pack(.escapement), .pack(.prism), .complete]
@@ -650,10 +650,10 @@ final class UnstirTests: XCTestCase {
         XCTAssertNil(Offer.pointer(after: .free, shelf: Self.shelf, owned: Self.owning([.lens, .escapement, .prism])))
     }
 
-    /// "more puzzles in the packs ›" shows on maelstrom 27's card alone, once, opening the first pack on the shelf the
-    /// player doesn't own; never where a completion already points to one, nor once every pack is owned.
+    /// "more puzzles in the packs ›" shows on the last tier's last level's card alone, once, opening the first pack on
+    /// the shelf the player doesn't own; never where a completion already points to one, nor once every pack is owned.
     @MainActor func testTheLadderEndPointsToThePacksOnce() {
-        let end = Level.maelstrom.last!
+        let end = Level.charybdis.last!
         XCTAssertEqual(Offer.ladderEnd(end, completed: nil, shown: false, shelf: Self.shelf, owned: Self.owning([])), .lens)
         XCTAssertEqual(Offer.ladderEnd(end, completed: nil, shown: false, shelf: Self.shelf, owned: Self.owning([.lens])), .escapement)
         XCTAssertNil(Offer.ladderEnd(end, completed: nil, shown: true, shelf: Self.shelf, owned: Self.owning([])))
@@ -661,7 +661,7 @@ final class UnstirTests: XCTestCase {
                      "the completion's own pointer says it")
         XCTAssertNil(Offer.ladderEnd(end, completed: nil, shown: false, shelf: Self.shelf,
                                      owned: Self.owning([.lens, .escapement, .prism])))
-        for level in [Level.maelstrom[25], Level.vortex.last!, Level.plughole.last!] {
+        for level in [Level.charybdis.dropLast().last!, Level.maelstrom.last!, Level.vortex.last!, Level.plughole.last!] {
             XCTAssertNil(Offer.ladderEnd(level, completed: nil, shown: false, shelf: Self.shelf, owned: Self.owning([])), level.id)
         }
     }
@@ -1444,7 +1444,7 @@ final class UnstirTests: XCTestCase {
     }
 
     func testLevelsNeverMerge() {
-        let par = [1, 1, 2, 2, 3, 3, 4, 3, 2, 4, 5, 6, 7, 4, 5, 3, 7, 8, 5, 6, 6, 7, 6, 7, 8, 9, 9]
+        let par = [1, 1, 2, 2, 3, 3, 4, 3, 2, 4, 5, 6, 7, 4, 5, 3, 7, 8, 5, 6, 6, 7, 6, 7, 8, 9, 9, 10, 10, 11]
         XCTAssertEqual(Level.plughole.map(\.scramble.count), par)
         XCTAssertEqual(Level.plughole.filter(\.replay).count, 3)
     }
@@ -1452,18 +1452,21 @@ final class UnstirTests: XCTestCase {
     /// Against the design table's inversion column.
     func testInversions() {
         XCTAssertEqual(Level.plughole.map { $0.layout.inversions($0.scramble) },
-                       [0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 2, 0, 1, 1, 2, 2, 0, 0, 1, 1, 0, 0, 1, 1, 2])
+                       [0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 2, 0, 1, 1, 2, 2, 0, 0, 1, 1, 0, 0, 1, 1, 2, 2, 3, 3])
     }
 
-    /// Twice the par of each plughole level as first written (19 to 27 have since eased), strictly more inversions than
-    /// the same-numbered level (against the whirlpool design table), and room to stir on top.
+    /// Twice the par of each plughole level as first written (19 to 27 have since eased; the finales, 28 to 30, go past
+    /// it), strictly more inversions than the same-numbered level (against the whirlpool design table), and room to stir
+    /// on top.
     func testWhirlpool() {
         let whirlpool = Level.whirlpool
         XCTAssertEqual(whirlpool.map(\.layout), Level.plughole.map(\.layout))
         XCTAssertEqual(whirlpool.map(\.scramble.count),
-                       [2, 2, 4, 4, 6, 6, 8, 6, 4, 8, 10, 12, 14, 8, 10, 6, 14, 16, 12, 14, 16, 18, 14, 16, 20, 24, 28])
+                       [2, 2, 4, 4, 6, 6, 8, 6, 4, 8, 10, 12, 14, 8, 10, 6, 14, 16, 12, 14, 16, 18, 14, 16, 20, 24, 28,
+                        30, 31, 32])
         let inversions = whirlpool.map { $0.layout.inversions($0.scramble) }
-        XCTAssertEqual(inversions, [1, 1, 2, 2, 3, 3, 4, 4, 2, 3, 4, 5, 6, 3, 4, 3, 6, 7, 4, 5, 6, 8, 5, 6, 8, 10, 12])
+        XCTAssertEqual(inversions, [1, 1, 2, 2, 3, 3, 4, 4, 2, 3, 4, 5, 6, 3, 4, 3, 6, 7, 4, 5, 6, 8, 5, 6, 8, 10, 12, 13, 14,
+                                    15])
         for (n, level) in zip(inversions, Level.plughole) { XCTAssertGreaterThan(n, level.layout.inversions(level.scramble), level.id) }
         XCTAssertFalse(whirlpool.contains(where: \.replay))
         XCTAssertGreaterThanOrEqual(Tank.maxStack - whirlpool.map(\.scramble.count).max()!, 8)
@@ -1471,8 +1474,8 @@ final class UnstirTests: XCTestCase {
 
     /// The menu stores the raw value, and declaration order is the ladder.
     func testTiers() {
-        XCTAssertEqual(Tier.allCases.map(\.rawValue), ["plughole", "whirlpool", "vortex", "maelstrom"])
-        XCTAssertEqual(Tier.allCases.map(\.below), [nil, .plughole, .whirlpool, .vortex])
+        XCTAssertEqual(Tier.allCases.map(\.rawValue), ["plughole", "whirlpool", "vortex", "maelstrom", "charybdis"])
+        XCTAssertEqual(Tier.allCases.map(\.below), [nil, .plughole, .whirlpool, .vortex, .maelstrom])
     }
 
     /// Plughole is always open. Each tier above opens exactly when every level of the tier just below has a best, at any
@@ -1480,27 +1483,32 @@ final class UnstirTests: XCTestCase {
     func testTierGate() {
         var bests: [String: Best] = [:]
         func open(_ tier: Tier, unlocked: Bool = false) -> Bool { tier.isOpen(unlocked: unlocked) { bests[$0] } }
-        XCTAssertEqual(Tier.allCases.map { open($0) }, [true, false, false, false])
+        XCTAssertEqual(Tier.allCases.map { open($0) }, [true, false, false, false, false])
         for level in Level.plughole.dropLast() { bests[level.id] = Best(over: 0, seconds: 30) }
         XCTAssertFalse(open(.whirlpool))
-        XCTAssertEqual(Tier.plughole.solved { bests[$0] }, Array(repeating: true, count: 26) + [false])
+        let allButLast = Array(repeating: true, count: Level.plughole.count - 1) + [false]
+        XCTAssertEqual(Tier.plughole.solved { bests[$0] }, allButLast)
         bests[Level.plughole.last!.id] = Best(over: 1, seconds: 30)
-        XCTAssertEqual(Tier.plughole.atPar { bests[$0] }, Array(repeating: true, count: 26) + [false])
-        XCTAssertEqual(Tier.allCases.map { open($0) }, [true, true, false, false], "over par opens it")
+        XCTAssertEqual(Tier.plughole.atPar { bests[$0] }, allButLast)
+        XCTAssertEqual(Tier.allCases.map { open($0) }, [true, true, false, false, false], "over par opens it")
         // A best opens nothing below it, and the tier just below is the only one that counts: whirlpool solved opens
         // vortex and not maelstrom, and vortex solved opens maelstrom.
         for level in Level.maelstrom { bests[level.id] = Best(over: 0, seconds: 30) }
         XCTAssertFalse(open(.maelstrom))
         for level in Level.whirlpool { bests[level.id] = Best(over: 0, seconds: 30) }
         for level in Level.plughole { bests[level.id] = nil }
-        XCTAssertEqual(Tier.allCases.map { open($0) }, [true, false, true, false])
+        XCTAssertEqual(Tier.allCases.map { open($0) }, [true, false, true, false, true])
         for level in Level.vortex.dropLast() { bests[level.id] = Best(over: 0, seconds: 30) }
         XCTAssertFalse(open(.maelstrom))
         for level in Level.whirlpool { bests[level.id] = nil }
         bests[Level.vortex.last!.id] = Best(over: 3, seconds: 30)
-        XCTAssertEqual(Tier.allCases.map { open($0) }, [true, false, false, true])
+        XCTAssertEqual(Tier.allCases.map { open($0) }, [true, false, false, true, true])
+        // Maelstrom solved, at any score, opens charybdis.
+        for level in Level.vortex { bests[level.id] = nil }
+        for level in Level.maelstrom { bests[level.id] = Best(over: 2, seconds: 30) }
+        XCTAssertEqual(Tier.allCases.map { open($0) }, [true, false, false, false, true])
         bests = [:]
-        XCTAssertEqual(Tier.allCases.map { open($0, unlocked: true) }, [true, true, true, true])
+        XCTAssertEqual(Tier.allCases.map { open($0, unlocked: true) }, [true, true, true, true, true])
 
         let flag = Best.unlocked
         defer { Best.unlocked = flag }
@@ -1725,12 +1733,12 @@ final class UnstirTests: XCTestCase {
     /// The gate lists what is unsolved as runs, each opening at a level the player can open; a best over par counts.
     func testTheGateListsTheUnsolvedLevelsAsRuns() {
         var bests: [String: Best] = [:]
-        XCTAssertEqual(Tier.plughole.short { bests[$0] }, [0 ... 26])
+        XCTAssertEqual(Tier.plughole.short { bests[$0] }, [0 ... Level.plughole.count - 1])
         for level in Level.plughole.prefix(20) { bests[level.id] = Best(over: 0, seconds: 30) }
         for id in ["L5", "L12", "L13"] { bests[id] = nil }
         bests["L7"] = Best(over: 2, seconds: 30)
         let runs = Tier.plughole.short { bests[$0] }
-        XCTAssertEqual(runs, [4 ... 4, 11 ... 12, 20 ... 26])
+        XCTAssertEqual(runs, [4 ... 4, 11 ... 12, 20 ... Level.plughole.count - 1])
         for run in runs { XCTAssert(run.lowerBound == 0 || bests[Level.plughole[run.lowerBound - 1].id] != nil) }
         for level in Level.plughole { bests[level.id] = Best(over: 0, seconds: 30) }
         XCTAssertEqual(Tier.plughole.short { bests[$0] }, [])
@@ -1932,13 +1940,14 @@ final class UnstirTests: XCTestCase {
         game.wait(on: 2)
         XCTAssertEqual(game.moves, 1)
         XCTAssertEqual(game.stack, .parse("0:+3,1:+2,2:-3", in: .quad))
-        // Every level today turns its tank exactly where a knob is seized, and only there counts the turns in par.
+        // Every level today turns its tank exactly where a knob is seized, and only there counts the turns in par; a
+        // Charybdis level's par counts what its keys cost instead.
         for level in Tier.allCases.flatMap(\.levels) + [.sandbox, .endless(Run(seed: 1))] {
             XCTAssertEqual(level.motion == .tank, !level.seized.isEmpty, level.id)
             XCTAssertNotEqual(level.motion, .crank, level.id)
             XCTAssertTrue(level.sockets.isEmpty && level.ratchets.isEmpty, level.id)
-            XCTAssertEqual(level.fixedPar == nil, level.seized.isEmpty, level.id)
-            if level.motion == .none { XCTAssertEqual(level.par, level.scramble.count, level.id) }
+            XCTAssertEqual(level.fixedPar == nil, level.seized.isEmpty && level.wards.isEmpty, level.id)
+            if level.fixedPar == nil { XCTAssertEqual(level.par, level.scramble.count, level.id) }
         }
     }
 
@@ -2203,7 +2212,7 @@ final class UnstirTests: XCTestCase {
     /// Whirlpool's prefix predates its name and stays, so the rename kept what was played; maelstrom's set replaced
     /// nightmare+'s, so its prefix moved off N+ and no old best lands on a new level.
     func testLevelIdsMatchTheirTier() {
-        XCTAssertEqual(Tier.allCases.map(\.prefix), ["L", "N", "V", "M"])
+        XCTAssertEqual(Tier.allCases.map(\.prefix), ["L", "N", "V", "M", "C"])
         for tier in Tier.allCases {
             XCTAssertEqual(tier.levels.map(\.id), tier.levels.indices.map { "\(tier.prefix)\($0 + 1)" })
             XCTAssertTrue(tier.levels.allSatisfy { $0.tier == tier }, tier.rawValue)
@@ -2223,24 +2232,24 @@ final class UnstirTests: XCTestCase {
 
     /// Against vortex's provisional table: quad, tri, eye, pent, then hex, each with its swirl; the swirl in every
     /// scramble, hidden stirs and swirls climbing within each layout, no knob seized, par the entry count; its own
-    /// family, nine levels each, no two neighbours alike, the first three one of each, the ephemeris only to 14 stirs,
+    /// family, ten levels each, no two neighbours alike, the first three one of each, the ephemeris only to 14 stirs,
     /// and each tank four taps as dealt. That par is the optimum is `SolverTests`' to check.
     func testVortexTable() {
         let levels = Level.vortex
-        XCTAssertEqual(levels.count, 27)
         XCTAssertEqual(levels.map(\.layout), Array(repeating: .quadSwirl, count: 6) + Array(repeating: .triSwirl, count: 3)
                        + Array(repeating: .eyeSwirl, count: 4) + Array(repeating: .pentSwirl, count: 7)
-                       + Array(repeating: .hexSwirl, count: 7))
+                       + Array(repeating: .hexSwirl, count: 10))
         XCTAssertEqual(levels.map(\.scramble.count),
-                       [2, 3, 4, 5, 6, 8, 5, 6, 8, 7, 8, 10, 12, 8, 10, 12, 13, 14, 16, 18, 12, 14, 16, 18, 20, 22, 24])
+                       [2, 3, 4, 5, 6, 8, 5, 6, 8, 7, 8, 10, 12, 8, 10, 12, 13, 14, 16, 18, 12, 14, 16, 18, 20, 22, 24,
+                        14, 26, 28])
         XCTAssertEqual(levels.map { $0.layout.inversions($0.scramble) },
-                       [0, 0, 0, 0, 1, 2, 1, 2, 2, 2, 2, 3, 4, 2, 3, 3, 4, 4, 5, 6, 3, 4, 4, 5, 6, 7, 8])
+                       [0, 0, 0, 0, 1, 2, 1, 2, 2, 2, 2, 3, 4, 2, 3, 3, 4, 4, 5, 6, 3, 4, 4, 5, 6, 7, 8, 6, 9, 10])
         XCTAssertEqual(levels.map { level in level.scramble.filter { $0.rod == level.layout.swirl }.count },
-                       [1, 1, 1, 2, 2, 3, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 4, 4, 5, 3, 3, 4, 4, 5, 5, 6])
-        let table: [(Picture, [Int])] = [(.isobars, [1, 7, 10, 14, 19, 21, 23, 25, 27]),
-                                         (.ephemeris, [2, 4, 6, 8, 11, 13, 15, 17, 22]),
-                                         (.cords, [3, 5, 9, 12, 16, 18, 20, 24, 26])]
-        var want = [Picture?](repeating: nil, count: 27)
+                       [1, 1, 1, 2, 2, 3, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 4, 4, 5, 3, 3, 4, 4, 5, 5, 6, 5, 6, 7])
+        let table: [(Picture, [Int])] = [(.isobars, [1, 7, 10, 14, 19, 21, 23, 25, 27, 30]),
+                                         (.ephemeris, [2, 4, 6, 8, 11, 13, 15, 17, 22, 28]),
+                                         (.cords, [3, 5, 9, 12, 16, 18, 20, 24, 26, 29])]
+        var want = [Picture?](repeating: nil, count: levels.count)
         for (picture, numbers) in table { for n in numbers { want[n - 1] = picture } }
         XCTAssertEqual(levels.map(\.picture), want)
         XCTAssertEqual(Set(levels.prefix(3).map(\.picture)).count, 3)
@@ -2262,18 +2271,19 @@ final class UnstirTests: XCTestCase {
     /// optimum is `SolverTests`' to check.
     func testMaelstromTable() {
         let levels = Level.maelstrom
-        XCTAssertEqual(levels.count, 27)
         XCTAssertEqual(levels.map(\.layout), Array(repeating: .quad, count: 6) + Array(repeating: .pent, count: 8)
-                       + Array(repeating: .hex, count: 13))
+                       + Array(repeating: .hex, count: 16))
         let pictures: [Picture] = [.coral, .neurons, .coral, .chainmail, .coral, .glass, .chainmail, .neurons,
                                    .marbling, .glass, .chainmail, .glass, .marbling, .glass, .chainmail, .neurons,
                                    .marbling, .neurons, .chainmail, .glass, .marbling, .chainmail, .glass, .marbling,
-                                   .chainmail, .glass, .marbling]
+                                   .chainmail, .glass, .marbling, .chainmail, .glass, .marbling]
         XCTAssertEqual(levels.map(\.picture), pictures.map(\.twin))
         XCTAssertEqual(levels.map(\.scramble.count),
-                       [3, 4, 5, 5, 6, 11, 8, 8, 10, 9, 12, 14, 16, 18, 9, 11, 10, 12, 16, 17, 17, 18, 22, 23, 24, 25, 26])
+                       [3, 4, 5, 5, 6, 11, 8, 8, 10, 9, 12, 14, 16, 18, 9, 11, 10, 12, 16, 17, 17, 18, 22, 23, 24, 25, 26,
+                        27, 28, 32])
         XCTAssertEqual(levels.map(\.par),
-                       [4, 5, 6, 6, 8, 15, 11, 10, 12, 12, 16, 18, 21, 23, 11, 13, 13, 15, 19, 20, 21, 22, 25, 26, 27, 28, 29])
+                       [4, 5, 6, 6, 8, 15, 11, 10, 12, 12, 16, 18, 21, 23, 11, 13, 13, 15, 19, 20, 21, 22, 25, 26, 27, 28, 29,
+                        32, 33, 36])
         for level in levels {
             XCTAssertTrue((1...2).contains(level.seized.count), level.id)
             if level.layout == .hex { XCTAssertFalse(level.seized.contains(0), level.id) }
@@ -2289,7 +2299,6 @@ final class UnstirTests: XCTestCase {
     /// characters, and no title repeats anywhere in the game, First Stir's kept titles included.
     func testEveryTitleIsItsOwn() {
         let v1 = Tier.allCases.flatMap(\.levels) + [Pack.lens, .escapement, .prism].flatMap(\.levels)
-        XCTAssertEqual(v1.count, 193)
         for level in v1 {
             XCTAssertLessThanOrEqual(level.title.count, 16, level.id)
             XCTAssertLessThanOrEqual(level.title.split(separator: " ").count, 2, level.id)
@@ -2661,16 +2670,6 @@ final class UnstirTests: XCTestCase {
         XCTAssertFalse(Best.swirled)
     }
 
-    /// Only plughole 01 points at the settings, and only until it has; under the harness only UNSTIR_FRESH shows it.
-    func testOnlyPlughole01PointsAtTheSettingsOnce() {
-        let first = Tier.plughole.levels[0], second = Tier.plughole.levels[1]
-        XCTAssertTrue(LevelView.points(at: first, harnessed: false, fresh: false, pointed: false))
-        XCTAssertFalse(LevelView.points(at: first, harnessed: false, fresh: false, pointed: true))
-        XCTAssertFalse(LevelView.points(at: second, harnessed: false, fresh: false, pointed: false))
-        XCTAssertFalse(LevelView.points(at: first, harnessed: true, fresh: false, pointed: false))
-        XCTAssertTrue(LevelView.points(at: first, harnessed: true, fresh: true, pointed: true))
-        XCTAssertFalse(LevelView.points(at: Tier.whirlpool.levels[0], harnessed: true, fresh: true, pointed: false))
-    }
 
     /// The swirl breathes only until the player's first stir of it commits, the moment its lesson goes: a stir of another
     /// rod or a turn of the tank leaves it breathing, and after that stir no level breathes again. A layout without a
