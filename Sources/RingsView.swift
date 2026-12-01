@@ -844,8 +844,9 @@ final class RingsView: UIView, UIScrollViewDelegate {
         set {}
     }
 
-    /// The daily, the middle (adjustable: a swipe up or down brings the next ring or the one before), each bead of the
-    /// ring in front, the covers and settings. Under VoiceOver a bead opens at once: naming it first is for the eye.
+    /// The title, the daily, the middle (adjustable: a swipe up or down brings the next ring or the one before), each
+    /// bead of the ring in front, the covers and settings. Under VoiceOver a bead opens at once: naming it first is for
+    /// the eye.
     private func speak() -> (elements: [Any], middle: RingsSpoken?) {
         guard let model, let plan, model.rings.indices.contains(at) else { return ([], nil) }
         let ring = model.rings[at]
@@ -863,6 +864,13 @@ final class RingsView: UIView, UIScrollViewDelegate {
             out.append(made)
             return made
         }
+        // The title, a header with nothing to do, as the old menu's was: with the mark, it says so.
+        let title = RingsSpoken(accessibilityContainer: self)
+        title.accessibilityLabel = marked ? String(localized: "Unstir, supporter", comment: "VoiceOver: the menu's title, with the supporter mark")
+            : "Unstir" // loc: verbatim the game's name
+        title.accessibilityTraits = .header
+        title.accessibilityFrameInContainerSpace = around(plan.wordmark, 200, 44)
+        out.append(title)
         if let daily = model.daily {
             element(daily.title, daily.under, around(plan.daily, 320, 64)) { [weak self] in self?.act(.daily) }
         }
@@ -936,10 +944,12 @@ final class RingsView: UIView, UIScrollViewDelegate {
 
 /// One thing VoiceOver reads on the rings, with what activating or adjusting it does.
 private final class RingsSpoken: UIAccessibilityElement {
-    var activate: () -> Void = {}
+    /// Nil for what only reads, the title.
+    var activate: (() -> Void)?
     var step: ((Int) -> Void)?
 
     override func accessibilityActivate() -> Bool {
+        guard let activate else { return false }
         activate()
         return true
     }
