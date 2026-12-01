@@ -293,14 +293,13 @@ final class PlayLayoutTests: XCTestCase {
         window.isHidden = true
     }
 
-    /// Lays `harness`'s level out in the open Duo's window beside the menu and returns what its chrome measures round
-    /// the tank.
+    /// Lays `harness`'s level out in the open Duo's window and returns what its chrome measures round the tank.
     @MainActor private func measuredChrome(_ harness: Harness, type: DynamicTypeSize = .large) -> PlayLayout.Chrome? {
         // Written by the layout pass, on the main thread, and read here after it.
         final class Box: @unchecked Sendable { var chrome: PlayLayout.Chrome? }
         let box = Box()
         let level = LevelView(level: harness.level, harness: harness, onExit: { _ in }, onNext: { _ in }, onLook: { _ in },
-                              onOffer: { _ in }, besideMenu: true)
+                              onOffer: { _ in })
             .environment(\.chromeMeasured) { box.chrome = $0 }
             .dynamicTypeSize(type)
         host(level, window: open.window, insets: open.insets)
