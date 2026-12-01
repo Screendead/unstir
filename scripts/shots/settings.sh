@@ -11,9 +11,9 @@ shot settings-quiet "Settings with music and haptics off." SETTINGS=1 MUSIC=0 HA
 shot settings-restored "The gear's sheet after a restore found nothing: nothing to restore on this Apple ID." \
   SETTINGS=1 STORE=lens:unowned RESTORED=none
 shot settings-supporter "The gear's sheet with a pack owned: a supporter mark switch, on, under colour letters." SETTINGS=1 OWNED=lens
-shot menu-supporter "Menu with a pack owned: the supporter mark, a hairline four-pointed glint in plughole's sweep, after the title." \
+shot menu-supporter "The rings with a pack owned: the supporter mark, a hairline four-pointed glint in the wordmark's chrome, high after UNSTIR." \
   OWNED=lens BESTS=plughole:000000000 CONSENT=yes
-shot menu-supporter-off "The same with the settings' supporter mark switched off: the title alone, as before any purchase." \
+shot menu-supporter-off "The same with the settings' supporter mark switched off: the wordmark alone, as before any purchase." \
   OWNED=lens BESTS=plughole:000000000 CONSENT=yes SUPPORTER=0
 shot menu-no-supporter "The same with nothing owned: no mark." BESTS=plughole:000000000 CONSENT=yes
 # The editors' build's switch (EDITORS=YES), which UNSTIR_EDITORS=1 shows in a Debug build.

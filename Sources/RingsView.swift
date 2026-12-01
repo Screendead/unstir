@@ -106,6 +106,8 @@ final class RingsView: UIView, UIScrollViewDelegate {
         var endless: Resume?
         /// The type size the menu is shown at.
         var type: UIContentSizeCategory = .large
+        /// The supporter mark after the title (`Settings.supporterShown`).
+        var supporter = false
     }
 
     enum Hit: Equatable {
@@ -160,6 +162,10 @@ final class RingsView: UIView, UIScrollViewDelegate {
     private var ground: [(RingsGround, CALayer)] = []
     private var baking: Task<Void, Never>?
     private var picking: Task<Void, Never>?
+    /// The supporter mark's bake, when only the title changed.
+    private var marking: Task<Void, Never>?
+    /// The title's layer carries the supporter mark.
+    private var marked = false
     private var inset: CGFloat = -1
     /// The ring a launch opens on, until the first build finds its index.
     private let opening: RingsHue
@@ -246,7 +252,11 @@ final class RingsView: UIView, UIScrollViewDelegate {
         Log.write("rings model read \(Int(Date.now.timeIntervalSince(began) * 1000)) ms")
         #endif
         let plan = RingsPlan(size: bounds.size, top: inset, bottom: window?.safeAreaInsets.bottom ?? safeAreaInsets.bottom, type: state.type)
-        guard model != self.model || plan != self.plan else { return }
+        guard model != self.model || plan != self.plan else {
+            // The supporter switch flipped behind the settings sheet: the title alone changes.
+            if state.supporter != marked { mark() }
+            return
+        }
         RingsCount.builds += 1
         // The ring in front stays in front when rings come or go (the daily's and endless's opening).
         let ahead = self.model.flatMap { $0.rings.indices.contains(at) ? $0.rings[at].hue : nil } ?? opening
@@ -256,6 +266,8 @@ final class RingsView: UIView, UIScrollViewDelegate {
         spoken = nil
         picked = nil
         picking?.cancel()
+        marking?.cancel()
+        marked = state.supporter
         let was = rings.isEmpty ? -1 : rings.count
         seats = []
         ground = []
@@ -363,7 +375,7 @@ final class RingsView: UIView, UIScrollViewDelegate {
             return made
         }
 
-        seat(.wordmark, plan.wordmark, in: chrome)
+        seat(.wordmark(supporter: marked), plan.wordmark, in: chrome)
         if let daily = model.daily {
             seat(.daily, plan.daily, in: chrome)
             if plan.large {
@@ -442,6 +454,25 @@ final class RingsView: UIView, UIScrollViewDelegate {
         let layer = RingsLayer()
         parent.addSublayer(layer)
         seats.append(Seat(piece: piece, layer: layer, at: at, size: size, turn: turn))
+    }
+
+    /// The supporter mark gained or dropped: the title's layer takes its other bitmap, baked if it must be, and
+    /// nothing else is built again, so the ring in front and its picked bead stay as they are.
+    private func mark() {
+        marked = state.supporter
+        spoken = nil
+        guard let i = seats.firstIndex(where: { if case .wordmark = $0.piece { true } else { false } }) else { return }
+        let old = seats[i], piece = RingsPiece.wordmark(supporter: marked), layer = old.layer, at = old.at
+        seats[i] = Seat(piece: piece, layer: layer, at: at, size: old.size, turn: old.turn, shrink: old.shrink)
+        marking?.cancel()
+        if let bitmap = RingsArt.shared.have([piece])[piece] { return fill(layer, bitmap, at: at) }
+        let scale = window?.screen.scale ?? traitCollection.displayScale
+        marking = Task { [weak self] in
+            let art = await RingsArt.shared.bake([piece], scale: scale)
+            // Onto whichever layer asks for this piece now: a build since may have laid out its own.
+            guard !Task.isCancelled, let self, let seat = self.seats.first(where: { $0.piece == piece }) else { return }
+            self.fill(seat.layer, art[piece], at: seat.at)
+        }
     }
 
     /// The bake is in: every layer takes its bitmap in one commit, and the scene shows.

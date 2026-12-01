@@ -82,6 +82,10 @@ enum Settings {
         set { set("supporter", newValue) }
     }
 
+    /// Whether the supporter mark shows, on the rings' title and the share line: only with a pack owned
+    /// (`Store.bought`) and the switch on. Switched off, or before any purchase, the title stands alone.
+    static func supporterShown(bought: Bool, on: Bool) -> Bool { bought && on }
+
     /// For the log and a report: "music on, sounds off, haptics on, supporter on, letters system".
     static var summary: String {
         let letters = Letters.choice.map { $0 ? "on" : "off" } ?? "system"

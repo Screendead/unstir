@@ -868,6 +868,10 @@ Closed: moved word for word to `docs/history.md`.
     title in the tier's sweep and ✦ after the share line's name, with a "supporter mark" switch in settings once a pack
     is owned, on until switched off. Shots `menu-supporter`, `menu-supporter-off`, `menu-no-supporter`,
     `daily-share-supporter`, `settings-supporter`.
+    The list menu went in #322 and the rings never drew the glint, so the switch did nothing on the menu. Built
+    2026-12-01 on `rings/supporter-mark`: the same glint after the rings' wordmark, sized to it and in its chrome (the
+    rings' title has no tier sweep), with VoiceOver's title header saying "Unstir, supporter" as the old title did
+    (`docs/rings.md`). Waits for a look on the phone: the shots above are the rings' now.
 49. The daily share line (plan step 2), separate from sharing, before TestFlight.
    Merged 2026-10-25 (PR #24). Jack's call (2026-10-25, D1): daily #1 is launch day; until `Share.firstDay` is set,
    the line shows the date instead of a number.
