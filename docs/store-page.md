@@ -1,5 +1,7 @@
 # App Store page
 
+Counts pending (2026-12-01): the packs' level counts are still moving, so every count here is updated once the level work settles.
+
 Drafted 2026-10-27; Jack's calls ST1 to ST7 applied 2026-10-29, each A, so each section holds the chosen text and the
 options set aside under it. Revised 2026-11-13 against the game as built: every passage changed that day is marked
 "proposed 2026-11-13", and Jack approved the wording the same day, with one change, the bundle's product id; the text

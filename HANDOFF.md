@@ -1,6 +1,6 @@
 # Handoff — Unstir
 
-*Updated 2026-11-23. Audience: the next agent, or Jack. This file holds the current task: the plan, where it stands,
+*Updated 2026-12-01. Audience: the next agent, or Jack. This file holds the current task: the plan, where it stands,
 open thoughts, and the options set aside. Update it when a step closes or a call is made. Git holds the history. The repo is public: personal and account
 details go in `HANDOFF.private.md`, which is gitignored.*
 
@@ -31,13 +31,63 @@ the share line, the privacy manifest and TestFlight prep are merged (2026-10-25)
 | Round 13's store lane (2026-11-01, PR #81, `store-polish`) | Built: F13 (a) to (e), F14, F15, F16 (Lens keeps "four issues", now N1b heads its list), F29's restore and version, F34, F35, F36, F38; F13 (f), a stored "asked" date, is not, so the store still stores nothing. A review's fixes are on the branch: the pending pill reads "asked" (F13c's word) and asks again only for the product's own request; a pack waiting on Complete's Ask to Buy says Complete is waiting, its pill buys the pack alone (Claude's reading; master disabled it) and Complete's line waits; an ask again that fails keeps the request pending and says why; the launch's first read never chimes on an open card (F14's "checking purchases…" placeholder on the card is not built); a restore is announced to VoiceOver and said only on its own card; back from a pack's card opened on Complete's returns there, its button reading "‹ Complete" (Claude's call in the merge, `108901c`; Jack kept it, 2026-11-01); an owned Complete card plays on in the first pack with a level left. CI passed on the fixes (2026-11-01). Waiting on: the shots retaken when the Mac is free (those indexed predate N1's titles and Lens's chapters), then Jack's review |
 | Round 13's F8, F9, F26, F27 and F28 (PR #83, `a11y-system`) | Built: VoiceOver basics (F8); Reduce Motion where it was missing (F9); the dock's covers and the card's clip held still under the settings sheet, Low Power Mode, a hot phone, 20 s idle or out of sight, carrying on from the frame they held (F26); Lens's halftone bake cached in every build, the opening waiting for its strike (F27); a black launch screen, the log cut after the first frame off the main actor, and a device line (F28). A review's fixes went in on 2026-11-01. Open checks, on a device: the light-appearance cold launch; the halftone's bake time on the oldest phone (the XS, C22), to record in CLAUDE.md's halftone paragraph in place of "unmeasured on a phone"; VoiceOver end to end, the finish taking focus as the card shows among it; the GPU bench (`scripts/gpu-bench.sh phone`). Films to take once the Mac is free: `scripts/film.sh calm-` (the Reduce Motion opening and solve) and the dock waking from idle |
 | Round 14's F2 and F3 (`r14-a11y`) | Built: under Reduce Motion every live picture holds one frame (`Picture.rest`, between the twins' beats) and endless's rim cuts to where each change settles, a spill to its end (F2); plughole 01's first open hangs one line under its note, "sound, haptics, colour letters: ⚙ on the menu" (sound for both the music and sounds switches), once (F3). Merged (PR #110). Round 15: R-motion = A (the line leaves out motion, as settings has no motion switch); R-spill = B (the spill's card shows at once under Reduce Motion, on `r15-calls`) |
-| Round 12 (decided, 2026-10-29) | AN1 = A (v1 ships with no analytics), EU1 = B (no EU storefronts at launch; revisit when sales cover a business address), PK1 = A (Prism replaces First Stir as the third pack, capped at depth 8), ES2 = B (each hub shows its own flip clock, plus a total counter elsewhere; a hub that reaches 0 shows plainly that it has run out; built on `esc-hub-flaps`), PL1 (Prism's plates 3 and 4 redrawn as Haeckel's medusae and radiolarians). See round 12 under "Jack's calls on the pitch" |
+| Round 12 (decided, 2026-10-29) | AN1 = A (v1 ships with no analytics), EU1 = B (no EU storefronts at launch; revisit when sales cover a business address; added to 2026-11-30: off until Unstir is released and doing well in its existing markets and earns enough to justify a published trader address, a PO box the usual solo route), PK1 = A (Prism replaces First Stir as the third pack, capped at depth 8), ES2 = B (each hub shows its own flip clock, plus a total counter elsewhere; a hub that reaches 0 shows plainly that it has run out; built on `esc-hub-flaps`), PL1 (Prism's plates 3 and 4 redrawn as Haeckel's medusae and radiolarians). See round 12 under "Jack's calls on the pitch" |
 | Round 14's store lane (2026-11-02, branch `r14-store`) | Jack's call M6 = A (all six), this lane's four: promoted purchases (`PurchaseIntent` opens the offer's card and buys there; the four 1024 px images from `scripts/promo.sh`), the supporter mark (to-do 48), "more puzzles in the packs ›" once on maelstrom 27's card, and the known dailies below. The daily archive is lane `r14-archive`; mid-level state surviving a kill is C2, built. `Store.bought` is the one "has the player bought anything" check both lanes read |
 | Dailies the solver beats (known, 2026-11-02) | On 4 of 2027's 365 dailies the solver's optimum is one under par (`par` = `scramble.count`): 2027-03-08 hex 14→13, 2027-08-29 pent 12→11, 2027-08-30 pent 13→12 (plain untwisting takes 13), 2027-12-29 pent 10→9 (measured for round 14's gap 1 against the frozen generator). Recorded as known: the generator is frozen (`testDailyVectors`) and stays unchanged (Jack's call M6). A player can finish those four under par; no test pins a daily's par to the optimum |
 | Frost days (2026-11-12, `frost-days`) | Jack's call: build them, then he decides from films whether they ship. Built: on about one daily in seven (`Frost.days`, 2026-10-01 to 2029-12-31), after the frozen draws, two knobs seize on a turning tank where every rule of thumb misses par; par is the solver's optimum. A table, not an on-device solve. Films `frost-park-over` (the park rule, 17 against par 15) and `frost-at-par`. Jack's call: ship, and the menu's daily row says "frost day" on one (`MenuView.dailyLines`). Endless left out. The ice merged as #213 (2026-11-12): the frozen knobs under one pane of frosted glass with the lusher feathers, thawing on the solve, a thawed knob a plain knob (Jack's calls, round 20 of `docs/decisions.md`) |
 | Apple Developer membership | See `HANDOFF.private.md` |
 
 The 2026-10-25 overnight note: moved word for word to `docs/history.md`, "Moved from HANDOFF on 2026-12-01".
+
+### Launch: Arcade pitch, then the App Store (2026-11-30)
+
+Jack's plan of 2026-11-30 (`docs/decisions.md`, its rows of that date): Apple Arcade first, checked on 15 January
+2027, then the App Store in the 18-29 January 2027 window. This section holds the dates; the items sit where their kind
+lives: Claude's under "Open work (2026-11-30): the launch", the pass and later packs as to-dos 75 and 76 under "Packs:
+the catalogue", Jack's under "Open for Jack", the account steps under "The Apple Developer account". Private parts
+(the pitch text, prices under discussion) are in `HANDOFF.private.md`.
+
+| When | What | Owner |
+|---|---|---|
+| By about 2026-12-11 | The pitch film cut; the pitch text final; the Arcade form submitted | Claude (film, text); Jack (form) |
+| By Friday 2026-12-18 | The App Launch featuring nomination submitted; earlier is better, for the holidays | Jack |
+| December to mid-January | The account and upload steps; the pass built; the share page and policy page live; iPad if approved; TestFlight measurements; the store copy's counts final | Jack (account); Claude (the rest) |
+| Friday 2027-01-15 | The Arcade check: no reply means the App Store in the window; real interest means Jack weighs the offer | Jack |
+| 2027-01-18 to 2027-01-29 | The launch window; the launch-day branch merges on Jack's date | Jack (date); Claude (branch) |
+
+### Open work (2026-11-30): the launch
+
+Claude's items for the launch, each its own later PR; this list records them. Owner Claude unless marked.
+
+- **Pitch film.** 60-90 s through `scripts/film.sh`: one twist that hooks, a deep scramble unwound, whirlpool's live
+  pictures, one shot from each pack, a frost day. Kept in the tools folder, not git; Release and HEVC on a quiet Mac,
+  as every promotional film. Not started. Waits on the level and menu work settling. Due about 2026-12-11.
+- **Arcade pitch text.** Final, paste-ready, checked claim by claim against `master`, kept in `HANDOFF.private.md`
+  (a starting draft is there, 2026-12-01). It says "no third-party tracking", never "no tracking" (Game Center
+  ships); "runs smoothly on older iPhones" only once `scripts/gpu-bench.sh phone` on Jack's oldest phone shows it;
+  "passed App Store review" only once that is verified (see "The Apple Developer account"). Due about 2026-12-11.
+- **The forever pass:** to-do 75. Waits on its price and product id (Jack's calls) and the menu remake landing.
+- **The share landing page.** A static page: the name, one looping clip, the App Store badge once the link exists, a
+  line on the daily. Plus a launch-day branch that sets `Share.url` and `Share.firstDay` from one value, with a pinned
+  test that day one numbers correctly (a stored value players' shares rest on). Waits on Jack choosing the host and
+  the launch date. M2's tracked App Store link is the same line.
+- **Privacy policy page.** Rendered from `docs/privacy-policy.md` on the same static host. As of 2026-12-01 it is a
+  draft marked "not for publishing yet", hosted nowhere this session could find, with five tokens unfilled:
+  `{{DEVELOPER_NAME}}`, `{{CONTACT_ADDRESS}}`, `{{EMAIL_PROVIDER}}`, `{{EMAIL_PROVIDER_COUNTRY}}` and `{{WEB_HOST}}`,
+  each filled only at publishing, off the repo (C17 = A); none can be filled from the repo. Its missing legal basis is
+  still open (loose ends). Then `POLICY_URL` points at the hosted page. Waits on the host.
+- **Store copy counts.** `docs/store-page.md`, the StoreKit descriptions and every player-facing count. The store page
+  still says Lens 25, Escapement 30, Prism 30, where `master` has 90 each and more are being added. Waits on the level
+  agents finishing.
+- **iPad prototype**, on its own branch, to Jack as a call with before and after shots; not merged before he
+  decides, as it would reverse F6 (native iPad as the first big update after launch). It strengthens the pitch and
+  featuring. Mac stays unpromised: pointer input needs a rethink.
+- **App Store Connect through the API**, once a key exists: create or verify the store metadata from
+  `docs/store-page.md`, every in-app purchase including the pass, the TestFlight groups; upload with
+  `scripts/archive-ios.sh`. Check whether the API can draft the featuring nomination: if it can, leave it unsubmitted
+  for Jack; if not, its text goes in `HANDOFF.private.md` for him to paste. Waits on the API key.
+- **TestFlight measurements**, recorded in `docs/testflight.md` ("What launch needs from TestFlight"). Waits on the
+  first upload and testers other than Jack.
 
 ### The heat investigation (2026-11-12, live)
 
@@ -89,8 +139,30 @@ The merges, the store media's retake and Jack's five answers of 2026-11-15 are c
 
 **Open for Jack:**
 
-- Still his own: the account night (not started, Jack 2026-11-15), ICO registration,
-  hosting the privacy policy, the policy's remaining tokens, a trademark search, a launch date.
+- Still his own, in order (2026-12-01; the dates are in "Launch: Arcade pitch, then the App Store"). ICO
+  registration is done (Jack, 2026-12-01).
+  1. The account night: confirm the steps no session could verify and finish the rest ("The Apple Developer
+     account" lists each step's state): Xcode sign-in (Xcode, Settings, Accounts); the API key (App Store Connect,
+     Users and Access, Integrations, the `.p8` kept outside the repo); the app record; Declared Age Range on the App ID
+     (developer.apple.com, Certificates, Identifiers and Profiles); the Paid Apps agreement with tax and banking (App
+     Store Connect, Business); the in-app purchases unless the API creates them. Unblocks every upload, the API work
+     and selling.
+  2. The privacy policy: host it, or approve the prepared page and its host; fill the remaining tokens; set
+     `POLICY_URL` and `SUPPORT_ADDRESS` (shell or `Config/Local.xcconfig`, never a tracked file). Unblocks
+     `scripts/archive-ios.sh`'s upload and the store page's policy link.
+  3. The calls, on one Calls page made after this record by the session that builds the pieces: iPad before or
+     after launch; the pass's starting price and product id; whether the pitch names his town (`HANDOFF.private.md`); dropping the
+     pre-order (it would supersede F9's plan that the pre-order waits on Arcade's reply: to confirm); the landing
+     page's host; the launch date inside 18-29 January 2027. Unblocks the pass, the share page, the policy page and
+     the launch-day branch.
+  4. The Arcade form at developer.apple.com/apple-arcade ("Tell us about your game"), with the film and the
+     paste-ready text, as soon as both exist, ideally in the first half of December.
+  5. The App Launch featuring nomination in App Store Connect, by Friday 2026-12-18.
+  6. TestFlight's public link, turned on only once the build is good enough for an Apple editor to see.
+  7. A trademark search on "Unstir".
+  8. The search results image replaced in App Store Connect with `store-header-282/search.png` (under "Next").
+  9. On Friday 2027-01-15: Arcade or the App Store. Then a press release inside the window.
+  10. After launch, the pass's price rises at 6 and at 9 packs in total.
 - Answered and closed (2026-11-21): the store media, the clips with sound, the layers in play rendered: moved word
   for word to `docs/history.md`, "Moved from HANDOFF on 2026-12-01".
 
@@ -124,7 +196,8 @@ The merges, the store media's retake and Jack's five answers of 2026-11-15 are c
   replaces the search results image in App Store Connect with `store-header-282/search.png` from the tools folder;
   the header and universal images stay as uploaded. The upload is his (App Store Connect); nothing else waits here.
 - The account night and the first upload (`scripts/archive-ios.sh`), with Jack at the Mac. It needs `POLICY_URL` set:
-  the hosted policy, or until then the draft's github.com page on purpose.
+  the hosted policy, or until then the draft's github.com page on purpose. Each step's state (2026-12-01) is under
+  "The Apple Developer account"; Jack's item 1 under "Open for Jack".
 
 **Loose ends:** carried from 2026-11-13's list in `docs/history.md`, less the index lines and the TestFlight retention
 (`tools/tf-poll.py` now forgets polls past 12 months on every run, 2026-11-20) and the archive without a policy
@@ -891,7 +964,8 @@ Closed: moved word for word to `docs/history.md`.
    LG1 = C conditionally (no EU release if the EU hurdles can't be cleared), LG2 = A (an age bracket), LG3 unanswered.
    Round 12, AN1 = A: v1 ships no analytics (`v1-no-analytics`); `keep-analytics` holds the other side.
    TestFlight prep merged 2026-10-25 (PR #23); the icon is candidate 1, the neon grid (Jack, 2026-10-25, I1).
-58. Apple's featuring nomination, then launch.
+58. Apple's featuring nomination, then launch. Dated (2026-11-30): the App Launch nomination by 2026-12-18 for the
+    18-29 January 2027 window, after the Arcade check; see "Launch: Arcade pitch, then the App Store".
 59. ~~Prism: per-channel `same`, `commutes` and `looksSolved` on each channel's restricted word, with tests that
     overlapping entries with disjoint masks commute.~~ Done: PR #59, merged 2026-10-29.
 60. Prism: the shader's per-channel chains (built, #59), their cost (assumed 2 plus a map per channel held) benched on
@@ -977,6 +1051,17 @@ Closed: moved word for word to `docs/history.md`.
     Open, a plain fix for this pass: a pack card scrolled down draws its pill and "restore purchases" under the status
     bar, over the clock (`card-prism-levels`, `card-lens-tried`), since its scroll content runs under the top safe area
     unclipped; it wants a black backing or a mask there. Found in `r13-menu`'s review, outside its lane.
+75. The "every pack, forever" pass (Jack, 2026-11-30). A non-consumable covering every current and future pack,
+    shown first on the store, its copy "every pack we release", never a number. Owner Claude: the StoreKit product;
+    the logic that grants every current and future pack; a store card shown first; store copy; one pinned test that
+    the entitlement loads under its stored key and unlocks a pack added after the purchase; then the App Store
+    Connect product to add. Its price rises at 6 and at 9 packs in total (Jack triggers them after launch). The packs
+    and Complete keep their prices. Not started. Waits on the starting price and product id (Jack's calls; the
+    candidates are in `HANDOFF.private.md`) and the menu remake landing. Its strongest evidence for a higher start is
+    Complete's conversion on TestFlight (`docs/testflight.md`).
+76. Later packs (Jack, 2026-11-30): 6 to 12 over at least two years of support. Each gets a "New Content" featuring
+    nomination at least 3 weeks before it ships, and the Texas notice ("The Apple Developer account"). Owner Claude,
+    the nomination Jack's.
 
 ## Side task: the difficulty tiers (started 2026-09-28)
 
@@ -1032,18 +1117,28 @@ TestFlight is ready, not earlier; that gives the first year the most selling tim
   Store Connect can confirm it
 
 **Before the first TestFlight build (remind Jack):**
-- Check in with the ICO (LG3 = A): ask whether a home-based sole trader's register entry can show "Address: Withheld",
+- ~~Check in with the ICO (LG3 = A): ask whether a home-based sole trader's register entry can show "Address: Withheld",
   then register and pay before the first emailed tester, received log or support email. If the ICO won't withhold the
-  address, bring it back to Jack (the fallback was: no fee, send log out, TestFlight's public link only).
+  address, bring it back to Jack (the fallback was: no fee, send log out, TestFlight's public link only).~~ Done:
+  registered (Jack, 2026-12-01); the entry's details are in `HANDOFF.private.md`.
 - The account night, in order: buy the membership; sign in to Xcode again; make an App
   Store Connect API key (the `.p8` outside the repo; `archive-ios.sh` reads `ASC_KEY_PATH`, `ASC_KEY_ID`,
   `ASC_ISSUER_ID`); create the app record; give the App ID the Declared Age Range capability; accept the Paid Apps
   agreement with tax and banking; add the four in-app purchases; then the first archive and upload
   (`scripts/archive-ios.sh`), which needs `SUPPORT_ADDRESS` set.
+  State, 2026-12-01: Jack said on 2026-11-30 that the build has already passed App Store review; the membership's
+  state is in `HANDOFF.private.md`. No step could be verified from the cloud session that recorded this: it had no
+  `HANDOFF.private.md`, no API key (`ASC_KEY_PATH`, `ASC_KEY_ID`, `ASC_ISSUER_ID` unset), no `Config/Local.xcconfig`
+  and no archive or upload log, and the Mac was not reachable. So each step stays unverified until Jack confirms it
+  or a session with the key reads App Store Connect: membership; Xcode sign-in; the API key; the app record;
+  Declared Age Range on the App ID; Paid Apps with tax and banking; the in-app purchases (four, the pass to come);
+  the first archive and upload. A build that passed review implies the membership, a sign-in, the app record and an
+  upload, but nothing here shows which build or how it was signed.
 - Declared Age Range's entitlement: `AGE_RANGE=YES` signs it in and `scripts/archive-ios.sh` sets it (2026-11-12).
   Still owed: the first signed archive shows the App ID takes it (the script refuses to export one without it); then
   make `AGE_RANGE` default to YES for phone builds too, without asking (Jack, 2026-11-15).
-- Before each paid pack ships, send Apple the significant-change notice Texas requires (a new purchase is one).
+- Before each paid pack ships, send Apple the significant-change notice Texas requires (a new purchase is one). The
+  pass (to-do 75) is one too, and each later pack (to-do 76).
 - Once a year, with the ICO renewal (remind Jack): delete Unstir support mail and logs older than 12 months, and
   complaint records older than two years, as the privacy policy promises.
 
