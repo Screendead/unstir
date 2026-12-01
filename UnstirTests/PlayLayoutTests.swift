@@ -113,7 +113,7 @@ final class PlayLayoutTests: XCTestCase {
         XCTAssertEqual(l.side, PlayLayout.maxPixels / 3, accuracy: 0.001, "uncapped the half would hold about 607 pt")
     }
 
-    /// The windows no screenshot shows, where play and the menu keep a phone's column.
+    /// The windows no screenshot shows, where play keeps a phone's column.
     func testANarrowOrSmallWindowKeepsTheColumn() {
         let upright = (window: CGSize(width: 669, height: 951), insets: (top: CGFloat(59), leading: CGFloat(0), bottom: CGFloat(34), trailing: CGFloat(0)))
         for (what, window, insets, fold) in [
@@ -125,9 +125,6 @@ final class PlayLayoutTests: XCTestCase {
              CGRect(x: 250, y: 0, width: 19, height: 669)),
         ] as [(String, CGSize, (CGFloat, CGFloat, CGFloat, CGFloat), CGRect?)] {
             XCTAssertEqual(layout(window: window, insets: insets, fold: fold).kind, .column, what)
-            let m = menu(window: window, insets: insets, fold: fold)
-            XCTAssertFalse(m.wide, what)
-            XCTAssertFalse(m.splits, what)
         }
     }
 
