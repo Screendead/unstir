@@ -1041,7 +1041,7 @@ private struct PulsingDot: View {
 // MARK: - The dock
 
 /// Where the packs show on the menu (the rings' covers).
-enum PackDock {
+@MainActor enum PackDock {
     /// The packs wait for plughole 09 (Jack's call C5, round 13). A pack owned or asked for keeps them after a
     /// reinstall that lost the bests.
     static func shown(best: (String) -> Best? = Best.load, unlocked: Bool = Best.unlocked,
