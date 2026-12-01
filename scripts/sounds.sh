@@ -317,8 +317,8 @@ SWIPES="
 swipe-down swipeWarmFoldDown -24
 swipe-up swipeWarmFoldUp -24
 "
-# The rings' tap on a bead, a level opening and a locked bead, on the swipes' patch: take A ships as ring-<name>.caf,
-# take B renders to build/sounds/rings for listening only. Their loudest 400 ms sit under the swipes' -24: the open
+# The rings' tap on a bead, a level opening and a locked bead, on the swipes' patch: take B ships as ring-<name>.caf
+# (Jack, 2026-12-01), take A renders to build/sounds/rings for listening only. Their loudest 400 ms sit under the swipes' -24: the open
 # -26, the tap and the locked knock -29, beside the bed's -29 integrated. RINGS_LISTEN=<dir> writes every take as
 # m4a there, alone and placed 2 s into 6 s of the bed, each at its own level.
 RINGS="
@@ -433,7 +433,7 @@ while read -r name _ target; do
         read -r m _ p < <(loud "$B/raw/ring-$name-$take-cut.wav")
         "$TOOL" finish "$B/raw/ring-$name-$take-cut.wav" "$B/rings/ring-$name-$take.caf" "$(gain "$m" "$target" "$p")" trim
     done
-    cp "$B/rings/ring-$name-A.caf" "$OUT/ring-$name.caf"
+    cp "$B/rings/ring-$name-B.caf" "$OUT/ring-$name.caf"
 done <<<"$RINGS"
 if [ -n "${RINGS_LISTEN:-}" ]; then
     mkdir -p "$RINGS_LISTEN"

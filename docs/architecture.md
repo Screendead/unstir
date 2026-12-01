@@ -1741,8 +1741,8 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   hybrid (Jack, 2026-11-28: round four's `hybridProduced` in `sound-src/synthwave-sketches.csd`, 16 bars at 100 bpm,
   38.4 s), rendered by `scripts/sounds.sh menu` at the old menu bed's -29 LUFS with the rings' swipe pair
   (`swipe-down`, `swipe-up`, `Effect.deeper` and `.shallower`) and the rings' tap, open and locked sounds on the
-  swipes' patch (`ring-tap`, `ring-open`, `ring-locked`, `Effect.ringTap`, `.ringOpen`, `.ringLocked`: take A of
-  `ringTapA`/`B` and so on, take B rendered to `build/sounds/rings` for listening; a level keeps `tap` and `seized`;
+  swipes' patch (`ring-tap`, `ring-open`, `ring-locked`, `Effect.ringTap`, `.ringOpen`, `.ringLocked`: take B of
+  `ringTapA`/`B` and so on (Jack, 2026-12-01), take A rendered to `build/sounds/rings` for listening; a level keeps `tap` and `seized`;
   Csound 7 no longer reads `effects.csd`, so that mode renders these alone over the set as it stands); and a new one crossfades in over the old at equal power
   across two decks. The next level of the same tier wants the same bed, which plays on untouched. A bed faded out runs
   on unheard for `Sound.hold` (15 s) before its deck stops, so back to the list and into another level within that
