@@ -87,9 +87,9 @@ hold=5 shot duo-folded-to-tabletop "Duo upright, folded a second in: the tank gl
 # More of the open split. Solved live, not through SCREEN=clean, which solves before the first layout.
 hold=12 shot duo-open-live-solve "Duo open: plughole 19 solved live at par (UNSTIR_MOVES), the card coming up in the trailing half with whirlpool's up a notch, the tank where it was played." \
   "${duo[@]}" LEVEL=19 MOVES=4:-7,1:+7,0:+4,3:+5,2:-4 BESTS=plughole:000000000000000000-00000000000 OWNED= CLOCK=1
-hold=8 shot duo-open-ax3 "Duo open at accessibility3: plughole 30's fullest card at that size in the trailing half, the play chrome fixed in size above it." \
+hold=8 shot duo-open-ax3 "Duo open at accessibility3: plughole 30's fullest card in the trailing half under the header and title, all held at the play screen's type cap (xxxLarge), so the card is the cap's." \
   "${duo[@]}" SCREEN=undone LEVEL=30 BESTS=plughole:000000000000000000000000000006 OWNED= CLOCK=0 TYPESIZE=accessibility3
-hold=8 shot duo-open-ax5 "Duo open at the largest accessibility size: the last tier's last level over par, its more puzzles in the packs line at that size, the card whole in the trailing half." \
+hold=8 shot duo-open-ax5 "Duo open at the largest accessibility size: the last tier's last level over par, its more puzzles in the packs line, the card held at the play screen's type cap and whole in the trailing half under the header and title." \
   "${duo[@]}" SCREEN=result TIER=charybdis LEVEL=$(grep -c '"level\.C[0-9]*\.title"' Sources/Levels.swift) STACK=0:+3,1:-4 PAR=2 KEYS= OWNED=first-stir CLOCK=0 TYPESIZE=accessibility5
 hold=10 shot duo-open-pack-complete "Duo open: Lens 25 solved, Lens complete and its pointer on the card in the trailing half." \
   "${duo[@]}" PACK=lens LEVEL=25 SCREEN=clean OWNED=first-stir,lens BESTS=lens:000000000000000000000000- CLOCK=0

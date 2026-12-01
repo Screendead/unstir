@@ -565,10 +565,12 @@ final class PlayLayoutTests: XCTestCase {
             defer { forgetEveryBest() }
             return try! XCTUnwrap(placedCard(pick.env, screen, type: type))
         }
+        var atCap: [String: CGFloat] = [:]
         for screen in screens {
             let p = placed(screen, PlayLayout.typeCap)
             print("card placed: \(screen.name) at the cap, \(pick.what): \(p.frame) scale \(p.fit?.scale ?? 1)")
             standsWhole(p, on: screen, "\(screen.name) at the cap: \(pick.what)")
+            atCap[screen.name] = p.frame.height
         }
         // The text keeps its size: the card is taller at the cap than at the default size.
         let large = placed(shortest, .large)
@@ -578,6 +580,12 @@ final class PlayLayoutTests: XCTestCase {
         let past = placed(shortest, .accessibility5)
         XCTAssertEqual(past.frame.height, pick.p.frame.height, accuracy: 0.5)
         standsWhole(past, on: shortest, "\(shortest.name) at accessibility5: \(pick.what)")
+        // And in the split, whose card hangs under the header and title in the chrome's half rather than over the
+        // whole half as it did beside the menu: past the cap it is the cap's card, and stands whole beside the tank.
+        let folded = screens.first { $0.name == "Duo like a book" }!
+        let split = placed(folded, .accessibility5)
+        XCTAssertEqual(split.frame.height, try! XCTUnwrap(atCap[folded.name]), accuracy: 0.5)
+        standsWhole(split, on: folded, "\(folded.name) at accessibility5: \(pick.what)")
     }
 
     /// No supported phone needs the glass under its old 55% for any card, so the give past it runs through the real

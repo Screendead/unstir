@@ -1096,7 +1096,8 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   up a notch), at xxxLarge took the SE's glass to 59% and the closed Duo's to 58%, every other screen less. `testEveryCardStandsWholeOnOneScreenOnEveryScreenAtEveryType` measures every
   candidate card on the SE, the narrowest, at the type cap, and holds the tallest to stand whole at its own height there
   and on each other screen the game runs on (a 6.1 inch, the Pro Max and the Duo closed, upright, half open like a
-  book and flat), and on the SE at the default size and past the cap (`LevelView`'s `cardPlaced` hands the tests its frame);
+  book and flat), and on the SE at the default size and past the cap, and half open like a book past the cap, where
+  the split's card hangs under the header and title (`LevelView`'s `cardPlaced` hands the tests its frame);
   `testOnAWindowShorterThanAnyPhoneTheGlassGivesWayAndTheCardStandsWhole` runs the give past the old 55% through the
   real layout on a stand-in window 100 pt shorter than an SE's.
   The split's and the tabletop's stacks make room for the card in the chrome's half, beside or above the tank, so
