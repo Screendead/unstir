@@ -1173,12 +1173,16 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   `LevelView`'s header, title, caption, swatches and controls stacked in the trailing half as the tabletop's upright
   half stacks them, the result or lost card hung from the caption and headed by "unstirred." (Jack's calls D-layout = 3
   and DUOMENU = B, round 16: the tank on the left at stage 1's glass, and d2-cardpos = A: caption and card centred
-  together). Neither half stands empty. Stage 5 put the list menu in the trailing half and the chrome round the tank
-  (s5-chrome = B, "beside the menu"); with the list gone (Jack, 2026-12-01) the rings stay a screen of their own, not a
-  second live `RingsView` beside play (its scene baked again at the half's size, its art resident with the tank's, the
-  switch between levels the list needed rebuilt for it), and the chrome takes the half the menu left. Every level's
-  glass is the same there but endless's, whose brim takes it to 348 pt (s5b-glass = A's one glass a list, now one for
-  all), and no chrome resizes it. The fold is the system's division region (`GeometryProxy.reservedRegions(kind: .division)`, iOS 27.1, active only while
+  together). Neither half stands empty. This layout is Claude's recommendation for Jack, built but not decided
+  (`HANDOFF.md`, "iPhone Duo (F10): the staged plan"): stage 5 put the list menu in the trailing half and the chrome
+  round the tank (s5-chrome = B, "beside the menu"), and #322 took the list out (Jack, 2026-12-01), leaving that half
+  empty. Over the rings menu in the trailing half the recommendation keeps the rings a screen of their own, not a second
+  live `RingsView` beside play (its scene baked again at the half's size, its art resident with the tank's, the switch
+  between levels the list needed rebuilt for it), and gives the chrome the half the menu left. It changes what two of
+  Jack's calls decided, and stands only if he accepts it: s5-chrome = B's chrome round the tank, and s5b-glass = A's
+  one glass a list beside the menu (424 pt most, 419 maelstrom, 415 Escapement, 394 Prism with letters, 348 endless),
+  as here every level's glass is 424 pt but endless's 348, and no chrome resizes it. DUOMENU = B's tank on the left
+  at stage 1's glass holds; its menu on the right does not. The fold is the system's division region (`GeometryProxy.reservedRegions(kind: .division)`, iOS 27.1, active only while
   the phone is folded; compiled in only from an SDK whose SwiftUI is 8.1 or later, as CI's older Xcode lacks it), else
   the window's middle. A tall window folded across (the Duo upright on a table) is the
   tabletop: the rest in the upright half (the cards hung from the caption, which stretches to hold them there, as
@@ -1214,7 +1218,7 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   cards fit each pane. The fold is read in one place (`PlayLayout.fold`, the harness's or the system's). The menu
   no longer sits beside play or splits with it: the list that did, with its cards and archive beside it, is gone
   (Jack, 2026-12-01), so the menu is the rings at every size, and where play splits the trailing half holds the
-  level's chrome and its cards. `PlayLayout.Chrome` is now only the column's measure of a plain level's chrome at a
+  level's chrome and its cards (the recommendation above, pending Jack's call). `PlayLayout.Chrome` is now only the column's measure of a plain level's chrome at a
   type size (`reserve`).
 - **Archive.swift** holds the daily archive (to-do 47): `Archive.days`, the past dailies from 30 days (`backFill`)
   before daily #1 (`Share.firstDay`, or today while it is unset) to yesterday, local Gregorian days as the ids are, so

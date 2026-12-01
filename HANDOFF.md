@@ -289,8 +289,14 @@ rings are a full-screen scene (sky, sun, floor, about 23 to 31 MB of baked art a
 own model reads, opening and swipe sounds held quiet beside play, and bring back the switch between levels (saving the
 playing try, letting go of a finger, parking cards) that #322 just removed; none of it can be judged without a Duo.
 It touches DUOMENU = B (the menu on the right): the tank stays left at stage 1's glass, and the right half is the
-level's own chrome, as D-layout = 3 first had it; s5-chrome = B (chrome round the tank) was "beside the menu" and
-lapses with it. Not yet seen: the `duo-open-*` shots (`scripts/shots.sh duo-`) need a Mac.
+level's own chrome, as D-layout = 3 first had it. Two calls change only if Jack accepts it: s5-chrome = B (chrome
+round the tank, "beside the menu"), and s5b-glass = A's per-list glasses (419 maelstrom, 415 Escapement, 394 Prism
+with letters), which become 424 for every level but endless. The PR waits for Jack, not CI. Review fixes: the
+trailing half is narrower than the half round the tank was (359.5 pt open, 350 like a book, against 443.5), so at the
+type cap the longest notes (plughole 01, 06, 16, maelstrom 01) take three lines, and the split's caption keeps room
+for three; the card hangs under the header and title rather than over the whole half, which the card test now also
+places like a book at accessibility5 (the play screen holds the cap's type, so it is the cap's card). Not yet seen:
+the `duo-open-*` shots (`scripts/shots.sh duo-`) and the tests need a Mac.
 
 Stage 2's loose ends: its fix for a touch held across a pose change (`touchStart`, `holding`) is checked by reading the
 code only, as no harness path drives an edge touch; a card taller than the tabletop's upright half (large Dynamic Type)
