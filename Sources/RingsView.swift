@@ -944,12 +944,13 @@ final class RingsView: UIView, UIScrollViewDelegate {
 
 /// One thing VoiceOver reads on the rings, with what activating or adjusting it does.
 private final class RingsSpoken: UIAccessibilityElement {
-    /// Nil for what only reads, the title.
-    var activate: (() -> Void)?
+    /// Nothing for what only reads, the title.
+    var activate: () -> Void = {}
     var step: ((Int) -> Void)?
 
+    /// Always true, the title's too: false would have VoiceOver tap the rings at the element's middle, and on a small
+    /// phone under accessibility type sizes the wordmark sits inside the daily's hit box, so it would open the daily.
     override func accessibilityActivate() -> Bool {
-        guard let activate else { return false }
         activate()
         return true
     }

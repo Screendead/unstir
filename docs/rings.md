@@ -211,7 +211,9 @@ as the old dock's do (`Marks.line`).
 ## Accessibility
 
 - **VoiceOver.** `RingsView` is a container of elements made only when VoiceOver asks (`speak`): the title, a header
-  with no action ("Unstir", or "Unstir, supporter" with the supporter mark, as the old menu's title said), the daily,
+  with no action ("Unstir", or "Unstir, supporter" with the supporter mark, as the old menu's title said; its
+  activation still reports handled, as an unhandled one has VoiceOver tap the wordmark, which on a small phone at
+  accessibility type sizes lies in the daily's hit box), the daily,
   the middle, each bead of the ring in front, endless's "New run", the covers and settings. The middle is adjustable: a
   swipe up or down brings the next ring or the one before at once and moves focus to its middle, which reads the
   ring's count and the level it plays. The chevrons are buttons, "Back: plughole" and "Next: vortex", which step the
