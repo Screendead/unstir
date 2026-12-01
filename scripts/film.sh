@@ -143,9 +143,6 @@ fi
 # The edge swipe back (UNSTIR_BACKSWIPE=run): a second in, a drawn fingertip slides plughole 05 off over the menu.
 film back-swipe 3 "fps=8,scale=180:-1,tile=8x3:padding=4" LEVEL=5 BACKSWIPE=run
 film tour 8 "fps=4,scale=200:-1,tile=9x4:padding=4" TOUR=1 OPEN=1
-# The tier strip: plughole swiped to whirlpool (open), swiped to vortex (locked, 20 ticks lit), then plughole tapped.
-par30=$(printf '0%.0s' {1..30})
-film tier-switch 11 "fps=6,scale=180:-1,tile=11x6:padding=4" TIERDEMO=1 BESTS=plughole:$par30,whirlpool:00001000000200000100
 # The twins' heartbeat, still: from 2.2 s in (the neural web lands about 2 s after launch), one beat at 20 frames a second.
 film heartbeat-maelstrom22-chainmail 3.5 "trim=start=2.2,setpts=PTS-STARTPTS,$tank,fps=20,scale=240:-1,tile=5x4:padding=4" TIER=maelstrom LEVEL=22
 film heartbeat-maelstrom18-neurons 3.5 "trim=start=2.2,setpts=PTS-STARTPTS,$tank,fps=20,scale=240:-1,tile=5x4:padding=4" TIER=maelstrom LEVEL=18
@@ -227,9 +224,6 @@ film prism-read-30-yellow 9 "$tank,fps=2,scale=200:-1,tile=9x2:padding=4" PACK=p
 film prism-01-solve 13 "$tank,fps=2,scale=200:-1,tile=9x3:padding=4" PACK=prism LEVEL=1 FINGER=1 MOVES=0:-4,1:+3,2:-3
 film prism-05-solve 24 "$tank,fps=1.5,scale=200:-1,tile=9x4:padding=4" PACK=prism LEVEL=5 OWNED=prism FINGER=1 \
   MOVES=0:+3,1:-2,0:-4,2:-5,3:-4,4:-3,2:+3
-# The pack dock on the menu, Lens's cover tapped, its card grown out of it and its clip played through, then back
-# (UNSTIR_SHELFDEMO, through the calls a finger makes).
-film shelf-card 15 "fps=2,scale=180:-1,tile=15x2:padding=4" SHELFDEMO=1 STORE=lens:unowned BESTS=plughole:000000000
 # Each card's clip (`Clip`), twice round its loop.
 clip=crop=1100:1180:110:610  # the card's clip and First Stir's time under it
 # A Debug build bakes Lens's halftone some 20 s the first time a size is asked for; one launch caches it for the films.

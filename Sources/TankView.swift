@@ -352,17 +352,8 @@ struct LevelView: View {
     /// The menu drawn under a back swipe, focused as leaving with whether the level is solved would; nil once the swipe
     /// has sprung back.
     let onPeek: (Bool?) -> Void
-    /// The window would put the menu beside a split play screen (Jack's call DUOMENU = B, round 16).
-    let besideMenu: Bool
-    /// A level picked in the menu beside play: this one leaves for it through `onSwitch`, its try saved as leaving saves it.
-    let switching: Level?
-    let onSwitch: (Level) -> Void
-    /// Where the menu goes beside play, the trailing half, in `RootView.space`.
-    let onMenu: (CGRect) -> Void
-    /// The level finished, its best saved: the menu beside it reads its rows afresh.
+    /// The level finished, its best saved: the menu reads its beads afresh.
     let onFinish: () -> Void
-    /// Beside the menu, whether a result or lost card covers it, as the half round the tank has no room for one.
-    let onCover: (Bool) -> Void
     /// The back swipe's touch, by its global start, and what it decided.
     @State private var swipeTouch: (start: CGPoint, call: BackSwipe)?
     /// The same decision as the tank's gesture saw it: once made it holds, though a swipe's later course may no longer
@@ -388,16 +379,10 @@ struct LevelView: View {
     /// level it already shows. `storesResume`: the game built here saves its try, as on any launch but the harness's.
     init(level: Level, harness: Harness?, resumed: Game? = nil, storesResume: Bool = false,
          onExit: @escaping (Bool) -> Void, onNext: @escaping (Level) -> Void, onLook: @escaping (Tier) -> Void,
-         onOffer: @escaping (Pack) -> Void, onPeek: @escaping (Bool?) -> Void = { _ in }, besideMenu: Bool = false,
-         switching: Level? = nil, onSwitch: @escaping (Level) -> Void = { _ in }, onMenu: @escaping (CGRect) -> Void = { _ in },
-         onFinish: @escaping () -> Void = {}, onCover: @escaping (Bool) -> Void = { _ in }) {
+         onOffer: @escaping (Pack) -> Void, onPeek: @escaping (Bool?) -> Void = { _ in },
+         onFinish: @escaping () -> Void = {}) {
         OpenProbe.mark("init")
-        self.besideMenu = besideMenu
-        self.switching = switching
-        self.onSwitch = onSwitch
-        self.onMenu = onMenu
         self.onFinish = onFinish
-        self.onCover = onCover
         let game = resumed ?? Game(level: level, tankTurned: harness?.tankTurned, swirled: harness?.swirled, bank: harness?.bank,
                                    storesProgress: harness?.harnessed != true, storesResume: storesResume)
         // A save with no line yet, a run's next tank, opens as any tank does.
@@ -521,9 +506,8 @@ struct LevelView: View {
         screen
             .dynamicTypeSize(...PlayLayout.typeCap)
             .statusBarHidden(clean)
-            // The Info.plist's dark style draws the status bar white, which paper would swallow; beside the menu the
-            // open Duo's clock sits over the menu's black (`menuGround`) until a card turns it to paper.
-            .preferredColorScheme(page.paper && (!beside || showResult) ? .light : nil)
+            // The Info.plist's dark style draws the status bar white, which paper would swallow.
+            .preferredColorScheme(page.paper ? .light : nil)
             .persistentSystemOverlays(clean ? .hidden : .automatic)
             // The level's edge, over the menu it slides off across: a hairline, as every line over the glass is.
             .overlay(alignment: .leading) {
@@ -547,13 +531,11 @@ struct LevelView: View {
             }
             .task {
                 if let heldSwipe {
-                    // After the first layout, which says whether the menu is beside the level, where nothing slides.
-                    if besideMenu { try? await Task.sleep(for: .milliseconds(200)) }
-                    if !beside { peek(); swiped = heldSwipe }
+                    peek(); swiped = heldSwipe
                 }
                 guard playsSwipe || exitsBySwipe, (try? await Task.sleep(for: .seconds(1))) != nil else { return }
-                if !beside { peek() }
-                if playsSwipe, !reduceMotion, !beside {
+                peek()
+                if playsSwipe, !reduceMotion {
                     swipeFinger = true
                     withAnimation(.easeInOut(duration: 0.5)) { swiped = 0.45 }
                     guard (try? await Task.sleep(for: .seconds(0.5))) != nil else { return }
@@ -593,12 +575,9 @@ struct LevelView: View {
             }
     }
 
-    /// The level slides off over the menu under a back swipe; not under Reduce Motion, nor beside the menu, which is in
-    /// sight already, so past the threshold the level leaves through the dip.
-    private var slides: Bool { !reduceMotion && !beside }
-
-    /// The menu is up beside this level: the window splits, as the open Duo held like a book does.
-    private var beside: Bool { besideMenu && pose?.kind == .split }
+    /// The level slides off over the menu under a back swipe; not under Reduce Motion, where past the threshold the level
+    /// leaves through the dip.
+    private var slides: Bool { !reduceMotion }
 
     /// The menu under the level reads the endless run's save as it is built, so the save is written first, as leaving
     /// writes it.
@@ -872,18 +851,6 @@ struct LevelView: View {
         return layout(width: layout(width: .infinity).chromePane.width)
     }
 
-    /// Beside the menu the trailing half is the menu's, black from the fold to the window's edge on Escapement's paper
-    /// too, until a result or lost card takes it over on the level's own ground.
-    @ViewBuilder private func menuGround(_ layout: PlayLayout, _ geo: GeometryProxy) -> some View {
-        if besideMenu, page.paper, let menu = layout.menuPane {
-            Color.black.padding(.leading, geo.safeAreaInsets.leading + PlayLayout.margin + (layout.tankPane.maxX + menu.minX) / 2)
-                .opacity(showResult ? 0 : 1)
-                .animation(.easeOut(duration: 0.4).delay(0.3), value: showResult)
-                .ignoresSafeArea()
-        }
-    }
-
-
     /// How the column gives a card its room, down to `foot`, the safe area's: nil during play, so the
     /// tank is never other than the layout's; in the split and the tabletop, whose cards have their own places; and
     /// until the card and the caption's place are measured.
@@ -928,11 +895,6 @@ struct LevelView: View {
                 swatches.modifier(PlayPart.chrome(read: 1))
                 Spacer(minLength: 12)
                 controls(layout).modifier(PlayPart.chrome(read: 0))
-                if besideMenu && layout.kind == .split {
-                    Color.clear.accessibilityHidden(true)
-                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(RootView.space)) } action: { onMenu($0) }
-                        .layoutValue(key: PlayPart.self, value: .menu)
-                }
             }
             // VoiceOver reads the parts in the column's order, header to controls, whatever the pose puts where: by
             // place alone the tabletop's tank, below the fold, would come last.
@@ -958,7 +920,6 @@ struct LevelView: View {
                                hand: hand))
             .padding(.horizontal, PlayLayout.margin)
             .coordinateSpace(.named(Self.column))
-            .background(alignment: .topLeading) { menuGround(layout, geo) }
         }
         .foregroundStyle(page.ink)
         .tint(page.ink)
@@ -1020,7 +981,6 @@ struct LevelView: View {
                 lifted = false
             }
         }
-        .onChange(of: beside && showResult, initial: true) { onCover($1) }
         // From the start too: a level opened on its card, as the harness solves one, has shown it.
         .onChange(of: showResult, initial: true) { if showResult { Carded.shown() } }
         .task(id: noteLit) {
@@ -1182,16 +1142,7 @@ struct LevelView: View {
             if shown == nil { badge = game.badge }
         }
         // A promoted purchase's card opens over the menu: the level leaves as its back does, so its quit and save go too.
-        // Beside the menu the card opens over the trailing half, and the level plays on under it.
-        .onChange(of: Store.shared.promoted) { if Store.shared.promoted != nil, !beside { leave() } }
-        // A level picked in the menu beside this one: leave for it as leaving for the menu leaves, a finger let go.
-        .onChange(of: switching) {
-            guard let next = switching else { return }
-            letGoOnResize()
-            Analytics.shared.left(game)
-            Resume.save(game)
-            onSwitch(next)
-        }
+        .onChange(of: Store.shared.promoted) { if Store.shared.promoted != nil { leave() } }
         .onDisappear {
             endPath(); endTwist()
             if knocks { Knock.rest() }
@@ -1464,12 +1415,9 @@ struct LevelView: View {
         onLook(tier)
     }
 
-    /// Beside the menu, the card opens over the trailing half and the level stays.
     private func offer(_ pack: Pack) {
-        if !beside {
-            Analytics.shared.left(game)
-            Resume.save(game)
-        }
+        Analytics.shared.left(game)
+        Resume.save(game)
         onOffer(pack)
     }
 

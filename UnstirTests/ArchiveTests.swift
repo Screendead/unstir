@@ -145,12 +145,7 @@ final class ArchiveTests: XCTestCase {
         XCTAssertEqual(Archive.Mark(nil, started: true), .tried)
         XCTAssertEqual(Archive.Mark(nil, started: false), .unplayed)
         XCTAssertEqual([Archive.Mark.clean, .par, .over(3), .tried, .unplayed].map(\.word), ["clean", "par", "+3", "tried", ""])
-        let day = try date(20261020)
-        let spoken = Spoken.archiveDay(day, level: Level.daily(day, archived: true), mark: .over(3))
-        XCTAssertTrue(spoken.label.contains("20"), spoken.label)
-        XCTAssertEqual(spoken.value, "3 over par")
-        XCTAssertEqual(Spoken.archiveRow(open: false, days: 30, atPar: 0).value, "locked, comes with any pack")
-        XCTAssertEqual(Spoken.archiveRow(open: true, days: 30, atPar: 4).value, "4 of 30 at par")
+        XCTAssertEqual(Archive.Mark.over(3).spoken, "3 over par")
     }
 
     /// An archive day's try survives a launch, as today's daily's does.

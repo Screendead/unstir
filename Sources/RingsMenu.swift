@@ -2,38 +2,8 @@
 
 import SwiftUI
 
-/// Whether the rings are the menu (docs/rings.md). They are, for every plain launch and in every build (Jack,
-/// 2026-12-01). Debug and PROBES builds keep a switch: a launch with UNSTIR_MENU=list stores the list as the menu and
-/// one with UNSTIR_MENU=rings the rings, so the phone's home screen keeps opening it. A harnessed launch without the
-/// variable stores the list, as the shots and films were drawn on it, and so does the test host.
-enum RingsFlag {
-    static let key = "menu.rings"
-
-    /// Leave a launch a plain one, as UNSTIR_UNLOCK does.
-    static let phone = ["UNSTIR_MENU", "UNSTIR_RINGSTOUR"]
-
-    static var on: Bool {
-        #if PROBES || DEBUG
-        UserDefaults.standard.object(forKey: key) as? Bool ?? true
-        #else
-        true
-        #endif
-    }
-
-    static func read(_ env: [String: String], harnessed: Bool) {
-        #if PROBES || DEBUG
-        if let menu = env["UNSTIR_MENU"] {
-            UserDefaults.standard.set(menu != "list", forKey: key)
-        } else if harnessed || env["XCTestConfigurationFilePath"] != nil {
-            UserDefaults.standard.set(false, forKey: key)
-        }
-        #endif
-    }
-}
-
 /// The rings as the root's menu: `RingsView` under what covers it, a pack's card, the settings sheet and the consent
-/// question, each the old menu's own. It takes what `MenuView` takes of the root, bar the archive, endless and the
-/// list beside play, which are step two's.
+/// question.
 struct RingsMenu: View {
     /// A closed tier a result card looked at, or the harness's.
     let start: Tier?

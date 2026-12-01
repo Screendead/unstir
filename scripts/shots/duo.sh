@@ -76,35 +76,9 @@ shot duo-tabletop-ladder-end-ax5 "Duo tabletop at the largest accessibility text
   "${table[@]}" SCREEN=result TIER=charybdis LEVEL=$(grep -c '"level\.C[0-9]*\.title"' Sources/Levels.swift) STACK=0:+3,1:-4 PAR=2 KEYS= OWNED=first-stir CLOCK=0 TYPESIZE=accessibility5
 # Stage 4: the menu wide. The list keeps the leading half, its dock under it as on a phone; a pack's card or the archive
 # opens in the trailing half beside it, not over it. A tall window, folded or not, keeps today's menu.
-hold=10 shot duo-open-menu "Duo open: the menu with plughole 01 to 09 at par, the list and its dock at a phone's width in the leading half, the trailing half empty until a card opens." \
-  "${duo[@]}" SCREEN=menu BESTS=plughole:$nine OWNED= CLOCK=1
-hold=10 shot duo-open-card "Duo open: Prism's card from the dock, in the trailing half beside the list, which stays live, the dock's covers still turning; its way out reads ✕ close, as the menu is in sight (d4-menuback = B)." \
-  "${duo[@]}" SCREEN=menu BESTS=plughole:$nine OWNED= CARD=prism CLOCK=1
-hold=10 shot duo-open-card-gate "Duo open: Lens 04 opened past the taste, its card beside the list, scrolled to buying under you've played the free three." \
-  "${duo[@]}" PACK=lens LEVEL=4 BESTS=plughole:$nine,lens:000 OWNED= CLOCK=1
-hold=10 shot duo-open-card-owned "Duo open: Lens owned, its card home beside the list: done 3/25 at par, play 04, the levels." \
-  "${duo[@]}" SCREEN=menu BESTS=plughole:$nine,lens:000 OWNED=lens CARD=lens CLOCK=1
-hold=10 shot duo-open-archive "Duo open: the archive's calendar beside the list, Lens owned." \
-  "${duo[@]}" SCREEN=menu TIER=whirlpool BESTS=plughole:$par30 DAILIES=4 OWNED=lens ARCHIVE=1 ARCHIVED=5:c,6:0,8:2,11:t
-hold=16 shot duo-open-card-over-archive "Duo open: the archive beside the list, Lens's card opened from the dock 4.5 s in and closed again (UNSTIR_SHELFDEMO): the trailing half empty, as the card closed the archive rather than lying over it." \
-  "${duo[@]}" SCREEN=menu TIER=whirlpool BESTS=plughole:$par30 DAILIES=4 OWNED=lens ARCHIVE=1 SHELFDEMO=1
-shot duo-open-mid-switch "Duo open: the menu mid-switch, whirlpool's list unstirring into place inside the leading half (UNSTIR_TIERSPIN)." \
-  "${duo[@]}" SCREEN=menu TIER=whirlpool BESTS=plughole:$par30 TIERSPIN=-2.5:0.33 OWNED= CLOCK=1
-hold=10 shot duo-folded-book-menu "Duo half open like a book: the list in the leading half and Escapement's card in the trailing half, each clear of the fold's band." \
-  "${duo[@]}" FOLD=466,0,19,669 SCREEN=menu BESTS=plughole:$nine OWNED= CARD=escapement CLOCK=1
 hold=10 shot duo-open-upright-menu "Duo open and turned upright (669 x 951 pt): today's menu, Prism's card over it, its way out ‹ menu as on a phone." \
   FRAME=669x951 INSETS=59,0,34,0 SCREEN=menu BESTS=plughole:$nine OWNED= CARD=prism CLOCK=1
-hold=10 shot duo-tabletop-menu "Duo tabletop: the title, strip and list in the upright half, ending 16 pt above the fold, and the dock at the foot of the half lying flat." \
-  "${table[@]}" SCREEN=menu BESTS=plughole:$nine OWNED= CLOCK=1
-hold=10 shot duo-folding-menu "Duo open with Prism's card beside the list, half folded a second in: the list and the card each drew back clear of the fold's band." \
-  "${duo[@]}" THEN=1 THENFOLD=466,0,19,669 SCREEN=menu BESTS=plughole:$nine OWNED= CARD=prism CLOCK=1
-hold=5 shot duo-opened-menu "Duo closed with Prism's card over the menu, opened a second in: the card moved beside the list, the list where it was." \
-  "${closed[@]}" THEN=1 THENFRAME=951x669 THENINSETS=24,0,21,84 SCREEN=menu BESTS=plughole:$nine OWNED= CARD=prism CLOCK=1
 # A card keeps its scroll through a change of pose (d4-pose = B): the same card, moved, not opened again.
-hold=5 shot duo-opened-card-scrolled "Duo closed with Prism's card over the menu scrolled to its specimens, opened a second in: the card beside the list, still on its specimens." \
-  "${closed[@]}" THEN=1 THENFRAME=951x669 THENINSETS=24,0,21,84 SCREEN=menu BESTS=plughole:$nine OWNED=prism CARD=prism CARDSCROLL=1 CLOCK=1
-hold=5 shot duo-closed-card-scrolled "Duo open with Prism's card beside the list scrolled to its specimens, closed a second in: the card over the menu, still on its specimens." \
-  "${duo[@]}" THEN=1 THENFRAME=466x678 THENINSETS=0,0,34,84 SCREEN=menu BESTS=plughole:$nine OWNED=prism CARD=prism CARDSCROLL=1 CLOCK=1
 hold=5 shot duo-opened "Duo closed (466 x 678 pt), opened a second in: the same game glided into the split, its five moves kept, the menu faded in beside it." \
   "${closed[@]}" THEN=1 THENFRAME=951x669 THENINSETS=24,0,21,84 "${played[@]}"
 hold=4 shot duo-opened-mid-drag "Duo closed with rod 1 held two steps round, opened 1.5 s in: the turn let go as a lift would (moves 1), nothing held, the menu beside." \
@@ -114,22 +88,6 @@ hold=5 shot duo-folded-to-tabletop "Duo upright, folded a second in: the tank gl
 # Stage 5: the menu beside play (Jack's calls D-layout = 3, DUOMENU = B and s5-chrome = B, round 16, and s5b-title = B).
 # Where play splits, the tank and its chrome round it keep the leading half and the menu, title and gear too, takes the
 # trailing half; the list glides between halves, and a result or lost card goes over the menu.
-hold=8 shot duo-beside-level "Duo open: plughole 11 five moves in beside the menu: header and title over the tank, note and controls under it at stage 1's glass, the menu in the trailing half under its title and gear, the list centred on 11, its hairline at full and playing in place of its rods and par, 10's frontier hairline above it, and the dock held still." \
-  "${duo[@]}" "${played[@]}" BESTS=plughole:$nine OWNED= CLOCK=1
-hold=8 shot duo-beside-opened-from-menu "Duo open: the menu, plughole 05 picked 1.5 s in (UNSTIR_PICK): the list glided to the trailing half with its title and gear, 05's tank and chrome in the leading half." \
-  "${duo[@]}" SCREEN=menu BESTS=plughole:$nine OWNED= CLOCK=1 PICK=L5
-hold=8 shot duo-beside-pick "Duo open: plughole 11 beside the menu, row 07 tapped 1.5 s in (UNSTIR_PICK): 11 left through its own way out, 07 in the tank, the list following it." \
-  "${duo[@]}" LEVEL=11 BESTS=plughole:$nine OWNED= CLOCK=1 PICK=L7
-hold=8 shot duo-beside-back "Duo open: plughole 11 beside the menu, left by its back a second in: the list back in the leading half under its title and gear, the trailing half empty." \
-  "${duo[@]}" LEVEL=11 BESTS=plughole:$nine OWNED= CLOCK=1 EXIT=left
-hold=8 shot duo-beside-result "Duo open: plughole 06 solved clean beside the menu: the result card headed by unstirred. over the menu in the trailing half, centred on the tank, the list gone under it." \
-  "${duo[@]}" SCREEN=clean LEVEL=6 BESTS=plughole:$nine OWNED= CLOCK=1
-hold=8 shot duo-beside-card "Duo open: plughole 11 beside the menu, Lens's card opened from the dock 4.5 s in (UNSTIR_SHELFDEMO) over the whole trailing half, its way out ‹ menu, the tank and its chrome playing on." \
-  "${duo[@]}" "${played[@]}" BESTS=plughole:$nine OWNED= SHELFDEMO=1 CLOCK=1
-hold=35 shot duo-beside-gate "Duo open: Lens 03 solved, Lens 04 picked past the taste: the gate's card over 03's result card in the trailing half on buying, its way out ✕ close (s5b-back = B), Lens 03 still in the tank." \
-  "${duo[@]}" PACK=lens LEVEL=3 SCREEN=clean BESTS=plughole:$nine,lens:00 OWNED= CLOCK=1 PICK=lens-4
-hold=10 shot duo-beside-archive "Duo open: whirlpool 11 beside the menu, the archive opened 1.5 s in as its row opens it (UNSTIR_PICK=archive), over the trailing half, Lens owned." \
-  "${duo[@]}" TIER=whirlpool LEVEL=11 BESTS=plughole:$par30 DAILIES=4 OWNED=lens PICK=archive CLOCK=1
 # Solved live, not through SCREEN=clean, which solves before the first layout: the slot shrinks under the card.
 hold=12 shot duo-beside-live-solve "Duo open: plughole 19 solved live at par (UNSTIR_MOVES), whirlpool's up a notch on the card over the menu." \
   "${duo[@]}" LEVEL=19 MOVES=4:-7,1:+7,0:+4,3:+5,2:-4 BESTS=plughole:000000000000000000-00000000000 OWNED= CLOCK=1
@@ -147,10 +105,6 @@ hold=9 shot duo-beside-pointer "Duo open: a fresh install's first screen, plugho
 hold=8 shot duo-beside-lesson "Duo open: maelstrom 01, the tank never turned: the rim lesson's arc between the title and the glass, 5 pt smaller for it." \
   "${duo[@]}" TIER=maelstrom LEVEL=1 CLOCK=3
 # A pack card over a result card, opened as the card's pointer opens one; the shelf tour closes it 7.2 s later.
-hold=12 shot duo-beside-over-result "Duo open: Lens 25 solved beside the menu, Lens's card opened 4.5 s in (UNSTIR_SHELFDEMO) over the result card, which covers the menu: its way out ✕ close (s5b-back = B)." \
-  "${duo[@]}" PACK=lens LEVEL=25 SCREEN=clean OWNED=first-stir,lens BESTS=plughole:$nine,lens:000000000000000000000000- SHELFDEMO=1 CLOCK=0
-hold=20 shot duo-beside-over-result-closed "Duo open: the same, the card closed again 7.2 s later by ✕ close: the result card back over the menu." \
-  "${duo[@]}" PACK=lens LEVEL=25 SCREEN=clean OWNED=first-stir,lens BESTS=plughole:$nine,lens:000000000000000000000000- SHELFDEMO=1 CLOCK=0
 hold=12 shot duo-beside-lens-long "Duo open: Lens 01's top lens held turned nine steps up beside the menu: all nine fit its track, which ends between the title and the rim, clear of both." \
   "${duo[@]}" PACK=lens LEVEL=1 LIVE=0:+9 TOUCH=0,-0.42 OWNED=lens
 hold=12 shot duo-beside-lens-wrong "Duo open: a lens on the four-rod glass's top right rod (Lens 01's panel) held fourteen steps up, the wrong way, beside the menu: capped at +9, where its track meets the title, clear of moves / par." \
@@ -159,11 +113,5 @@ hold=10 shot duo-beside-prism-letters "Duo open: Prism 01 read by its colour let
   "${duo[@]}" PACK=prism LEVEL=1 OWNED=prism LETTERS=1 CLOCK=1
 hold=6 shot duo-beside-opened "Duo closed with plughole 11 five moves in, opened a second in: the tank and its chrome glided into the leading half and the menu faded in beside them." \
   "${closed[@]}" THEN=1 THENFRAME=951x669 THENINSETS=24,0,21,84 "${played[@]}" BESTS=plughole:$nine OWNED= CLOCK=1
-hold=8 shot duo-beside-opened-card "Duo closed with Lens's card left under Lens 01 as its try free left it, opened a second in: the card put away, the list in sight beside the level; it comes back as the level leaves." \
-  "${closed[@]}" THEN=1 THENFRAME=951x669 THENINSETS=24,0,21,84 PACK=lens LEVEL=1 CARD=lens BESTS=plughole:$nine OWNED= CLOCK=1
 hold=6 shot duo-beside-closed "Duo open with plughole 11 beside the menu, closed a second in: today's column, the menu gone with the window's split." \
   "${duo[@]}" THEN=1 THENFRAME=466x678 THENINSETS=0,0,34,84 "${played[@]}" BESTS=plughole:$nine OWNED= CLOCK=1
-hold=6 shot duo-beside-folding "Duo open with plughole 11 beside the menu, half folded a second in: the tank, its chrome and the list drew back clear of the fold's band." \
-  "${duo[@]}" THEN=1 THENFOLD=466,0,19,669 "${played[@]}" BESTS=plughole:$nine OWNED= CLOCK=1
-hold=10 shot duo-tabletop-menu-card "Duo tabletop: Prism's card in the half lying flat over the dock, ✕ close, the list above the fold." \
-  "${table[@]}" SCREEN=menu BESTS=plughole:$nine OWNED= CARD=prism CLOCK=1

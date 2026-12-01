@@ -3,7 +3,8 @@
 The menu Jack picked on 2026-11-27, after dropping the side-on shelf: "no look just restart from the ground up.
 including the design", then of three new designs "i like the rings design so far", then of two looks "A, sun in the
 ring". Jack signed them off on 2026-12-01 ("Make the rings the menu"): they are the menu of every plain launch, in
-every build; the list (`MenuView`) is kept for the wide window beside play and for harnessed launches.
+every build. The list menu they replaced was taken out the same day (Jack: "all of that crap should be ripped out
+of the app").
 
 The mock-up is the source of truth for the look: `design/negative-space/world/rings-outrun.js` on the branch
 `design/menu-rings`, look `a` (`world/rings-sun/index.html`). Geometry, colours and type here are taken from it.
@@ -53,7 +54,7 @@ The mock-up is the source of truth for the look: `design/negative-space/world/ri
   second), a second drops the save and deals another, as the old menu's row does. With none saved, "new run" and the
   play mark deal one, its seed drawn as it plays, so the model stays the same between reads.
 - **The daily** is an evening star on an arc over the ring, "Daily · Fri 27 Nov" and "4 days running" set along the
-  arc either side. It shows once the old menu would show it (plughole 23 solved, `MenuView.lead`).
+  arc either side. It shows once the old menu would show it (plughole 23 solved, `MenuRules.lead`).
 - **The packs** are three covers on an arc under the ring, each with its name and its line ("new", "2/3 free",
   "owned ✓"), over "packs · first 3 levels of each free". They show once the old menu's dock would (plughole 09
   solved or a pack owned, `PackDock.shown`), after the store's first read has settled. A cover opens the pack's
@@ -146,7 +147,7 @@ at rest.
 - **RingsView.swift** the engine: `RingsPlan` (where everything stands, from the screen's size and insets: a
   screen smaller than the mock's 440 by 956 draws the ring, sun and orbits in and leaves words and beads their
   size), `RingsPose`, `RingsView`.
-- **RingsMenu.swift** `RingsFlag` and `RingsMenu`, the SwiftUI host: the view under a pack's card, the settings
+- **RingsMenu.swift** `RingsMenu`, the SwiftUI host: the view under a pack's card, the settings
   sheet and the consent question, each the old menu's own.
 - **RingsTour.swift** the tour and the poses.
 
@@ -154,10 +155,6 @@ at rest.
 
 All four are probes: a Debug build reads them, and a Release build only with `PROBES=YES`.
 
-- `UNSTIR_MENU=list` makes the list the menu and stores it (`menu.rings` false), so the phone's home screen keeps
-  opening it; `UNSTIR_MENU=rings` stores the rings again. Unset, the rings are the menu, but a harnessed launch
-  without the variable stores the list, as the shots and films were drawn on it, and so does the test host. It leaves
-  the launch a plain one, as `UNSTIR_UNLOCK` does. `scripts/run-ios.sh` passes it on.
 - `UNSTIR_RINGSTOUR=swipe|open|reopen|pick|speak|renew|rest` moves the menu with no finger, once a launch, three seconds after its art
   is in: `swipe` glides down through every ring and back by the scroll view's own animation; `open` taps the
   middle, so its level opens; `reopen` opens the middle's level, leaves it, opens it again, then the last tier's first level, three seconds in each
@@ -182,12 +179,12 @@ one plain launch, `rings-fresh`, silent too.
 A tour on the simulator, silent (`MUSIC=0` and `SOUNDS=0` make the launch a harnessed one, which is muted):
 
 ```
-SIMCTL_CHILD_UNSTIR_MUSIC=0 SIMCTL_CHILD_UNSTIR_SOUNDS=0 SIMCTL_CHILD_UNSTIR_MENU=rings \
+SIMCTL_CHILD_UNSTIR_MUSIC=0 SIMCTL_CHILD_UNSTIR_SOUNDS=0 \
   SIMCTL_CHILD_UNSTIR_RINGSTOUR=swipe xcrun simctl launch --terminate-running-process <sim> com.screendead.Unstir
 ```
 
 then `scripts/pull-log.sh --sim` and read the lines from "tour swipe" to the counts. On the phone,
-`UNSTIR_MENU=rings UNSTIR_RINGSTOUR=swipe scripts/run-ios.sh Release` with `PROBES=YES`.
+`UNSTIR_RINGSTOUR=swipe scripts/run-ios.sh Release` with `PROBES=YES`.
 
 ## Checked
 
@@ -228,6 +225,6 @@ as the old dock's do (`Marks.line`).
 
 ## Step two, what is left
 
-The list beside play on a wide window, where `RootView` keeps `MenuView`; the level
+The level
 growing out of its bead, which the mock's film shows and this step replaces with the root's fade; First Stir's cover,
 when it ships.

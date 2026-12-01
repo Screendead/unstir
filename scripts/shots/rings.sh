@@ -1,5 +1,5 @@
 # Copyright © 2026 Jack Lusher. All rights reserved.
-# The rings (docs/rings.md), the menu behind UNSTIR_MENU=rings. Sourced in order by scripts/shots.sh.
+# The rings (docs/rings.md), the menu. Sourced in order by scripts/shots.sh.
 ringsBests=plughole:000000010000000000100010000,whirlpool:00001000100100,escapement:0,prism:00
 shot rings-launch "The rings at rest on whirlpool, 14 of 27 solved (05, 09 and 12 over par), Lens owned: the sun in the ring with the tier, its count and level 15 dark on it, the daily's star over the ring four days running, three covers under it." \
   MENU=rings TIER=whirlpool BESTS=$ringsBests DAILIES=4 OWNED=lens

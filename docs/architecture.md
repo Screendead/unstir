@@ -1198,117 +1198,29 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   before the chrome runs past its pane. `PlayPart.Tagged`'s sort priorities set VoiceOver's order to header, title,
   tank, caption, swatches, controls in every pose (not yet heard; the tabletop's places alone would end with the
   tank). The play screen's text is fixed in size bar the cards' pack pointers, and at the largest type the fullest
-  cards fit each pane. The fold is read in one place (`PlayLayout.fold`, the harness's or the system's), for the menu
-  too. `MenuLayout.of` splits the menu wherever play splits, by play's own rule: the
-  list, its dock under it as on a phone, in the leading half (about 460 pt on the open Duo, a phone's width), and a
-  pack's card or the archive in the trailing half beside it rather than over it, coming in from the trailing edge,
-  neither modal to VoiceOver there, the list and dock staying live and the dock's covers turning (stage 4), and the
-  card's way out reads "✕ close" (VoiceOver "Close"), as the menu is in sight, unless it goes back to the bundle's
-  card (`PackCard.back`; Jack's call d4-menuback = B, round 16). It holds
-  one at a time: whichever opens last, from the list, the dock or `RootView`, closes the other, and unfolding with a
-  card over the archive keeps the card. With neither open the trailing half is empty. The tabletop's menu is the split
-  turned on its side (stage 5, where d4-table left it): the title, strip and list in the upright half, and the dock at
-  the foot of the half lying flat, where a card or the archive opens over it, each 16 pt clear of the fold
-  (`MenuLayout.dock`); the settings sheet rises no higher than the dock's top, scrolling past it
-  (`SettingsSheet.detents`; not shot, as the harness presents sheets at the simulator's size, and the policy's Safari
-  view and the mail sheet over it are the system's, full height); a level opened in the tabletop covers the menu as on
-  a phone, as only the split plays beside it (`MenuLayout.splits`). The column measures the layout with `onGeometryChange` on today's tree, so
-  every iPhone's menu is unchanged, and a change of pose keeps the list's place, and a card's or the archive's: either
-  is drawn in one place in the tree in every pose, over the menu or beside the list, so it is moved, not opened again
-  (Jack's call d4-pose = B, round 16).
-  Where play splits, a level opens beside the menu (stage 5; Jack's calls D-layout = 3, DUOMENU = B and s5-chrome = B,
-  round 16): the tank in the leading half with its chrome round it, the header and title above it and the caption,
-  swatches and controls below (`PlayStack.placeRound`), and the menu alone in the trailing half. The glass is as large
-  as that chrome leaves it (`PlayLayout.Chrome`, from the level's shape, whether Prism's swatches show and the
-  type size: fixed paddings round each part's line height (`TypeRole.line`), which
-  `testTheChromesRoomBesideTheMenuIsWhatItsPartsMeasure` holds against the parts as `PlayStack` lays a
-  level out and hands them to `chromeMeasured`, at the default type size, xxxLarge and past the cap; its text
-  follows Dynamic Type to `PlayLayout.typeCap`, so a change of Text Size resizes the glass as a change of pose does),
-  the spare room half
-  over the tank and half over the controls: at the default size 417 pt for every level of plughole, whirlpool and
-  vortex, the daily, Lens, and Prism read by colour (424 before the type scale's 17 pt body, when the glass was the
-  half's width; the 44 pt buttons kept it, taking 4 pt of the 8 under them); 8 pt less for maelstrom's rim lesson under the title, 5 less for Escapement's split-flap ticks and
-  two lines of serif, 46 less for Prism's swatches, a row of 44 pt buttons, under its colour letters, and endless's 342, so every level of one list takes one glass, but Prism's follows its swatches: colour
-  letters or Differentiate Without Colour turned on or off mid-level resizes it by 46 pt and lets go a drag, as a
-  change of pose does
-  (`testTheGlassShrinksBesideTheMenuOnlyWhereTheChromeNeedsIt`; every caption fits its two lines there,
-  `testEveryCaptionFitsTheChromesTwoLinesBesideTheMenu`). A result or lost card goes over the menu in the trailing
-  half, centred on the tank and headed by "unstirred." (`PlayLayout.words` is nil there): still hung from the caption
-  and moved there (`LevelView.card`), so a change of pose moves it rather than showing it again. The list fades out
-  under it with the card's reveal, out of touch and VoiceOver (`MenuView.covered`, from `LevelView.onCover` through
-  `RootView.covering`, keyed by the level), and a pack's card that one of its pointers opens lies over it. On
-  Escapement's paper the leading half is bone and the trailing half black from the fold (`LevelView.menuGround`) until
-  a card takes it over on the level's paper. `LevelView` adds a `PlayPart.menu` part, which `PlayStack` places over
-  the trailing half (`PlayLayout.menuPane`) and which reports its frame in `RootView.space`; `RootView` passes it to
-  `MenuView` as `slot`, and the list glides there from its own half, and back
-  as the level closes, in one 0.45 s move (none under Reduce Motion; a menu built beside play, on a launch into a level
-  or the phone opening, waits unseen for the slot and appears there). Beside play the menu is the menu as it stands
-  with no level open, title, gear, tier strip, list and dock, the title gliding with the list (Jack's call s5b-title =
-  B), drawn over the level
-  (`zIndex`) with only its own column black; the dock
-  holds still (`PackDock.paused`) and a tier switch cuts to the new list without the stir (`MenuView.go`), so nothing
-  of the menu takes GPU time from the tank. Back closes the level and the list returns to its half, the row left lit
-  once however often it is left (`MenuView.followPlaying`, on the level leaving, not on a change of focus). A row, an
-  archive day or a card's level picked beside play is decided before anything leaves
-  (`RootView.besidePick`): one that opens leaves the playing level through its own way out (`LevelView.switching`: a
-  finger let go, its quit sent and its try saved, as `leave` does), then opens in the tank; a gate's or a withheld
-  level leaves the playing level untouched, sending nothing, the gate's card over the trailing half (before the store
-  has read what the player owns, decided again once it has); the playing level's own row opens nothing and doesn't tap
-  (`MenuView.opens`, so endless's row never deals a run over the one playing; its new run does). A result card's next
-  and up a notch open in place without the switch (`RootView.proceed`), as on a phone, so a cleared tank sends no run's
-  quit. The list follows the playing level (`MenuView.playing`: its tier, switched to without the switch's sound; its
-  row centred, again once the list has glided to a new slot, as the phone folds; its hairline at full and
-  "playing" in place of its rods and par, as the frontier's hairline is lit too), and the menu, no longer built anew
-  on each return, reads its rows, run and dailies afresh on `RootView.revision`, bumped by every level opened, left or
-  finished. A pack's card or the archive opens over the whole trailing half, its ground running on to the fold, as a
-  phone's covers the menu (its way out "‹ menu", modal
-  to VoiceOver; "✕ close" over the playing level's result card, which covers the menu, `MenuView.closes`, Jack's call
-  s5b-back = B), the level playing on under it: from the dock, a result card's pointer, a gate or a promoted purchase.
-  A level opened from a card or the archive puts it away while it plays (`RootView.parked`) and brings it back as that
-  level leaves, if its way out names it (`RootView.returns`), as on a phone it waits under the level; one left under a
-  level in another pose is put away as the window becomes a split (the phone opened mid-level), before the menu is
-  drawn there, and waits under the level again if the phone closes. `RootView.slot` goes with the menu beside play, so
-  a later one waits for its level's own. The consent question waits for the level to close, as it would dim the tank. A back swipe beside the menu slides
-  nothing, as the menu is in sight: past the threshold the level leaves through the dip, as under Reduce Motion.
-  VoiceOver hears the level before the menu (`accessibilitySortPriority`; not yet heard on a device).
+  cards fit each pane. The fold is read in one place (`PlayLayout.fold`, the harness's or the system's). The menu
+  no longer sits beside play or splits with it: the list that did, with its cards and archive beside it, is gone
+  (Jack, 2026-12-01), so the menu is the rings at every size, and where play splits the trailing half holds only a
+  result or lost card.
 - **Archive.swift** holds the daily archive (to-do 47): `Archive.days`, the past dailies from 30 days (`backFill`)
   before daily #1 (`Share.firstDay`, or today while it is unset) to yesterday, local Gregorian days as the ids are, so
   today's daily stays on the menu. Any purchase opens it (`Store.bought`, a pack or the bundle owned), and the developer
-  unlock where it opens packs (`Archive.opens`). `ArchiveRow` sits under today's daily on the menu: until then a quiet
-  lock, "comes with any pack", which a tap shakes and answers as a closed row does, saying "unlocked by purchasing any
-  pack" for 2 s (Jack's words, R-arch-lock, round 15), never opening the shelf.
-  `ArchiveView` lies over the menu as a card does (beside the list in a wide window, `MenuLayout`, its way out reading "✕ close" there as the card's does, Jack's call archive-close = A, round 16), a month to a block on the player's week, each day's number over its
-  result in the menu's words (`Archive.Mark`: clean, par, +n, tried), a list of days at accessibility sizes. A day
+  unlock where it opens packs (`Archive.opens`). On the rings its days are the today ring's beads (`docs/rings.md`), each
+  result in the menu's words (`Archive.Mark`: clean, par, +n, tried). A day
+  opensA day
   opens `Level.daily(_:archived:)`, the day's own tank under its own id, whose back reads "‹ archive" and returns there
   (`RootView.archive`, `Level.focus(solved:)`), the day ringed once. It plays as any level: its best saves marked
   `archived`, again is no practice, and it has no share line or next daily's time; but a day that kept a best on its
   day keeps it, the archive replaying it as practice (`Game.counts`), so the archive never moves `Daily.run`.
   `Resume.known` holds its days, so a try left there survives a launch.
 - **Shelf.swift** holds the shelf (Jack's pick, round 3, S2: a dock of live covers) and the cards. `Offer` is a pack or
-  the bundle, with its card's words and colours. `PackDock` sits at the bottom of the menu, once plughole 09 is solved, a pack is owned or asked
-  for, or under the developer unlock (`PackDock.shown`, Jack's call C5, round 13), with a cover per offer on
-  `Offer.shelf`: in Release a pack only once it has levels past its taste and the bundle only once every pack it grants is there
-  (Jack, 2026-10-26, S1), and never a pack it doesn't sell, so today Lens, Escapement, Prism and the bundle; outside Release every cover (`PackTank`), each its clip's level (`Offer.covers`) on its own picture as the game
-  draws it (`LevelPicture`: the halftone, black until its bake lands, its lenses' cores drawn finer once their detail bakes, as the glass's are (`unstirLens`), Escapement 2's engraved plate, the fern; the bundle a wedge of
-  each of its packs', cut from the centre, `testEveryCoverStirsItsClipsLevel`), stirred and unstirred by `Unstirred` on
-  the stack its clip opens on (the level's deal, but for Lens's: below), an entry at a time (`Unstirred.shares`), its knobs drawn over it as the game draws them,
-  each turned by its rod's share of the stack and a clock's ratchet counting what it owes, so a cover shows how its pack
-  plays (Jack, round 16; the bundle's wedges each turned to hold its key knob, `PackTank.turn`; the promoted-purchase
-  images draw them too, Jack's call promo-knobs, round 16), on a 7 s loop, each out of step, held stirred under
-  Reduce Motion, at 30 Hz, paused where it stands under a card, the settings sheet or a level a back swipe slides off, while `Power` saves
-  (Low Power Mode, or a thermal state of serious or worse; `Power.heat`, the thermal state and the charger's, is logged
-  after the launch's device line and on each thermal change) and once no finger has landed for 20 s (`Power.idle`, from a
-  gesture recognizer on the window that fails at once, and from a drag on the list), each carrying on from the frame
-  it held (`PausingTimeline`), a glyph by its name for its state (`Purchase.mark`: a check owned, an hourglass waiting on Ask
-  to Buy, nothing else, a revocation being the card's to say). Under the name a line says "new", in the pack's glow,
-  once its pack fits the player's progress (`Pack.fits`: Lens and Prism once every plughole level has a best,
-  Escapement once maelstrom is open, First Stir never) until its card opens, and again when an update adds levels
-  since it last opened (`Marks`, stored as `shelf.fit.<pack>` and `shelf.levels.<pack>`, never by a harnessed launch),
-  owned or not; else, under an unowned pack once any free level is started or solved, "2/3 free", counting those with
-  a best (`Pack.tastePlayed`), kept at "3/3 free"; the bundle's never marks (Jack's call C6, round 13). An Ask to Buy
-  approval landing on its open card is said by the landing; otherwise the dock's header reads "Lens is yours"
-  ("Triptych I is yours" for the bundle) in its glow for 5 s in sight, waiting while anything covers the dock, and
-  VoiceOver hears it once (`Store.approved`, `Store.said`; Jack's call C21, round 13). `PackCard` grows out
+  the bundle, with its card's words and colours. The packs show on the rings once plughole 09 is solved, a pack is
+  owned or asked for, or under the developer unlock (`PackDock.shown`, Jack's call C5, round 13), each offer on
+  `Offer.shelf` (in Release a pack only once it has levels past its taste and the bundle only once every pack it grants
+  is there, Jack, 2026-10-26, S1); the list's dock of live covers is gone (Jack, 2026-12-01). `PackTank` still draws
+  a pack's stirred cover for the promoted-purchase images. A pack is marked "new" once it fits the player's progress
+  (`Marks`, stored as `shelf.fit.<pack>` and `shelf.levels.<pack>`, never by a harnessed launch). `PackCard` grows out
+  of its cover`PackCard` grows out
   of its cover: "PACK" or "BUNDLE" over the name, the pitch, the clip (`PackClip`), holds (`Pack.planned`) (the text pass
   cut the "for" and "free" rows and "PAID ADD-ON", as try free and the price say them; Jack, 2026-11-27), "More levels arrive in an update." while any of its levels aren't in, the
   purchase state, buy at the App Store's price, try free, the bundle beside an unowned pack it grants, and on the dock, only
@@ -1351,7 +1263,7 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   its focus to the pill, and the gate, once VoiceOver has settled on the screen, to the note (the pill without one). Text follows Dynamic Type (Type.swift's roles; the card scrolls and stacks its facts
   and buttons at accessibility sizes, and its clip is no taller than 0.36 of the screen, so buy is on the first screen
   of an iPhone SE; the dock stops at `xxxLarge` and shows a name large on a long press). VoiceOver
-  reads each cover's state or price and each button's price, hides the menu under a card (beside the list in a wide window it leaves the menu readable), and announces a change of
+  reads each cover's state or price and each button's price, hides the menu under a card, and announces a change of
   state. Reduce Motion holds the covers and clip still, stills the pending dot and fades the card in.
   **Clip.swift** draws each card's clip live, never a committed video (to-do 50): a `Clip` is one or more `Reel`s,
   each a real level played by a drawn fingertip at `UNSTIR_FINGER`'s pace, every move through `Array.commit` and, on a
@@ -1505,71 +1417,23 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   own, as `rawValue` is the stored one), and a translated name is cased for the locale (`localizedUppercase`). The
   version line is drawn verbatim and the editors' switch's words are do-not-translate keys (CAT7); a switch's name is
   a `LocalizedStringResource`, so its `settings:` log line keeps the English key.
-- **Menu.swift** holds `MenuView`. What it leads with follows plughole 23 (`MenuView.lead`, Jack's call C4,
-  round 13). The tank's rule, "Every stir in this tank has an exact inverse.", left the menu for the App Store page
-  (Jack's call D1 = A, round 13), and the "next: 07 · Sprinkle ›" line that took its place went too (Jack,
-  2026-11-11), so the first header, "today" or the tier's, stands 24 pt under the chips as drawn, with no gap kept
-  for it. The way on is the frontier's row: its hairline stays lit, VoiceOver says "next" on it (`Spoken.marked`),
-  and the list opens on it. The sandbox's row sits at the
-  list's end under its own header, "anything goes", so the list leads with 01 (Jack's call D2 = A, round 13). The sandbox is out of v1 (Jack's call snd2-sandbox, round 16: it needs
-  rethinking, so that a pack's mechanics join it once the pack is owned), as First Stir is: `Level.playsSandbox` is false
-  in Release, so there the lead has no sandbox (`Lead.sandbox` false), the menu no row or header, `Store.opens` refuses it and a
-  harnessed `UNSTIR_MODE=sandbox` opens the menu, while Debug and the harness outside Release keep it, its code, tests and
-  shots with it (`testTheSandboxIsOutOfV1`). The daily and endless rows show only once open, each marked new, in plain
-  white, until either is first opened (`Best.modesSeen`, `RootView.seesModes`). A row whose level is started
-  (`Best.started`) and has no best reads tried, three hollow marks, as a pack card's list does (Jack's call C3, round 13; endless
-  and the sandbox have none, and a daily left on its first visit stays tried all day, as practice saves no best); the daily's says "4 days running" (`Daily.run`) from two. The daily, the archive and endless stand under their own header, "today", the modes in one place over the tier's list (Jack's call DESIGN5 = A, the design pass's fifth change). The daily's and endless's rows are one line (`LevelRow.brief`): what a mode is its level's own note says, the detail left to VoiceOver, and at the trailing edge the daily keeps today's marks, as every row does, its run of days a line under its title in a detail's tone (`LevelRow.under`; Jack's call STREAK = B), led on a frost day by "frost day" (`MenuView.dailyLines`, the only daily that seizes knobs; Jack's pick when shipping frost days), which wraps at accessibility sizes rather than shrink, and endless shows its best, under its title where one line won't hold both (`ViewThatFits`). With a run saved, endless's row
-  continues it, "continue · tank 6 · brim 3 · best 9" in place of its detail, and "new run" on its title's line in
-  place of the best: a first tap arms it, "new run? tap again", for 2 s (`ResetArm`'s; under VoiceOver until focus
-  leaves, as reset), the second drops the run and starts another, and a touch that ends a stir does neither. Under the title, a strip holds every tier as a chip, 36 pt tall in a 44 pt target: the picked one stroked in its tier's sweep over its glow at 0.12, an open one in `line`, a locked one in `rule` with a lock after its dimmed name; the picked face moves to its chip as it is picked (`matchedGeometryEffect`), ahead of the list. The strip
-  keeps the picked chip in view itself, fading out at its edges; VoiceOver reads it as one adjustable element. Tapping a chip, or dragging the
-  list, the strip or the title sideways, stirs the list away round the middle of its visible part with the tank's own shader
-  (`Stirred`, one rod, a low plateau), then unstirs the next tier's into place; the title cuts to the new tier's sweep
-  at the swap. A drag is the switcher's only if its first 15 points run at least twice as far sideways as up or down
-  (`isSideways`); then the list stops scrolling, and a row lifted over doesn't open. While it turns, the list is drawn
-  again over the scroll view, cut to its visible part, and that copy is what stirs; the scroll view's own list
-  (`listed`) catches up only once the stir has settled, since rebuilding it stalls a frame. At the swap the scroll
-  view lands on the new tier's landing, its header while it is locked, or else its top: the copy reports where that
-  row lies in its list, a mark in the outgoing list moves there, and the scroll view scrolls to it once it is laid out, so the jump
-  happens under the stir's peak. Tapping the picked tier scrolls to its landing. A locked tier can be
-  looked at: its rows dimmed and closed, over the gate, a tick per level of the tier below, lit once solved, and under the
-  ticks the levels without a best as runs (`Tier.short`: "short: 21–30"), each a button opening its first,
-  which is always open. A closed row
-  still takes a tap: it shakes, sounds `seized` and says for two seconds what opens it ("solve 06 to open", or on a
-  locked tier "solve every plughole level to open"), which VoiceOver reads as its value. Once the player owns a pack (`Store.bought`) and until the settings' switch is off, the title carries the supporter mark (`SupporterMark`; Jack's call M6, round 14, the thank-you, as there is no tip jar): a hairline four-pointed glint after it in the tier's sweep, still, which VoiceOver reads as "Unstir, supporter", and the daily's share line puts the same glyph, ✦ (`Share.supporter`), after its name. The daily's title names its day in the locale's words ("Daily ·
-  Sun 1 Nov"; its id stays `daily-yyyymmdd`), and the menu deals it afresh on coming to the front and at midnight
-  (`NSCalendarDayChanged`), so a menu left up overnight opens the new day's. The first level without a best (`Tier.frontier`) keeps its
-  hairline lit. A hidden stir in
-  the background builds the shader's pipeline before the first switch. The pack dock (`PackDock`) is a bottom inset of
-  the list, and the card (`RootView`'s, bound in) lies over the whole menu, or beside the list in a wide window
-  (`MenuLayout`), or over the trailing half beside a playing level, as the archive does. The list opens centred, unanimated under
-  the dip, on `RootView.focus`: the row just left, or after a solve the one after it (`Level.focus(solved:)`, which
-  `LevelView`'s exit feeds), and on a launch the tier's landing (`Tier.landing`: the first level without a best, else
-  the first short of par, else the top). Landing on a row (`land(on:)`, on opening, at a swap and on a tap of the
-  picked tier) leaves the list at its top where the row's words are in sight from there, over the dock (`inSight`,
-  from `Seats`, where the list and each row lie as laid out), and centres any other: centring a row that stands a
-  little under the middle scrolled the list those few points and cut what leads it off under the chips, so what leads
-  the list is whole or well away. It reads the rows as they lie when it lands: on a cold launch the archive's row
-  says what it comes with only once the store has read, and a row that line then pushes under the dock stays there.
-  The daily, endless and the sandbox leave it at the top, though the sandbox's row is at the end. That row's hairline,
-  in the list's left margin, lights once and fades (not under Reduce Motion). The menu opens on the tier of a level
-  of a tier left, and a tier's level opening stores its tier (`Tier.store`, so only an open one), so "up a notch" then
-  back lands on the new tier, and so does a launch after the app dies in it. Back from a pack's level, the card over
-  the menu opens centred on its row the same way (`PackCard.focus`), but a gate's card opens on buying
-  (`arrived`), and `UNSTIR_CARDSCROLL` on the list: arrived first, then scrolled, then the row.
+- **Menu.swift** holds what the menu's rules and the levels' colours share: `MenuRules.lead`, what the menu leads with
+  (the daily and endless once plughole 23 has a best, Jack's call C4, round 13; the sandbox outside Release), and
+  `MenuRules.dailyLines`, a frost day's and a run of days' line under the daily; each level's and tier's colours and
+  landing (`Tier.landing`, `Level.focus(solved:)`); `Stirred`, the tank's twist as a view modifier; and `CameFrom`,
+  where a pack's card was opened from. The list menu it held, `MenuView`, its tier strip, rows and dock, is gone: the
+  rings are the menu (Jack, 2026-12-01).
 - **RingsModel.swift, RingsArt.swift, RingsView.swift, RingsMenu.swift, RingsTour.swift** are the rings, the menu's
-  new look (Jack, 2026-11-27: "A, sun in the ring"), the menu of every plain launch since Jack signed them off
-  (2026-12-01); `MenuView` stays the menu beside play on a wide window and of harnessed launches without
-  `UNSTIR_MENU=rings`, as the shots and films were drawn on it. `docs/rings.md` holds the design, the speed rule
+  new look (Jack, 2026-11-27: "A, sun in the ring"), the only menu since Jack signed them off and had the list
+  taken out (2026-12-01). `docs/rings.md` holds the design, the speed rule
   as built, the flags and what is left. In short: `RingsModel` reads what the menu shows once on the main actor, by the
-  old menu's rules (the daily, and the archive's ring above the tiers and endless's below, by `MenuView.lead`; the
+  old menu's rules (the daily, and the archive's ring above the tiers and endless's below, by `MenuRules.lead`; the
   archive's lock by `Archive.open`; endless's new run armed by `ResetArm`; the covers by `PackDock.shown` and `Offer.shelf`, only packs that
   ship, so never First Stir, and each cover's line by `Marks.line`, "new" first, as the dock's); `RingsArt` bakes every
   picture off the main thread into a `CGImage`, kept by a key of what decides its pixels; `RingsView` is a `UIView`
   of layers that hold those bitmaps and only move, scale and fade, with a hidden paging `UIScrollView` as the swipe,
   no display link and nothing running at rest (the `rest` tour counts zero main-thread work); `RingsMenu` is its
-  SwiftUI host, laying the old menu's pack card, settings sheet and consent question over it. `RootView` builds it in
-  place of `MenuView` when `RingsFlag.on`.
+  SwiftUI host, laying the old menu's pack card, settings sheet and consent question over it. `RootView` builds it as the menu.
 - **OpenWarm.swift** and **OpenProbe.swift**: a launch's first level open paid on the tap for the level screen's first
   SwiftUI build, its shaders' compile and the stored map's Metal pipeline. `OpenWarm.run`, once a process as the rings'
   launch art starts baking, draws the level screen once off screen with an `ImageRenderer` on an inert game (nothing
@@ -1827,7 +1691,7 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   levels on a pack's card while it has none, and `UNSTIR_CARDSCROLL=1` opens it scrolled to its list; `UNSTIR_BESTS`
   takes a pack's prefix as it takes a tier's, and `endless:9` the run's best. A pack level past
   the taste needs `UNSTIR_OWNED` too, or it opens the card. `UNSTIR_STOPLOOK=left` picks how an Escapement tank out of
-  ticks as its last clock stops looks. `UNSTIR_SHELFDEMO=1` opens Lens's card from the dock and closes it, `UNSTIR_LANDS=s`
+  ticks as its last clock stops looks. `UNSTIR_LANDS=s`
   buys the open card's product s seconds in (with the store's states set), `UNSTIR_PROMOTED=lens` (or `complete`)
   starts a promoted purchase of it a second in, `UNSTIR_PROMO=lens` shows that offer's promoted-purchase image alone,
   `UNSTIR_SUPPORTER=0` switches the supporter mark off for the launch, and
@@ -1847,17 +1711,14 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   does the harness's level store a best, a started flag or endless's best (`Game.storesProgress`): a solve registers
   its best for that launch only, as `UNSTIR_BESTS` does, so the menu it exits to sees it. So shot order never
   matters. For the menu, `UNSTIR_BESTS=plughole:0001,...` registers bests for that launch only (a digit per level, that
-  many over par, `c` clean; `-` for none), `UNSTIR_TIERSPIN=angle:fade` holds the list mid-stir and `UNSTIR_TIERDEMO` switches
-  tiers through the same calls a finger makes. `UNSTIR_EXIT=left` leaves the harness's level for the menu a second
+  many over par, `c` clean; `-` for none). `UNSTIR_EXIT=left` leaves the harness's level for the menu a second
   after it opens, through `RootView`'s own exit (`=solved` as its result card does after a solve; `=up` opens the next
   tier's first level, as "up a notch" does, then leaves that; `=swipe` leaves through the back swipe's commit).
   `UNSTIR_BACKSWIPE=0.4` holds the level that share of the way into a back swipe, the menu under it, and `=run` plays
-  the swipe a second in by a drawn fingertip. `UNSTIR_LOCKTAP=L8` holds that closed row as a tap
-  leaves it, saying what opens it. `UNSTIR_PICK=L12` picks that level (a tier's or a pack's, by id) a second and a half
-  in, as its row would, the harness's flags carried over (beside play, the playing level leaves for it), and
-  `UNSTIR_PICK=archive` opens the archive then, as its row does. `UNSTIR_TRIED=L14,lens-2` reads those levels as started, and `UNSTIR_DAILIES=n`
+  the swipe a second in by a drawn fingertip. `UNSTIR_PICK=L12` picks that level (a tier's or a pack's, by id) a second and a half
+  in, as its bead would, the harness's flags carried over. `UNSTIR_TRIED=L14,lens-2` reads those levels as started, and `UNSTIR_DAILIES=n`
   today's daily and the n-1 days before it as solved at par (so the modes' rows as seen), for that launch only.
-  `UNSTIR_ARCHIVE=1` opens the archive over the menu, `UNSTIR_ARCHIVED=1:c,3:0,6:2,9:t` gives the daily that many days
+  `UNSTIR_ARCHIVED=1:c,3:0,6:2,9:t` gives the daily that many days
   back a best from the archive (clean, that many over par) or a try, and `UNSTIR_MODE=archive UNSTIR_DAY=n` opens the
   daily n days back from the archive. `UNSTIR_ICON=n` shows app-icon candidate n alone. `UNSTIR_FRAME=951x669` lays the app out in a window of that size, shrunk to fit the simulator, with `UNSTIR_INSETS=top,leading,bottom,trailing` as its safe area: the iPhone Duo's inner display, which no simulator can be driven to headlessly (`HarnessWindow`; the system's bars are not drawn; `duo-*` shots). `UNSTIR_FOLD=x,y,w,h` (window points) folds it there, standing in for the system's division region, and draws the fold as a grey band. `UNSTIR_THEN=s` changes pose s seconds in, to `UNSTIR_THENFRAME`, `UNSTIR_THENINSETS` and `UNSTIR_THENFOLD` (each the first pose's unless given; `none` lies it flat), as opening, closing or folding the phone would; every pose is drawn at one scale. In a build with
   analytics, `UNSTIR_ANALYTICS=log` writes each analytics event to the flight recorder instead of sending it, as if the player had said yes, and stores no consent or tally; like

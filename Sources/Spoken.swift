@@ -14,15 +14,6 @@ enum Spoken {
         return String(localized: "\(layout.rods.count) rods", comment: "VoiceOver: a layout's rods")
     }
 
-    /// A menu row whose hairline is lit says why first: the level in the tank, or the frontier, which the list lands on.
-    static func marked(_ s: (label: String, value: String, hint: String), playing: Bool,
-                       frontier: Bool = false) -> (label: String, value: String, hint: String) {
-        let lead = playing ? String(localized: "playing", comment: "VoiceOver: the menu row of the level in the tank")
-            : frontier ? String(localized: "next", comment: "VoiceOver: the menu row of the tier's first level without a best")
-            : nil
-        return lead.map { (s.label, [$0, s.value].filter { !$0.isEmpty }.joined(separator: ", "), s.hint) } ?? s
-    }
-
     /// Where a level's back button goes: a pack's level returns to its card.
     static func back(_ level: Level) -> String {
         if let pack = level.pack { return String(localized: "Back to \(pack.name)",
@@ -32,75 +23,6 @@ enum Spoken {
             : String(localized: "Back to levels", comment: "VoiceOver: the back button, to the menu")
     }
 
-    /// The archive's row on the menu: shut until any purchase, then how much of it is at par.
-    static func archiveRow(open: Bool, days: Int, atPar: Int) -> (label: String, value: String, hint: String) {
-        (String(localized: "Daily archive", comment: "VoiceOver: the menu's archive row"),
-         open ? String(localized: "\(atPar) of \(days) at par",
-                       comment: "VoiceOver: the archive row's value. Days at par, of days")
-             : String(localized: "locked, comes with any pack",
-                      comment: "VoiceOver: the archive row, shut until a purchase"),
-         String(localized: "\(days) past dailies", comment: "VoiceOver: the archive row's hint"))
-    }
-
-    /// A day of the archive: its date in words, its result, and its shape.
-    static func archiveDay(_ date: Date, level: Level, mark: Archive.Mark) -> (label: String, value: String, hint: String) {
-        (date.formatted(.dateTime.weekday(.wide).day().month(.wide)), mark.spoken, shape(level))
-    }
-
-    /// A row's hint: its rods and par.
-    private static func shape(_ level: Level) -> String {
-        String(localized: "\(rods(level.layout)), par \(level.par)", comment: "VoiceOver: a level's rods, then its par")
-    }
-
-    /// A menu row: its name, its result or why it is shut, and its shape. `needs` is the level whose solve opens it, and
-    /// `gate` the tier below a closed tier, every level of which at par opens it. `started`: a move committed, no best
-    /// yet. `new`: the daily or endless, marked until either is opened.
-    static func row(_ level: Level, result: Best?, tanks: Int, detail: String?, enabled: Bool, needs: Level?, gate: Tier? = nil,
-                    started: Bool = false, new: Bool = false) -> (label: String, value: String, hint: String) {
-        let numbered = Int(level.label)
-        let label = numbered.map { String(localized: "Level \($0), \(level.title).",
-                                          comment: "VoiceOver: a menu row. Level number, then its title") }
-            ?? (level.id.hasPrefix("daily-") ? String(localized: "Today's daily",
-                                                      comment: "VoiceOver: the menu's daily row") : level.title)
-        let notPlayed = String(localized: "not played", comment: "VoiceOver: a menu row with no best")
-        let fresh = String(localized: "new", comment: "VoiceOver: the daily or endless row, until either is opened")
-        let value: String
-        if !enabled {
-            if let n = needs {
-                // A tier's own row names the level alone; a mode opens on a level of a tier.
-                let number = Int(n.label).map(String.init) ?? n.label
-                value = numbered != nil && n.tier == level.tier
-                    ? String(localized: "locked, solve level \(number) first",
-                             comment: "VoiceOver: a shut row. The level number that opens it")
-                    : String(localized: "locked, solve \(n.tier.name) level \(number) first",
-                             comment: "VoiceOver: a shut mode. The tier, then the level number, that opens it")
-            } else if let gate {
-                value = String(localized: "locked, solve every \(gate.name) level first",
-                               comment: "VoiceOver: a row of a shut tier. The tier below")
-            } else {
-                value = String(localized: "locked", comment: "VoiceOver: a shut menu row")
-            }
-        } else if level.run != nil {
-            // Started, for a run: one is saved, which the row continues.
-            if started {
-                value = tanks > 0 ? String(localized: "run in progress, best \(tanks) tanks",
-                                           comment: "VoiceOver: the endless row, a run saved. Its best")
-                    : String(localized: "run in progress", comment: "VoiceOver: the endless row, a run saved")
-            } else {
-                value = tanks > 0 ? String(localized: "best \(tanks) tanks",
-                                           comment: "VoiceOver: the endless row. The most tanks a run cleared")
-                    : new ? fresh : notPlayed
-            }
-        } else if let result {
-            value = Self.result(result)
-        } else {
-            value = level.sandbox ? "" : new ? fresh : started ? String(localized: "tried",
-                                                                        comment: "VoiceOver: a row started, with no best")
-                : notPlayed
-        }
-        let hint = detail.map { $0.replacingOccurrences(of: " \u{00B7} ", with: ", ") } ?? shape(level)
-        return (label, value, hint)
-    }
 }
 
 extension Spoken {

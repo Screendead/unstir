@@ -10,7 +10,7 @@ final class ResultMarksTests: XCTestCase {
         let level = Level.plughole[0]
         func row(_ best: Best?, started: Bool) -> (filled: Int?, spoken: String) {
             (ResultMarks.filled(Archive.Mark(best, started: started)),
-             Spoken.row(level, result: best, tanks: 0, detail: nil, enabled: true, needs: nil, started: started).value)
+             best.map(Spoken.result) ?? (started ? "tried" : "not played"))
         }
         let cases: [(Best?, Bool, Int?, String)] = [
             (Best(over: 0, seconds: 9, clean: true), true, 3, "clean"),
