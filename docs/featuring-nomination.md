@@ -3,7 +3,9 @@
 A brief for the App Store featuring nomination, item 58 of the plan. Part 1 covers how nominations work. Part 2 says
 what the game can truthfully claim. Part 3 is a prompt for a writing model. It holds everything that model needs, so it
 reads no files and opens no pages. Drafted 2026-11-23. Apple's pages were read that day, and the product facts were
-checked against `master` that day.
+checked against `master` that day. Refreshed 2026-12-01 against `master` and the launch plan (`HANDOFF.md`, "Launch:
+Arcade pitch, then the App Store"); the packs' level counts are still moving, so they stay brackets until the level
+work settles.
 
 ## 1. How nominations work
 
@@ -32,7 +34,9 @@ through as a summary, so its field details are not quoted.
   The help page states no character limits. The 1,000 is what the form itself shows.
 - **Timing.** The "Getting featured" page: "a minimum of two weeks notice… we recommend submitting a nomination up to
   three months in advance". The help page asks for at least three weeks. Go by the longer one: send it as soon as the
-  launch date is set, ideally three months ahead.
+  launch date is set, ideally three months ahead. The launch plan (Jack, 2026-11-30): an App Launch nomination for the
+  18-29 January 2027 window, submitted by Friday 18 December 2026 at the latest, earlier for the holidays; the Arcade
+  check on 15 January 2027 comes first.
 - **After sending.** The type and related apps are fixed once submitted; everything else can be edited and resubmitted.
   If the game is considered, Apple may email Admin, App Manager and Marketing users for promotional artwork. That
   artwork is separate from the store screenshots.
@@ -65,21 +69,26 @@ Checked against `master` on 2026-11-23.
   each stir left a ring of sheared picture. Turn the rods back in the right order and the picture snaps clean.
 - **The rule.** The last stir is on top: where two rings cross, the newer one runs unbroken across the older. Letting
   go of a knob where you started does nothing, so you can look before you commit.
-- **Free: four tiers of 27 levels, 108 levels in all.**
+- **Free: five tiers of 30 levels, 150 levels in all.**
   - Plughole: neon pictures, three to seven rods.
   - Whirlpool: live pictures that move as you play (glass, chainmail, coral, neurons, marbled ink).
   - Vortex: a swirl as wide as the glass, stirring through every other rod.
   - Maelstrom: seized knobs. You turn the whole tank to bring seams round to a working knob, and some levels need a
     plan.
+  - Charybdis: locks on polished stone. A locked knob turns only while its key points to the key's notch, and every
+    turn of a key stirs the picture too. The last free tier and the hardest.
 
   Each tier opens when every level of the one before it is solved.
 - **Every day.** One daily tank for everyone on the same date. About one day in seven is a frost day, when two knobs
   freeze. The daily is shared as three dots: solved, at par, clean. Endless mode has no undo, reset or par; a brim
   fills with every wasted stir and spills at eight.
 - **Three paid packs**, each with its own rule. The first three levels of each are free to play.
-  - Lens: 25 panels where some rods zoom instead of turning, read against a halftone dot screen.
-  - Escapement: 30 composed problems with clocks that tick a step after every move.
-  - Prism: 30 specimens drawn in red, green and blue light, where each rod stirs only some of the colours.
+  - Lens: [LENS COUNT] panels where some rods zoom instead of turning, read against a halftone dot screen.
+  - Escapement: [ESCAPEMENT COUNT] composed problems with clocks that tick a step after every move.
+  - Prism: [PRISM COUNT] specimens drawn in red, green and blue light, where each rod stirs only some of the colours.
+
+  The counts are still moving: `master` had 90 each on 2026-12-01, with more being added. Fill them from `master`
+  (each pack's card count, `Pack.counted`) when the nomination is sent.
 
   Triptych I bundles all three. Family Sharing is on. Any purchase also opens the archive of past dailies and adds a
   small supporter mark, which can be switched off.
@@ -91,7 +100,7 @@ Checked against `master` on 2026-11-23.
     you play.
   - All sound is synthesised from the game's own sources: a music bed, and a layer for each pack.
   - Haptics.
-  - 16 Game Center achievements.
+  - 17 Game Center achievements.
 - **Accessibility.**
   - VoiceOver speaks what the screen shows as glyphs, counts or colour.
   - Reduce Motion has its own still versions of every animation.
@@ -105,7 +114,7 @@ Checked against `master` on 2026-11-23.
 **Never claim:**
 - leaderboards (there are none)
 - any language but English
-- iPad, Mac or Vision Pro (iPhone only, iOS 17 and later)
+- iPad, Mac or Vision Pro (iPhone only, iOS 17 and later; iPad before or after launch is Jack's open call)
 - iCloud sync (off in v1)
 - analytics
 - First Stir (out of v1)
@@ -114,10 +123,11 @@ Checked against `master` on 2026-11-23.
 - press, awards, tester numbers or reviews
 
 **Only Jack can fill:**
-- the launch date
+- the launch date, inside 18-29 January 2027
 - whether the editors' TestFlight link and reel will be in the links
 - any line about himself beyond "made by one developer"
-- whether a pre-order is planned
+- whether a pre-order is planned (dropping it is an open call, 2026-11-30)
+- the packs' counts, once the level work settles
 
 ## 3. The prompt
 
@@ -137,13 +147,13 @@ THE GAME (all confirmed true)
 - Made by one developer: code, pictures, sound and puzzle design.
 - Mechanic: a picture sits in a glass tank of thick fluid. Rods under the glass have stirred it in turn, each stir leaving a ring of sheared picture. The player turns the rods back in the right order and the picture snaps clean.
 - The rule to read: the last stir is on top. Where two rings cross, the newer one runs unbroken across the older. Letting go of a knob where you started does nothing, so you can look before committing.
-- Free: 108 levels in four tiers of 27. Plughole (neon pictures, three to seven rods), Whirlpool (live pictures that move as you play: glass, chainmail, coral, neurons, marbled ink), Vortex (a swirl as wide as the glass that stirs through every other rod), Maelstrom (seized knobs: the player turns the whole tank to bring seams round to a working knob; some levels need a plan). Each tier opens when the one before it is solved.
+- Free: 150 levels in five tiers of 30. Plughole (neon pictures, three to seven rods), Whirlpool (live pictures that move as you play: glass, chainmail, coral, neurons, marbled ink), Vortex (a swirl as wide as the glass that stirs through every other rod), Maelstrom (seized knobs: the player turns the whole tank to bring seams round to a working knob; some levels need a plan), Charybdis (locks on polished stone: a locked knob turns only while its key points to its notch, and every turn of a key stirs the picture too; the hardest). Each tier opens when the one before it is solved.
 - Every level has a par, its fewest moves.
 - A daily tank, the same for everyone on the same date. About one day in seven is a frost day, when two knobs freeze. The result is shared as three dots: solved, at par, clean. Endless mode: no undo, reset or par; a brim fills with every wasted stir and spills at eight.
-- Three paid packs, each adding a new rule. The first three levels of each are free. Lens (25 panels): some rods zoom instead of turning, read against a halftone dot screen. Escapement (30 composed problems): clocks tick a step after every move. Prism (30 specimens): each picture is drawn in red, green and blue light, and each rod stirs only some colours. Triptych I bundles all three. Family Sharing is on.
+- Three paid packs, each adding a new rule. The first three levels of each are free. Lens ([LENS COUNT] panels): some rods zoom instead of turning, read against a halftone dot screen. Escapement ([ESCAPEMENT COUNT] composed problems): clocks tick a step after every move. Prism ([PRISM COUNT] specimens): each picture is drawn in red, green and blue light, and each rod stirs only some colours. Triptych I bundles all three. Family Sharing is on.
 - Monetisation: no ads, no timers, no energy, no account. Undos are never sold; a small bank refills each day you play. Reset is always free.
 - Privacy label: Data Not Collected. Progress stays on the phone.
-- Craft: the app ships no image files. Every picture is drawn by code, and the live pictures are Metal shaders that move as you play. All sound and music is synthesised from the game's own sources. Haptics. 16 Game Center achievements.
+- Craft: the app ships no image files. Every picture is drawn by code, and the live pictures are Metal shaders that move as you play. All sound and music is synthesised from the game's own sources. Haptics. 17 Game Center achievements.
 - Accessibility: VoiceOver labels everything shown as a glyph, count or colour. Reduce Motion has still versions of every animation. Text follows Dynamic Type, and the tank shrinks to make room rather than the text. Colour letters follow Differentiate Without Colour.
 - iPhone only, iOS 17 and later. English only.
 
@@ -152,7 +162,7 @@ Leaderboards, other languages, iPad, Mac, Vision Pro, iCloud sync, a story mode,
 
 WHAT TO WRITE
 1. Open with one sentence that makes an editor see the mechanic: a stirred picture and rods turned back in order. Make it concrete enough to picture, not abstract.
-2. Then what makes it worth featuring, in this order of weight: the new mechanic and its one readable rule; the depth (four free tiers that each add something, then three packs that each add a rule); the craft (pictures drawn live in Metal, synthesised sound, made by one person); fairness (no ads, undos never sold, Data Not Collected); accessibility in one short clause.
+2. Then what makes it worth featuring, in this order of weight: the new mechanic and its one readable rule; the depth (five free tiers that each add something, then three packs that each add a rule); the craft (pictures drawn live in Metal, synthesised sound, made by one person); fairness (no ads, undos never sold, Data Not Collected); accessibility in one short clause.
 3. Leave out anything that does not fit. Depth of one strong point beats a list of everything.
 
 STYLE
