@@ -118,13 +118,19 @@ def fetch_pages(get, url):
     return pages
 
 
+def tester_id(data):
+    """The tester a data point is for: App Store Connect names it as a resource identifier, {"type": "betaTesters",
+    "id": ...}, as JSON:API's relationships do; a bare id is taken as it is."""
+    return data.get("id") if isinstance(data, dict) else data
+
+
 def rows_from(pages, poll_date, polled_at, period):
     """One row per tester: the window's sessions, crashes and feedback summed over its data points, and how many
     points there were (one for the whole window, or one per day: the window columns read the same either way)."""
     testers = {}
     for page in pages:
         for item in page.get("data", []):
-            tester = item.get("dimensions", {}).get("betaTesters", {}).get("data")
+            tester = tester_id(item.get("dimensions", {}).get("betaTesters", {}).get("data"))
             if not tester:
                 continue
             row = testers.setdefault(tester, {"poll_date": poll_date, "polled_at": polled_at, "tester": tester,
