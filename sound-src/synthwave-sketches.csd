@@ -1699,6 +1699,96 @@ instr swipeWarmFoldDown
   turnoff
 endin
 
+; The rings' other sounds, on the warm swipes' patch and desk so they sit with them and the bed: E minor, under 3.5 kHz,
+; every voice released into the hall, nothing above B4. Two takes each of the tap on a bead, a level opening and a
+; locked bead.
+opcode RingPatch, 0, 0
+  SwipePatch4
+  giFxLP = 3500
+  giPlkCut = 1100
+  giPlkDec = 0.22
+  giPlkRel = 0.35
+  giPadAtk = 0.1
+  giPadRel = 0.6
+  giPadCut = 1300
+  giPadPump = 0
+  giTineRel = 0.7
+endop
+; Tap A: the swipe's landing in small, a soft pluck on B3 with the tine's E4 a breath after.
+instr ringTapA
+  RingPatch
+  giPlkCut = 900
+  schedule "pluck4", 0.02, 0.2, 59, 0.32, 0.5
+  schedule "tine4", 0.035, 0.3, 64, 0.14
+  turnoff
+endin
+; Tap B: a low pluck dyad, B3 over G3, no tine.
+instr ringTapB
+  RingPatch
+  giPlkCut = 900
+  schedule "pluck4", 0.02, 0.2, 55, 0.3, 0.45
+  schedule "pluck4", 0.02, 0.2, 59, 0.26, 0.55
+  turnoff
+endin
+; Open A: the rising swipe's last steps, quicker, onto an E minor pad and the tine's E4 then B4, the tom on E2 under.
+instr ringOpenA
+  RingPatch
+  ichord[] fillarray 52, 59, 64, 67
+  ii = 0
+  while ii < 4 do
+    schedule "pad4", 0.02, 0.7, ichord[ii], 0.1
+    ii += 1
+  od
+  irun[] fillarray 52, 55, 59, 64
+  ii = 0
+  while ii < 4 do
+    schedule "pluck4", 0.02 + ii * 0.05, 0.22, irun[ii], 0.26 + 0.03 * ii, 0.5
+    ii += 1
+  od
+  schedule "tom", 0.2, 0.4, 0.1, 82.4, 0.1
+  schedule "tine4", 0.2, 0.5, 64, 0.26
+  schedule "tine4", 0.26, 0.6, 71, 0.28
+  turnoff
+endin
+; Open B: no run; an E minor add-nine pad swelling under the tine's E4, G4, B4 rolled, on a soft kick that leaves the
+; bed's pump alone.
+instr ringOpenB
+  RingPatch
+  giPadAtk = 0.18
+  ichord[] fillarray 52, 59, 66, 67
+  ii = 0
+  while ii < 4 do
+    schedule "pad4", 0.02, 0.9, ichord[ii], 0.1
+    ii += 1
+  od
+  schedule "kick4", 0.02, 0.3, 0.35, -1
+  itine[] fillarray 64, 67, 71
+  ii = 0
+  while ii < 3 do
+    schedule "tine4", 0.04 + ii * 0.07, 0.5, itine[ii], 0.22 + 0.03 * ii
+    ii += 1
+  od
+  turnoff
+endin
+; Locked A: a knock, B3 twice through a nearly shut filter, the second softer; any lower and a phone's speaker loses it.
+instr ringLockedA
+  RingPatch
+  giPlkCut = 650
+  giPlkRes = 0.2
+  schedule "pluck4", 0.02, 0.12, 59, 0.42, 0.5
+  schedule "pluck4", 0.13, 0.12, 59, 0.3, 0.5
+  turnoff
+endin
+; Locked B: a falling step, G3 to F#3, muted, as a sigh.
+instr ringLockedB
+  RingPatch
+  giPlkCut = 700
+  giPlkRes = 0.2
+  schedule "pluck4", 0.02, 0.14, 55, 0.38, 0.5
+  schedule "pluck4", 0.15, 0.2, 54, 0.32, 0.5
+  turnoff
+endin
+
 ; ------------------------------------------------------------------ the desk
 ; Defined last, so it reads every voice's output on the same cycle. The chorus turns a whole number of times a loop.
 instr master
