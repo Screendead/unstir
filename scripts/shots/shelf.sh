@@ -32,6 +32,8 @@ shot card-prism-levels "Prism's card, owned, scrolled to its specimens under the
 shot card-complete "Triptych's card, unowned: save \$2.98 on the packs you don't have." CARD=complete STORE=lens:unowned CLOCK=5.4
 shot card-complete-saves-nothing "UNSTIR_CARD=complete with Lens and First Stir owned: Triptych saves nothing on the two left, so no card opens, as none does going back to it, and the dock has no Triptych cover." \
   CARD=complete OWNED=lens,first-stir CLOCK=5.4
+shot card-everypack "The every-pack pass's card, unowned: every pack we release, its clip cutting between the packs out now." CARD=everypack STORE=lens:unowned CLOCK=5.4
+shot card-lens-pass "Lens's card, unowned: the pass's line, every pack we release, above Triptych's." CARD=lens STORE=lens:unowned CLOCK=5.4
 # Each card's clip (`Clip`) held on the frame Reduce Motion holds, and a few frames either side of it.
 shot clip-first-stir-still "First Stir's clip on its still: level 1 with two vignettes played, its time 11:57 pm." \
   CARD=first-stir STORE=lens:unowned CLOCK=4.2
