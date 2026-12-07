@@ -1105,10 +1105,10 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   default size, as the title's 18 pt gap holds no more; and the menu hands its type size
   to the settings sheet, which otherwise takes the system's, so the harness's `UNSTIR_TYPESIZE` reaches it too.
   `TypeRole.line` gives a role's line height as `Text` lays it out (a text style's font, whose leading grows faster than
-  its size), which `PlayLayout.Chrome` and the caption's room use: two lines, but three in the split
-  (`PlayLayout.captionLines`), whose chrome half, 359.5 pt on the open Duo and 350 folded like a book, holds about 28
-  characters a line at the type cap, where plughole 01's note and three others wrap to a third; the half is tall, so
-  the line costs nothing there (`testEveryCaptionFitsItsLinesInTheSplitsChromeHalf`). The game's own text stays fixed (`Font.game`):
+  its size), which `PlayLayout.Chrome` and the caption's room (`LevelView.captionLines`) use: two lines in every pose.
+  The split's chrome half, 359.5 pt on the open Duo and 350 folded like a book, holds about 27 mono characters a line
+  at the type cap, so every note is kept to two lines there: Jack's call (2026-12-07) shortened the notes that wrapped
+  to a third rather than keep three lines' room (`testEveryCaptionFitsTwoLinesInTheSplitsChromeHalf`). The game's own text stays fixed (`Font.game`):
   a knob's letters, a turn's count, "spilled.", First Stir's film lines, with Escapement's flip counters
   and serif stamp and badge. "unstirred." follows the type as the stamp role (`TypeRole.stamp`, title2's 22 pt
   semibold mono; Jack's call STAMP = A), up to the play screen's cap, where it sets at about 28 pt and still ends above

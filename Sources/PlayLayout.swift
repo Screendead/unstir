@@ -150,13 +150,6 @@ struct PlayLayout: Equatable {
         }
     }
 
-    /// The lines the caption keeps room for: two, as the column's `reserve` and `Chrome` count them, but three in the
-    /// split, whose chrome half (359.5 pt on the open Duo, 350 folded like a book) holds about 28 characters a line at
-    /// the type cap, where the longest notes (plughole 01's, 65 characters) take three. The split's pane is tall and
-    /// gives the line freely, and a caption that keeps three lines' room keeps the stack still as a notice replaces the
-    /// note.
-    var captionLines: Int { kind == .split ? 3 : 2 }
-
     /// The height "unstirred." takes, 22 pt mono, give or take its line's leading.
     static let wordsHeight: CGFloat = 28
 

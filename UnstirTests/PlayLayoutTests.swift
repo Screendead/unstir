@@ -217,19 +217,17 @@ final class PlayLayoutTests: XCTestCase {
         }
     }
 
-    @MainActor func testEveryCaptionFitsItsLinesInTheSplitsChromeHalf() {
-        // The note, or what stands in for it, fits the room the caption keeps in the open Duo's trailing half, open or
-        // folded like a book (the narrower, 350 pt): two lines at the default size, and at the type cap the three the
-        // split keeps, where about 28 characters a line wraps the longest notes (plughole 01's) to a third.
+    @MainActor func testEveryCaptionFitsTwoLinesInTheSplitsChromeHalf() {
+        // The note, or what stands in for it, fits the two lines the caption keeps in the open Duo's trailing half, open
+        // or folded like a book (the narrower, 350 pt), at the default size and at the type cap, where about 27
+        // characters a line once wrapped the longest notes to a third (Jack, 2026-12-07: shortened instead).
         XCTAssertEqual(TypeRole.label.points(at: .large), 15, "the label role")
-        XCTAssertEqual(layout(window: se.window, insets: se.insets).captionLines, 2, "the column's two, as its reserve counts")
         for fold in [nil, book] as [CGRect?] {
             let l = layout(window: open.window, insets: open.insets, fold: fold)
             XCTAssertEqual(l.kind, .split)
-            XCTAssertEqual(l.captionLines, 3)
             XCTAssertEqual(l.chromePane.width, fold == nil ? 359.5 : 350, accuracy: 0.001)
             captions(fit: l.chromePane.width, type: .large, lines: 2)
-            captions(fit: l.chromePane.width, type: PlayLayout.typeCap, lines: l.captionLines)
+            captions(fit: l.chromePane.width, type: PlayLayout.typeCap, lines: 2)
         }
     }
 
