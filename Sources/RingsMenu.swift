@@ -22,6 +22,8 @@ struct RingsMenu: View {
     let onPick: (Level) -> Void
 
     @State private var today = Date.now
+    /// The settings' supporter mark switch, mirrored here as the sheet moves it, so the title gains or drops the mark
+    /// behind the sheet.
     @State private var supporter = Settings.supporter
     @State private var window: CGFloat = 800
     @State private var cameFrom: CameFrom?
@@ -56,7 +58,8 @@ struct RingsMenu: View {
         let analytics = Analytics.shared
         let asking = analytics.asks && analytics.consent == .undecided
         RingsHost(state: RingsView.State(revision: revision &+ (Sync.built ? Sync.revision.count : 0), day: day ?? today, store: stored,
-                                         endless: endless, type: UIContentSizeCategory(typeSize)),
+                                         endless: endless, type: UIContentSizeCategory(typeSize),
+                                         supporter: Settings.supporterShown(bought: Store.shared.bought, on: supporter)),
                   opening: opening, onPick: onPick, onOffer: { show($0) }, onSettings: { settings = true })
             .ignoresSafeArea()
             .allowsHitTesting(card == nil && !asking)

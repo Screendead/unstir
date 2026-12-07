@@ -106,6 +106,8 @@ final class RingsView: UIView, UIScrollViewDelegate {
         var endless: Resume?
         /// The type size the menu is shown at.
         var type: UIContentSizeCategory = .large
+        /// The supporter mark after the title (`Settings.supporterShown`).
+        var supporter = false
     }
 
     enum Hit: Equatable {
@@ -160,6 +162,10 @@ final class RingsView: UIView, UIScrollViewDelegate {
     private var ground: [(RingsGround, CALayer)] = []
     private var baking: Task<Void, Never>?
     private var picking: Task<Void, Never>?
+    /// The supporter mark's bake, when only the title changed.
+    private var marking: Task<Void, Never>?
+    /// The title's layer carries the supporter mark.
+    private var marked = false
     private var inset: CGFloat = -1
     /// The ring a launch opens on, until the first build finds its index.
     private let opening: RingsHue
@@ -246,7 +252,11 @@ final class RingsView: UIView, UIScrollViewDelegate {
         Log.write("rings model read \(Int(Date.now.timeIntervalSince(began) * 1000)) ms")
         #endif
         let plan = RingsPlan(size: bounds.size, top: inset, bottom: window?.safeAreaInsets.bottom ?? safeAreaInsets.bottom, type: state.type)
-        guard model != self.model || plan != self.plan else { return }
+        guard model != self.model || plan != self.plan else {
+            // The supporter switch flipped behind the settings sheet: the title alone changes.
+            if state.supporter != marked { mark() }
+            return
+        }
         RingsCount.builds += 1
         // The ring in front stays in front when rings come or go (the daily's and endless's opening).
         let ahead = self.model.flatMap { $0.rings.indices.contains(at) ? $0.rings[at].hue : nil } ?? opening
@@ -256,6 +266,8 @@ final class RingsView: UIView, UIScrollViewDelegate {
         spoken = nil
         picked = nil
         picking?.cancel()
+        marking?.cancel()
+        marked = state.supporter
         let was = rings.isEmpty ? -1 : rings.count
         seats = []
         ground = []
@@ -363,7 +375,7 @@ final class RingsView: UIView, UIScrollViewDelegate {
             return made
         }
 
-        seat(.wordmark, plan.wordmark, in: chrome)
+        seat(.wordmark(supporter: marked), plan.wordmark, in: chrome)
         if let daily = model.daily {
             seat(.daily, plan.daily, in: chrome)
             if plan.large {
@@ -442,6 +454,25 @@ final class RingsView: UIView, UIScrollViewDelegate {
         let layer = RingsLayer()
         parent.addSublayer(layer)
         seats.append(Seat(piece: piece, layer: layer, at: at, size: size, turn: turn))
+    }
+
+    /// The supporter mark gained or dropped: the title's layer takes its other bitmap, baked if it must be, and
+    /// nothing else is built again, so the ring in front and its picked bead stay as they are.
+    private func mark() {
+        marked = state.supporter
+        spoken = nil
+        guard let i = seats.firstIndex(where: { if case .wordmark = $0.piece { true } else { false } }) else { return }
+        let old = seats[i], piece = RingsPiece.wordmark(supporter: marked), layer = old.layer, at = old.at
+        seats[i] = Seat(piece: piece, layer: layer, at: at, size: old.size, turn: old.turn, shrink: old.shrink)
+        marking?.cancel()
+        if let bitmap = RingsArt.shared.have([piece])[piece] { return fill(layer, bitmap, at: at) }
+        let scale = window?.screen.scale ?? traitCollection.displayScale
+        marking = Task { [weak self] in
+            let art = await RingsArt.shared.bake([piece], scale: scale)
+            // Onto whichever layer asks for this piece now: a build since may have laid out its own.
+            guard !Task.isCancelled, let self, let seat = self.seats.first(where: { $0.piece == piece }) else { return }
+            self.fill(seat.layer, art[piece], at: seat.at)
+        }
     }
 
     /// The bake is in: every layer takes its bitmap in one commit, and the scene shows.
@@ -813,8 +844,9 @@ final class RingsView: UIView, UIScrollViewDelegate {
         set {}
     }
 
-    /// The daily, the middle (adjustable: a swipe up or down brings the next ring or the one before), each bead of the
-    /// ring in front, the covers and settings. Under VoiceOver a bead opens at once: naming it first is for the eye.
+    /// The title, the daily, the middle (adjustable: a swipe up or down brings the next ring or the one before), each
+    /// bead of the ring in front, the covers and settings. Under VoiceOver a bead opens at once: naming it first is for
+    /// the eye.
     private func speak() -> (elements: [Any], middle: RingsSpoken?) {
         guard let model, let plan, model.rings.indices.contains(at) else { return ([], nil) }
         let ring = model.rings[at]
@@ -832,6 +864,13 @@ final class RingsView: UIView, UIScrollViewDelegate {
             out.append(made)
             return made
         }
+        // The title, a header with nothing to do, as the old menu's was: with the mark, it says so.
+        let title = RingsSpoken(accessibilityContainer: self)
+        title.accessibilityLabel = marked ? String(localized: "Unstir, supporter", comment: "VoiceOver: the menu's title, with the supporter mark")
+            : "Unstir" // loc: verbatim the game's name
+        title.accessibilityTraits = .header
+        title.accessibilityFrameInContainerSpace = around(plan.wordmark, 200, 44)
+        out.append(title)
         if let daily = model.daily {
             element(daily.title, daily.under, around(plan.daily, 320, 64)) { [weak self] in self?.act(.daily) }
         }
@@ -905,9 +944,12 @@ final class RingsView: UIView, UIScrollViewDelegate {
 
 /// One thing VoiceOver reads on the rings, with what activating or adjusting it does.
 private final class RingsSpoken: UIAccessibilityElement {
+    /// Nothing for what only reads, the title.
     var activate: () -> Void = {}
     var step: ((Int) -> Void)?
 
+    /// Always true, the title's too: false would have VoiceOver tap the rings at the element's middle, and on a small
+    /// phone under accessibility type sizes the wordmark sits inside the daily's hit box, so it would open the daily.
     override func accessibilityActivate() -> Bool {
         activate()
         return true

@@ -134,7 +134,8 @@ enum RingsPiece: Hashable, Sendable {
     case daily
     case cover(Pack)
     case settings
-    case wordmark
+    /// The title, with the supporter mark after it once a pack is owned and the switch is on (Jack's call M6).
+    case wordmark(supporter: Bool)
     /// The middle's play mark.
     case play
     /// The step to the ring over (`up`) or under this one, in that ring's colour.
@@ -261,7 +262,7 @@ enum RingsPaint {
         case .daily: daily(scale: scale)
         case let .cover(pack): cover(pack, scale: scale)
         case .settings: settings(scale: scale)
-        case .wordmark: wordmark(scale: scale)
+        case let .wordmark(supporter): wordmark(supporter: supporter, scale: scale)
         case .play: play(scale: scale)
         case let .chevron(hue, up): chevron(hue, up: up, scale: scale)
         case let .text(text): words(text, scale: scale)
@@ -601,11 +602,15 @@ enum RingsPaint {
         }
     }
 
-    /// Chrome: sky over the horizon over sunset.
-    static func wordmark(scale: CGFloat) -> RingsBitmap? {
+    /// Chrome: sky over the horizon over sunset. With `supporter`, the thank-you for a purchase (Jack's call M6, round
+    /// 14) after the letters: a still hairline four-pointed glint in the same chrome and a smaller glow, the glyph the
+    /// daily's share line carries, standing high as a superscript. The letters stand where they do without it, so the
+    /// mark never moves the title.
+    static func wordmark(supporter: Bool = false, scale: CGFloat) -> RingsBitmap? {
         let w: CGFloat = 300, h: CGFloat = 60, tracking: CGFloat = 11
+        let font = UIFont.systemFont(ofSize: 23, weight: .bold)
         let text = NSAttributedString(string: "UNSTIR", attributes: [
-            NSAttributedString.Key(kCTFontAttributeName as String): UIFont.systemFont(ofSize: 23, weight: .bold),
+            NSAttributedString.Key(kCTFontAttributeName as String): font,
             NSAttributedString.Key(kCTForegroundColorAttributeName as String): colour((1, 1, 1)),
             NSAttributedString.Key(kCTKernAttributeName as String): tracking,
         ])
@@ -618,19 +623,40 @@ enum RingsPaint {
             ctx.textPosition = at
             CTLineDraw(line, ctx)
         }
-        // The letters as a mask the gradient is clipped to: the mask's first row is its top, as the bitmap's is.
+        // The old title's glint was 13 points by a 34-point title, its middle near the capitals' top: drawn to these
+        // letters' size, a short gap after the R.
+        let side = wordmarkGlint
+        let glint = sparkle(in: CGRect(x: at.x + width + 5, y: at.y - font.capHeight + 1 - side / 2, width: side, height: side))
+        // The letters (and the glint) as a mask the gradient is clipped to: the mask's first row is its top, as the
+        // bitmap's is.
         let pw = Int((w * scale).rounded(.up)), ph = Int((h * scale).rounded(.up))
         guard let maskContext = CGContext(data: nil, width: pw, height: ph, bitsPerComponent: 8, bytesPerRow: 0,
                                           space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return nil }
         maskContext.translateBy(x: 0, y: CGFloat(ph))
         maskContext.scaleBy(x: scale, y: -scale)
         letters(maskContext)
+        if supporter {
+            maskContext.setStrokeColor(gray: 1, alpha: 1)
+            maskContext.setLineWidth(1)
+            maskContext.addPath(glint)
+            maskContext.strokePath()
+        }
         guard let mask = maskContext.makeImage() else { return nil }
         return raster(w, h, scale: scale) { ctx in
             ctx.saveGState()
             ctx.setShadow(offset: .zero, blur: 9 * scale, color: colour(RingsLook.pink, 0.8))
             letters(ctx)
             ctx.restoreGState()
+            if supporter {
+                // The old mark's own glow, smaller than the letters': a hairline under theirs would drown.
+                ctx.saveGState()
+                ctx.setShadow(offset: .zero, blur: 3 * scale, color: colour(RingsLook.pink, 0.7))
+                ctx.setStrokeColor(colour((1, 1, 1)))
+                ctx.setLineWidth(1)
+                ctx.addPath(glint)
+                ctx.strokePath()
+                ctx.restoreGState()
+            }
             ctx.saveGState()
             // Undo the bitmap's y-down points for the mask, which is drawn the way up an image is.
             ctx.translateBy(x: 0, y: h)
@@ -643,6 +669,20 @@ enum RingsPaint {
                                    start: CGPoint(x: 0, y: 19), end: CGPoint(x: 0, y: 41), options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
             ctx.restoreGState()
         }
+    }
+
+    /// The supporter mark's side, in points.
+    static let wordmarkGlint: CGFloat = 9
+
+    /// Four points joined by curves bowed in to the centre: the old title's glint.
+    static func sparkle(in rect: CGRect) -> CGPath {
+        let c = CGPoint(x: rect.midX, y: rect.midY), r = min(rect.width, rect.height) / 2
+        let tips = [CGPoint(x: c.x, y: c.y - r), CGPoint(x: c.x + r, y: c.y), CGPoint(x: c.x, y: c.y + r), CGPoint(x: c.x - r, y: c.y)]
+        let path = CGMutablePath()
+        path.move(to: tips[0])
+        for k in 1 ... 4 { path.addQuadCurve(to: tips[k % 4], control: c) }
+        path.closeSubpath()
+        return path
     }
 
     static func play(scale: CGFloat) -> RingsBitmap? {

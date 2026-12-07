@@ -1,6 +1,7 @@
 // Copyright © 2026 Jack Lusher. All rights reserved.
 
 import StoreKit
+import UIKit
 import XCTest
 @testable import Unstir
 
@@ -263,6 +264,27 @@ final class PackTests: XCTestCase {
         one.record(Pack.escapement.productID, .owned)
         store.pretend(one)
         XCTAssertTrue(store.bought)
+    }
+
+    /// The rings' title carries the supporter mark only with a pack owned and the switch on, and the mark is drawn after
+    /// the letters without moving them: the title's left half is the same either way.
+    func testTheSupporterMarkShowsOnlyWithAPackOwnedAndTheSwitchOn() throws {
+        XCTAssertTrue(Settings.supporterShown(bought: true, on: true))
+        XCTAssertFalse(Settings.supporterShown(bought: true, on: false))
+        XCTAssertFalse(Settings.supporterShown(bought: false, on: true))
+        XCTAssertFalse(Settings.supporterShown(bought: false, on: false))
+
+        let plain = try XCTUnwrap(RingsPaint.draw(.wordmark(supporter: false), scale: 2)?.image)
+        let marked = try XCTUnwrap(RingsPaint.draw(.wordmark(supporter: true), scale: 2)?.image)
+        XCTAssertEqual(plain.width, marked.width)
+        XCTAssertEqual(plain.bytesPerRow, marked.bytesPerRow)
+        let a = try XCTUnwrap(plain.dataProvider?.data as Data?), b = try XCTUnwrap(marked.dataProvider?.data as Data?)
+        XCTAssertNotEqual(a, b, "the mark draws nothing")
+        let half = plain.width / 2 * 4
+        for row in 0 ..< plain.height {
+            let start = row * plain.bytesPerRow
+            XCTAssertEqual(a[start ..< start + half], b[start ..< start + half], "the mark moved the letters, row \(row)")
+        }
     }
 
     /// Opening a level past the taste of a pack the player doesn't own shows the pack's card in its place, from the menu

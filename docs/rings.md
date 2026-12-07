@@ -60,6 +60,17 @@ The mock-up is the source of truth for the look: `design/negative-space/world/ri
   solved or a pack owned, `PackDock.shown`), after the store's first read has settled. A cover opens the pack's
   existing card. Triptych I has no cover: a pack's card offers it.
 - **Settings** is seven motes at the foot, opening the existing sheet. The wordmark is chrome, at the top.
+- **The supporter mark** (Jack's call M6, round 14, to-do 48) follows the wordmark once a pack is owned and the
+  settings' "supporter mark" switch is on (`Settings.supporterShown`, the rule the share line's ✦ follows too): the
+  old title's still hairline four-pointed glint, drawn to the wordmark's size (9 pt to its 23 pt letters, as 13 to the
+  old title's 34), high after the R like a superscript, clipped to the wordmark's own chrome gradient (white into
+  cyan at that height) over a 3 pt pink glow. The old menu drew it in the tier's sweep (13 pt, kept by Jack's call
+  R-mark); the size and colour here wait on Jack's call (HANDOFF to-do 48), the other option being the ring in
+  front's hue. It is part of the wordmark's bitmap (`.wordmark(supporter:)`), and
+  the letters stand where they do without it. `RingsView.State.supporter` carries it: a purchase landing rebuilds
+  the menu as any store change does, and the switch flipping behind the settings sheet swaps the wordmark's bitmap
+  alone (`mark`), the ring in front and its picked bead untouched. Shots `menu-supporter`, `menu-supporter-off`,
+  `menu-no-supporter`.
 - **The scene.** A sky from deep purple through magenta to orange with stars, cyan wireframe mountains either side
   of the sun, and a magenta grid floor running to the horizon. The grid's straight lines, the sun's bands, the
   horizon and the mountains are Jack's references, which override the redesign's "no hard straight lines" here.
@@ -200,8 +211,11 @@ as the old dock's do (`Marks.line`).
 
 ## Accessibility
 
-- **VoiceOver.** `RingsView` is a container of elements made only when VoiceOver asks (`speak`): the daily, the
-  middle, each bead of the ring in front, endless's "New run", the covers and settings. The middle is adjustable: a
+- **VoiceOver.** `RingsView` is a container of elements made only when VoiceOver asks (`speak`): the title, a header
+  with no action ("Unstir", or "Unstir, supporter" with the supporter mark, as the old menu's title said; its
+  activation still reports handled, as an unhandled one has VoiceOver tap the wordmark, which on a small phone at
+  accessibility type sizes lies in the daily's hit box), the daily,
+  the middle, each bead of the ring in front, endless's "New run", the covers and settings. The middle is adjustable: a
   swipe up or down brings the next ring or the one before at once and moves focus to its middle, which reads the
   ring's count and the level it plays. The chevrons are buttons, "Back: plughole" and "Next: vortex", which step the
   same way, and a three-finger swipe up or down does too (`accessibilityScroll`). A bead opens at once under VoiceOver; naming it first is for the eye. The drawn
