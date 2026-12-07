@@ -2187,3 +2187,24 @@ Closed rows and bullets of "The current task", moved word for word to keep `HAND
 - The clips with sound (#268, #280, #281) and the films' smoothness, measured and retaken (#293): closed, in
   `docs/history.md` under "Open work (2026-11-15): its closed parts". The four clips with sound wait in the Mac's
   tools folder (`store-media-sound-280/social/`) and on the Launchpad for Jack's listen before any post.
+
+## Moved from HANDOFF on 2026-12-07
+
+Closed to-do items, word for word:
+
+59. ~~Prism: per-channel `same`, `commutes` and `looksSolved` on each channel's restricted word, with tests that
+    overlapping entries with disjoint masks commute.~~ Done: PR #59, merged 2026-10-29.
+61. ~~Prism: a colour-blind simulation, the line styles under Differentiate Without Colour, and the swatch that shows
+    one channel.~~ Done 2026-10-29 (`prism-colourblind`). The simulation (`scripts/colour-blind.py`) showed the default
+    read fails for protanopes and deuteranopes: red, green and yellow ghosts all turn one olive, and cyan nearly white,
+    so tray 1's cyan ghosts vanish into the aligned lines. Under Differentiate Without Colour each knob spells out its
+    primaries (R, GB, RGB) and R, G and B swatches sit under the caption: holding one draws that channel alone in white
+    (in its own colour since round 15, white only under Differentiate Without Colour), an exact read for every kind of colour blindness. Line styles per channel were set aside: Prism samples one layer
+    per channel, so a styled picture must differ in its R, G and B planes, and the inks then read as the union of two
+    styles (red's solid line hides whatever it is paired with), so magenta, yellow and red stay alike; the swatch has
+    no such gap. Off Differentiate Without Colour neither shows, so the pack reads by colour as designed.
+62. ~~Prism: the engravings, tinted knobs and 30 specimens, solver-checked.~~ Done 2026-10-29: five plates, 30
+    specimens in five trays at depth 8 or less, par the solver's optimum on every one (`docs/prism-design.md`).
+67. ~~The Well: cups baked to textures, nested `Game`s, the round-glass test, the cup knob kind and the dive.~~ Cut (R9).
+68. ~~The Well: every tank's game saved between launches.~~ Cut (R9).
+69. ~~The Well: the deadlock checker and its table to Jack.~~ Cut (R9).
