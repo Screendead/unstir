@@ -96,8 +96,8 @@ shot result-again-best "Level 05 result card over par against a stored best of +
   SCREEN=result LEVEL=5 BESTS=plughole:00006
 shot result-fullest "Plughole 30 replayed at par with a stir undone against a stored best of +6, every other plughole level at par: the new best's line, again, and up a notch to WHIRLPOOL, the fullest card a tier level shows." \
   SCREEN=undone LEVEL=30 BESTS=plughole:000000000000000000000000000006 CLOCK=0
-shot result-pack-complete "Lens 25 solved, Lens 01 to 24 solved before: Lens complete · 25 panels under the facts, and under it a quiet try Escapement (First Stir and Lens owned, so the first unowned pack on a Debug shelf is Escapement, as on Release's)." \
-  PACK=lens LEVEL=25 SCREEN=clean OWNED=first-stir,lens BESTS=lens:000000000000000000000000- CLOCK=0
+shot result-pack-complete "Lens 90 solved, Lens 01 to 89 solved before: Lens complete · 90 panels under the facts, and under it a quiet try Escapement (First Stir and Lens owned, so the first unowned pack on a Debug shelf is Escapement, as on Release's)." \
+  PACK=lens LEVEL=90 SCREEN=clean OWNED=first-stir,lens BESTS=lens:00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000- CLOCK=0
 # The last tier's last level, solved along the solver's line at par, as only a plan gets past its keys.
 lastLevel=$(grep -c '"level\.C[0-9]*\.title"' Sources/Levels.swift)
 lastLine=$(scripts/charybdis-levels.py line "$lastLevel")
