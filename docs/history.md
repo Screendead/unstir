@@ -2187,3 +2187,39 @@ Closed rows and bullets of "The current task", moved word for word to keep `HAND
 - The clips with sound (#268, #280, #281) and the films' smoothness, measured and retaken (#293): closed, in
   `docs/history.md` under "Open work (2026-11-15): its closed parts". The four clips with sound wait in the Mac's
   tools folder (`store-media-sound-280/social/`) and on the Launchpad for Jack's listen before any post.
+
+## Moved from HANDOFF on 2026-12-07 (Media out of git)
+
+## Media out of git (Jack's call, 2026-09-28)
+
+`.git` was 311 MB, of which code and docs were 0.3 MB; the rest was shots and films. PNGs and MP4s neither delta nor
+compress, so every re-render added its full size for good, and every clone and CI checkout downloaded all of it.
+
+- `shots/` stays in the working directory, ignored by git, except `shots/index.txt`. The scripts still write there.
+- `git filter-repo` removes the media from every commit, including the three comparison folders from the first
+  commit (`v1`, `before`, `v2-before-tune`); nobody remembers what they compared. Then force-push `master` (Jack
+  approved this in advance) and delete the merged `process-and-ci`.
+- Order: untrack the media in a commit before the rewrite, so the rewrite's reset leaves the files on disk. Keep a
+  throwaway bundle in the scratchpad until the push is checked.
+- GitHub keeps PR #1's own ref to the old commits, so their media stays on that PR page; clones and CI don't fetch it.
+- Kept in git: four README images in `docs/images/`, 440 px wide as WebP, 40–55 KB each: `grid-d2-right-half`
+  (the mechanic, mid-drag), `level05` (sunset), `level27` (deep hex) and `nightmare24-chainmail`, Claude's suggestion,
+  which Jack kept.
+- Pictures for a PR get attached to its description or comments, not committed. GitHub has no API for those
+  attachments, so it takes the browser: Chrome's file upload into the comment box works (PR #2), with Jack signed in
+  to GitHub there. Videos must stay under 10 MB; crop films to the tank and re-encode.
+
+**For the next rewrite.** `filter-repo` strips commit signatures, and the `master` ruleset requires signed commits and
+blocks force-pushes with no bypass. So re-sign every rewritten commit (`git commit-tree -S` per commit, keeping authors
+and dates), have Jack pause the ruleset, and expect Jack to run the force-push himself: auto mode refuses it.
+
+**Order (done).** Jack reviews the heartbeat; commit the difficulty work without its media; untrack the media; rewrite and
+force-push `master`; push `difficulty` and open its PR. After that merges, one `housekeeping` branch carries the
+copyright headers and the README, so the new files get headers too.
+
+**README.** What Unstir is, the picked images, how to build, run and test (from CLAUDE.md), and that the code is all
+rights reserved with no licence (see "The repo is public").
+
+**Copyright headers.** One line at the top of every `.swift`, `.metal` and `.sh` file (after a script's shebang):
+`Copyright © 2026` and Jack's name, `All rights reserved.` CLAUDE.md gains the rule, so new files get it, and its
+personal-details rule makes an exception for this line. The header records ownership; copyright exists without it.
