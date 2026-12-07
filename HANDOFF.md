@@ -875,16 +875,9 @@ Closed: moved word for word to `docs/history.md`.
     The list menu went in #322 and the rings never drew the glint, so the switch did nothing on the menu. Built
     2026-12-01 on `rings/supporter-mark`: the glint after the rings' wordmark, with VoiceOver's title header saying
     "Unstir, supporter" as the old title did (`docs/rings.md`). The show rule (a purchase and the switch on) is as
-    M6 built it. **Its look is a call for Jack, not settled:** R-mark = A kept the glint as built, 13 pt in the
-    tier's sweep with the tier's glow, and the rings change what the player sees. Recommendation, awaiting Jack:
-    **A**, as built on the branch: 9 pt (13 to the old 34 pt title as 9 to the wordmark's 23 pt letters), high after
-    the R like a superscript, clipped to the wordmark's white-into-cyan chrome over a fixed 3 pt pink glow, so it
-    reads as part of the title. **B**: the same glint and size in the ring in front's hue (`RingsHue`, as the
-    chevrons take) with that hue's glow, nearest the old tier sweep; costs a wordmark bitmap per ring, swapped as the
-    rings step, and the title changes colour while the chrome letters don't. **C**: the old 13 pt size in either
-    colour. Before and after: the old `menu-supporter` shot (master before #322) beside the branch's. The PR lists it
-    under calls for Jack, so it waits for him rather than merging on the standing permission; the decision row goes
-    in `docs/decisions.md` once he picks.
+    M6 built it. Jack's call (2026-12-07, calls page): **A**, as built: 9 pt, high after the wordmark's R like a
+    superscript, in the wordmark's white-into-cyan chrome over a fixed 3 pt pink glow. Merged 2026-12-07 (PR #325).
+    Shots on the Mac: `scripts/shots.sh menu-supporter`.
 49. The daily share line (plan step 2), separate from sharing, before TestFlight.
    Merged 2026-10-25 (PR #24). Jack's call (2026-10-25, D1): daily #1 is launch day; until `Share.firstDay` is set,
    the line shows the date instead of a number.
