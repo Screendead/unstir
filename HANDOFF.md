@@ -67,11 +67,15 @@ Claude's items for the launch, each its own later PR; this list records them. Ow
   ships); "runs smoothly on older iPhones" only once `scripts/gpu-bench.sh phone` on Jack's oldest phone shows it;
   "passed App Store review" only once that is verified (see "The Apple Developer account"). Due about 2026-12-11.
 - **The forever pass:** to-do 75. Waits on its price and product id (Jack's calls) and the menu remake landing.
-- **The share landing page.** Open whether it is wanted at all (Jack, 2026-12-01: "I'm not sure there needs to be a
-  hosted share page?"); if it is, on Cloudflare Pages. A static page: the name, one looping clip, the App Store badge once the link exists, a
-  line on the daily. Plus a launch-day branch that sets `Share.url` and `Share.firstDay` from one value, with a pinned
-  test that day one numbers correctly (a stored value players' shares rest on). Waits on Jack choosing the host and
-  the launch date. M2's tracked App Store link is the same line.
+- **The share link.** Jack's call (2026-12-07): option A, no hosted share page; the share line links straight to the
+  App Store page with a campaign token, so App Store Connect counts installs from shares (M2's tracked App Store
+  link). The launch-day branch `launch/share-link` (draft PR) forms the link from the app's numeric App Store id and
+  the account's provider token (`pt=`, which Apple's campaign links need beside `ct=daily-share`), and day one from
+  the launch date: `Share.appID`, `Share.providerToken` and `Share.firstDay`, the only lines to set. Until set the
+  line behaves as before. Day one's numbering was already pinned (`testDailiesNumberFromTheFirstDay`); the branch
+  pins the link's form and keeps the line tests passing once the values are set. Waits on the id and token (in
+  `HANDOFF.private.md`) and Jack's launch date; merges on that date. Set aside: the hosted page on Cloudflare Pages
+  (Jack, 2026-12-01: "I'm not sure there needs to be a hosted share page?"; option A drops it).
 - **Privacy policy page.** Done by Jack (2026-12-01): hosted on his own domain, `POLICY_URL` set. Its record as it
   stood: rendered from `docs/privacy-policy.md` on the same static host. As of 2026-12-01 it is a
   draft marked "not for publishing yet", hosted nowhere this session could find, with five tokens unfilled:
