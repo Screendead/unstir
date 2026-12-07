@@ -1664,9 +1664,10 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   Apple's docs require the Boolean entitlement `com.apple.developer.declared-age-range` (read 2026-11-12 in Apple's
   Bundle Resources reference, developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.declared-age-range).
   The build's `AGE_RANGE` signs it in (`Config/AgeRange.entitlements`, or `Config/iCloudAgeRange.entitlements` with
-  `ICLOUD`, one file per pair of switches in `Config/Unstir.xcconfig`); `scripts/archive-ios.sh` sets it, and it
-  stays NO for other builds until a phone build on the paid team shows the App ID takes it, so `scripts/run-ios.sh`
-  signs as before; at NO, `CODE_SIGN_ENTITLEMENTS` is what it was for every build. DeclaredAgeRange links weak, as the app runs from iOS 17.
+  `ICLOUD`, one file per pair of switches in `Config/Unstir.xcconfig`): YES for every phone build (`AGE_RANGE[sdk=iphoneos*]`),
+  Xcode's own, `scripts/build-ios.sh`'s and `scripts/run-ios.sh`'s, since the build that passed review, archived with
+  it by `scripts/archive-ios.sh`, showed the App ID takes it (Jack, 2026-11-15: switch it without asking again); NO for
+  the simulator, and `AGE_RANGE=NO` in the shell signs a phone build without it. DeclaredAgeRange links weak, as the app runs from iOS 17.
   A fresh install's first launch opens straight into plughole 01 (`RootView.opening`, Jack's call C4, round 13), once:
   `Best.welcomed` is stored as it appears, so a player who backs out without a move gets the menu next time. Never
   under the harness or the test host, but `UNSTIR_FRESH=1` takes that first screen without
