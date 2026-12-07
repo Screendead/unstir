@@ -284,6 +284,25 @@ duocap2 = D and duocap-step = A: the upright glass at 1471 px with iPhone stacks
 held), which #140's controller replaces, its phone test passed on 2026-11-04 (Round 16's third picks). The headroom numbers are under Round 16's
 build, above; stage 6 benches a real Duo.
 
+Where it stands (2026-12-01): #322 took the list menu out, and with it stage 5's menu beside play, so the open split
+played in its leading half beside an empty trailing half. Branch `duo/split-without-list` fills it: the tank alone in
+the leading half, centred, at stage 1's glass (424 pt, 1273 px, every level but endless's 348; the four-tap limit a
+phone's), and the header, title, note, controls and the result or lost card stacked in the trailing half, as the
+tabletop stacks its upright half. **Jack's call (2026-12-07): A, as built**, as Claude recommended over the rings menu beside play. The
+rings are a full-screen scene (sky, sun, floor, about 23 to 31 MB of baked art at one size), so a second live
+`RingsView` in the half would bake a second set at the half's size and keep it resident beside the tank, need its
+own model reads, opening and swipe sounds held quiet beside play, and bring back the switch between levels (saving the
+playing try, letting go of a finger, parking cards) that #322 just removed; none of it can be judged without a Duo.
+It touches DUOMENU = B (the menu on the right): the tank stays left at stage 1's glass, and the right half is the
+level's own chrome, as D-layout = 3 first had it. Two calls change with it: s5-chrome = B (chrome
+round the tank, "beside the menu"), and s5b-glass = A's per-list glasses (419 maelstrom, 415 Escapement, 394 Prism
+with letters), which become 424 for every level but endless. Review fixes: the
+trailing half is narrower than the half round the tank was (359.5 pt open, 350 like a book, against 443.5), so at the
+type cap the longest notes (plughole 01, 06, 16, maelstrom 01) took three lines; Jack chose
+(2026-12-07) to shorten them, with four more that wrapped there, so the split's caption keeps two lines. The card hangs under the header and title rather than over the whole half, which the card test now also
+places like a book at accessibility5 (the play screen holds the cap's type, so it is the cap's card). Not yet seen:
+the `duo-open-*` shots (`scripts/shots.sh duo-`) and the tests need a Mac.
+
 Stage 2's loose ends: its fix for a touch held across a pose change (`touchStart`, `holding`) is checked by reading the
 code only, as no harness path drives an edge touch; a card taller than the tabletop's upright half (large Dynamic Type)
 can still reach "unstirred." and the fold. The before and after card shots, by pose, and every review shot are in the
@@ -972,8 +991,7 @@ Closed: moved word for word to `docs/history.md`.
    TestFlight prep merged 2026-10-25 (PR #23); the icon is candidate 1, the neon grid (Jack, 2026-10-25, I1).
 58. Apple's featuring nomination, then launch. Dated (2026-11-30): the App Launch nomination by 2026-12-18 for the
     18-29 January 2027 window, after the Arcade check; see "Launch: Arcade pitch, then the App Store".
-59. ~~Prism: per-channel `same`, `commutes` and `looksSolved` on each channel's restricted word, with tests that
-    overlapping entries with disjoint masks commute.~~ Done: PR #59, merged 2026-10-29.
+59. Done: moved word for word to `docs/history.md`, "Moved from HANDOFF on 2026-12-07".
 60. Prism: the shader's per-channel chains (built, #59), their cost (assumed 2 plus a map per channel held) benched on
     the phone. Depth is capped at 8 (PK1), so every specimen costs at most 18 entries against the 30 the plain shader
     holds four taps at. The GPU bench is built (`prism-bench`, `scripts/gpu-bench.sh`): on the simulator (the Mac's GPU,
@@ -987,17 +1005,8 @@ Closed: moved word for word to `docs/history.md`.
     Lens bake lines, so the halftone's bake on a phone is still unmeasured. For the pitch: this shows 120 Hz on a 2021
     Pro Max with the adaptive budget, not on older or non-Pro iPhones, so "runs smoothly on older iPhones" stays out
     (recommended, not decided).
-61. ~~Prism: a colour-blind simulation, the line styles under Differentiate Without Colour, and the swatch that shows
-    one channel.~~ Done 2026-10-29 (`prism-colourblind`). The simulation (`scripts/colour-blind.py`) showed the default
-    read fails for protanopes and deuteranopes: red, green and yellow ghosts all turn one olive, and cyan nearly white,
-    so tray 1's cyan ghosts vanish into the aligned lines. Under Differentiate Without Colour each knob spells out its
-    primaries (R, GB, RGB) and R, G and B swatches sit under the caption: holding one draws that channel alone in white
-    (in its own colour since round 15, white only under Differentiate Without Colour), an exact read for every kind of colour blindness. Line styles per channel were set aside: Prism samples one layer
-    per channel, so a styled picture must differ in its R, G and B planes, and the inks then read as the union of two
-    styles (red's solid line hides whatever it is paired with), so magenta, yellow and red stay alike; the swatch has
-    no such gap. Off Differentiate Without Colour neither shows, so the pack reads by colour as designed.
-62. ~~Prism: the engravings, tinted knobs and 30 specimens, solver-checked.~~ Done 2026-10-29: five plates, 30
-    specimens in five trays at depth 8 or less, par the solver's optimum on every one (`docs/prism-design.md`).
+61. Done: moved word for word to `docs/history.md`, "Moved from HANDOFF on 2026-12-07".
+62. Done: moved word for word to `docs/history.md`, "Moved from HANDOFF on 2026-12-07".
 63. Music Box: the render-thread scheduler for sample-accurate plucks (a render callback reading a lock-free snapshot
     of pin positions each buffer; assumed `AVAudioSourceNode`).
 64. Music Box: the ear-test protocol (cold readers, sound on against sound off, the time to find each seam), run
@@ -1006,9 +1015,7 @@ Closed: moved word for word to `docs/history.md`.
     sketch rounds.
 66. Music Box: the Composer: tune links, a web domain, report and block tools for titles and links, and the
     age-rating effect of user content.
-67. ~~The Well: cups baked to textures, nested `Game`s, the round-glass test, the cup knob kind and the dive.~~ Cut (R9).
-68. ~~The Well: every tank's game saved between launches.~~ Cut (R9).
-69. ~~The Well: the deadlock checker and its table to Jack.~~ Cut (R9).
+67 to 69. Cut (R9): moved word for word to `docs/history.md`, "Moved from HANDOFF on 2026-12-07".
 70. Albums: a route (a distributor and its account) for releasing each pack's music, the account kept in
     `HANDOFF.private.md`.
 71. Vortex and charybdis, free: the lab's swirl played on the phone (does a swirl seam read through the cores?), then
@@ -1047,7 +1054,7 @@ Closed: moved word for word to `docs/history.md`.
    F31, F32 and F33. Two lines depart from the inventory's words: endless's first tank says "Eight and it spills."
    (the inventory had "Eight spills."), and after the merge of N1's notes F31's and F32's sentences went in only where
    they add a rule, so M1 reads "One knob has seized. Turn the tank. Turns count as moves." and Escapement chapter 1's
-   rule "A clock ticks after every move. Each let-go is a move." Two calls for Jack came out of the review:
+   rule "A clock ticks after every move. Each let-go is a move." All three were shortened 2026-12-07. Two calls for Jack came out of the review:
    - The daily's "again" (from F18). A retry from the daily's card would save a second solve over its one counted
      try, so the PR leaves "again" off the daily's card, which keeps the daily as it was. The other ways: a retry
      from the card that plays as practice, saving nothing, or one that counts. Recommendation: off, as built. Jack's call P1 = B (2026-11-01): practice, saving nothing; built on `daily-again`, PR #105.

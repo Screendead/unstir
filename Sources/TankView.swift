@@ -258,7 +258,6 @@ struct LevelView: View {
     @State private var pose: PlayLayout?
     /// UNSTIR_FOLD: the fold the harness window draws, in its own points.
     @Environment(\.harnessFold) private var harnessFold
-    @Environment(\.chromeMeasured) private var chromeMeasured
     @Environment(\.finishedMeasured) private var finishedMeasured
     @Environment(\.cardPlaced) private var cardPlaced
     /// The type size round the level, which its own text sees capped at `PlayLayout.typeCap`.
@@ -668,12 +667,12 @@ struct LevelView: View {
 
     /// The tank with what stands over it: the night forwards and "unstirred.". `shrink` scales the tank alone, picture,
     /// knobs and rim as one, about its top, for a card the column has no room for, and `drop` brings its top down for
-    /// the word; `bounds` is the tank's pane in the glass's frame and `trackBounds` where a lens's track runs, both nil
-    /// in the column; `filmFoot` where the night forwards' lines end, nil under the glass.
+    /// the word; `bounds` is the tank's pane in the glass's frame, where counts and a lens's track keep, nil in the
+    /// column; `filmFoot` where the night forwards' lines end, nil under the glass.
     /// `width` is what the curtain's words may take, and `under` where they stand once the glass has given them room.
-    private func stage(_ side: CGFloat, shrink: CGFloat, drop: CGFloat, words: CGFloat?, tabletop: Bool, bounds: CGRect?, trackBounds: CGRect?, filmFoot: CGFloat?,
+    private func stage(_ side: CGFloat, shrink: CGFloat, drop: CGFloat, words: CGFloat?, tabletop: Bool, bounds: CGRect?, filmFoot: CGFloat?,
                        width: CGFloat, under: CGFloat?) -> some View {
-        tank(side, bounds: bounds, trackBounds: trackBounds)
+        tank(side, bounds: bounds)
             .animation(shrinking) { $0.scaleEffect(shrink, anchor: .top).offset(y: drop) }
             // Seen, not heard, as the tank is played by sight: direct touch lets a VoiceOver user drag on it.
             .accessibilityElement(children: .ignore)
@@ -724,7 +723,8 @@ struct LevelView: View {
         return Text(notice ?? (demoing ? toSkip : shown == nil ? game.counts ? game.caption : practice : opening)) // loc: verbatim localized here, by Game and by say
             .font(page.caption).opacity(captionOpacity)
             .multilineTextAlignment(.center)
-            .frame(maxWidth: .infinity, minHeight: Self.captionLines(paper: page.paper, type: playType), alignment: .top)
+            .frame(maxWidth: .infinity, minHeight: Self.captionLines(paper: page.paper, type: playType),
+                   alignment: .top)
             .padding(.top, 14)
             .accessibilityHidden(showResult || ending)
             .modifier(SkipButton(on: demoing || shown != nil) { skip() })
@@ -732,16 +732,16 @@ struct LevelView: View {
             .modifier(Unseen(staged))
     }
 
-    /// The result or lost card under the caption; in the split, over the menu in the trailing half, centred on the tank
-    /// and headed by "unstirred.", as the half round the tank has no room for either. One place in the tree in every
-    /// pose, so a change of pose moves the card rather than showing it again.
+    /// The result or lost card under the caption; in the split, whose caption is in the trailing half beside the tank,
+    /// headed by "unstirred.", which the tank's half leaves to it. One place in the tree in every pose, so a change of
+    /// pose moves the card rather than showing it again.
     ///
     /// The column's card keeps the player's Text Size: where it is taller than the room under the tank, the tank shrinks
     /// for it (`fit`). It never scrolls (Jack, 2026-11-13).
     private func card(_ layout: PlayLayout) -> some View {
-        let over = layout.kind == .split ? layout.menuPane : nil
+        let heads = layout.kind == .split
         return VStack(spacing: 0) {
-            if over != nil && game.solved && !clean { unstirred().padding(.bottom, 26) }
+            if heads && game.solved && !clean { unstirred().padding(.bottom, 26) }
             if game.lost {
                 LostCard(game: game, notice: notice, undo: undo, again: reset)
             } else {
@@ -749,24 +749,20 @@ struct LevelView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(.top, over == nil ? 14 : 0)
+        .padding(.top, 14)
         .frame(maxWidth: .infinity)
         .fixedSize(horizontal: false, vertical: true)
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { cardReach = $0 }
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { cardPlaced?($0) }
-        .frame(width: over?.width)
-        .offset(over.map { pane in
-            // From the caption's place, under the stage and its ring; a card taller than the pane starts at its top.
-            let top = max(pane.minY, min(layout.stage.midY - cardReach / 2, pane.maxY - cardReach))
-            return CGSize(width: pane.midX - layout.tankPane.midX,
-                          height: top - layout.stage.maxY - layout.halo.ring * layout.side / 2)
-        } ?? .zero)
         .transition(reveal)
     }
 
     private var playType: DynamicTypeSize { min(typeSize, PlayLayout.typeCap) }
 
-    /// The caption's room: two lines of the note at `type`, in the paper's serif or the label role.
+    /// The caption's room: two lines of the note at `type`, in the paper's serif or the label role, in every pose. The
+    /// split's chrome half (359.5 pt on the open Duo, 350 folded like a book) holds about 27 mono characters a line at
+    /// the type cap, so every note is kept to two lines there (Jack, 2026-12-07: the long ones shortened rather than a
+    /// third line kept; `testEveryCaptionFitsTwoLinesInTheSplitsChromeHalf`).
     nonisolated static func captionLines(paper: Bool, type: DynamicTypeSize) -> CGFloat {
         2 * TypeRole.label.line(at: type, design: paper ? .serif : .monospaced).height
     }
@@ -841,14 +837,8 @@ struct LevelView: View {
     /// The play layout for the safe area `geo` measures: split at the fold where the system reports one, else at the
     /// window's middle where the window is wide.
     private func playLayout(_ geo: GeometryProxy) -> PlayLayout {
-        func layout(width: CGFloat) -> PlayLayout {
-            PlayLayout.of(size: geo.size, insets: geo.safeAreaInsets, fold: PlayLayout.fold(geo, harness: harnessFold),
-                          halo: PlayLayout.Halo(game.level),
-                          chrome: PlayLayout.Chrome(game.level, swatches: swatched, type: playType, width: width),
-                          type: playType, scale: scale)
-        }
-        // The chrome's pane doesn't turn on the chrome's height, so its width says whether the wait takes a row.
-        return layout(width: layout(width: .infinity).chromePane.width)
+        PlayLayout.of(size: geo.size, insets: geo.safeAreaInsets, fold: PlayLayout.fold(geo, harness: harnessFold),
+                      halo: PlayLayout.Halo(game.level), type: playType, scale: scale)
     }
 
     /// How the column gives a card its room, down to `foot`, the safe area's: nil during play, so the
@@ -869,14 +859,14 @@ struct LevelView: View {
                 ? PlayLayout.columnWords(over: titleGap ?? .infinity, side: layout.side, type: playType) : (layout.words, 0)
             let foot = geo.size.height, fit = finished(layout, foot: foot, drop: words.drop)
             let curtain = fit == nil ? curtained(layout, foot: foot) : nil
-            let stack = layout.kind == .column ? AnyLayout(VStackLayout(spacing: 0)) : AnyLayout(PlayStack(layout: layout, measured: chromeMeasured))
+            let stack = layout.kind == .column ? AnyLayout(VStackLayout(spacing: 0)) : AnyLayout(PlayStack(layout: layout))
             stack {
                 header.modifier(PlayPart.chrome(read: 5))
                 titleRow.modifier(PlayPart.chrome(read: 4))
                 Spacer(minLength: 12)
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { titleGap = $0 }
                 stage(layout.side, shrink: fit?.scale ?? curtain ?? 1, drop: fit?.drop ?? 0, words: words.words,
-                      tabletop: layout.kind == .tabletop, bounds: layout.bounds, trackBounds: layout.trackBounds,
+                      tabletop: layout.kind == .tabletop, bounds: layout.bounds,
                       filmFoot: layout.filmFoot,
                       width: layout.kind == .column ? geo.size.width - 2 * PlayLayout.margin : layout.side * PlayLayout.rim,
                       under: curtain.map { $0 * layout.side * PlayLayout.rim + Payoff.gap })
@@ -885,9 +875,9 @@ struct LevelView: View {
                     .modifier(Glide(side: layout.side))
                     .modifier(PlayPart.stage(read: 3))
                 caption(layout)
-                    // The card hangs from the caption unmeasured, over the controls it hides. In the tabletop the stack
-                    // must make room for it, or it runs into "unstirred."; the split's goes over the menu.
-                    .frame(minHeight: layout.kind == .tabletop && showResult ? cardReach : nil, alignment: .top)
+                    // The card hangs from the caption unmeasured, over the controls it hides. In the split and the
+                    // tabletop the stack must make room for it, or it runs past its half or into "unstirred.".
+                    .frame(minHeight: layout.kind != .column && showResult ? cardReach : nil, alignment: .top)
                     // Drawn higher, not laid out higher: the stack, and so the top measured here, stay as played.
                     .animation(shrinking) { $0.modifier(Lift(by: fit?.lift ?? 0)) }
                     .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.column)).minY } action: { captionTop = $0 }
@@ -1792,9 +1782,8 @@ struct LevelView: View {
         return Double(steps) * Tank.step
     }
 
-    /// `bounds`: the tank's pane in the glass's frame, which counts keep inside, and `trackBounds` a lens's track; nil in
-    /// the column.
-    private func tank(_ side: CGFloat, bounds: CGRect?, trackBounds: CGRect?) -> some View {
+    /// `bounds`: the tank's pane in the glass's frame, which counts and a lens's track keep inside; nil in the column.
+    private func tank(_ side: CGFloat, bounds: CGRect?) -> some View {
         DragProbe.count(.tank)
         let r = side / 2
         func at(_ k: Int) -> CGPoint { CGPoint(x: r + rods[k].x * r, y: r + rods[k].y * r) }
@@ -1852,7 +1841,7 @@ struct LevelView: View {
         // In the split and the tabletop a lens turns only as far as its track shows inside the pane (Jack's call
         // d3-lenscap = B, round 16).
         func room(_ k: Int) -> ClosedRange<Int>? {
-            game.level.lenses.contains(game.slot(of: k)) ? Self.trackRoom(knob: at(k).y, bounds: trackBounds) : nil
+            game.level.lenses.contains(game.slot(of: k)) ? Self.trackRoom(knob: at(k).y, bounds: bounds) : nil
         }
         let heldRoom = liveRod.flatMap(room)
         // A lens's count runs up and down a track beside its knob, on the side away from the finger.
@@ -1984,7 +1973,7 @@ struct LevelView: View {
                     let base = turned(c.k)
                     InHand(hand: hand) { h in
                         if let x = lensTrack {
-                            track(at(c.k), disc(c.k), x: x, pitch: Self.trackPitch, steps: c.steps, bounds: trackBounds,
+                            track(at(c.k), disc(c.k), x: x, pitch: Self.trackPitch, steps: c.steps, bounds: bounds,
                                   now: Double(c.steps) + (c.live ? h.angle / Tank.step - Double(Detent.steps(h.angle, of: Tank.step)) : 0))
                         } else {
                             dial(at(c.k), disc(c.k), inner: dashes(c.k, r), from: base - Double(joined(game.slot(of: c.k))) * Tank.step,
@@ -2408,7 +2397,7 @@ struct LevelView: View {
     /// knob's centre or left of it. Any one unit, points or the tank's.
     nonisolated static func trackSide(landing x: Double, knob: Double) -> CGFloat { x > knob ? -1 : 1 }
 
-    /// The steps a lens's track draws inside `bounds` (`PlayLayout.trackBounds`, in the glass's frame), from a knob at
+    /// The steps a lens's track draws inside `bounds` (`PlayLayout.bounds`, in the glass's frame), from a knob at
     /// height `y`: down to the lower bound (out) and up to the upper (in), each step's place on the track inside. Nil
     /// without bounds, in the column, where nothing caps a lens.
     nonisolated static func trackRoom(knob y: CGFloat, bounds: CGRect?) -> ClosedRange<Int>? {
@@ -2432,7 +2421,7 @@ struct LevelView: View {
     /// disc of `radius` about `c`, the disc's own hairline round it, a long mark level with the knob where the stir
     /// began, a dash per step up for in and down for out, `pitch` apart, over a rail with a mark at `now`
     /// steps, where the drag stands.
-    /// The rail, its dashes and its marks stop at `bounds`' top and foot (`PlayLayout.trackBounds`), where the drag
+    /// The rail, its dashes and its marks stop at `bounds`' top and foot (`PlayLayout.bounds`), where the drag
     /// runs long.
     private func track(_ c: CGPoint, _ radius: CGFloat, x: CGFloat, pitch: CGFloat, steps: Int, bounds: CGRect?, now: Double)
         -> some View {

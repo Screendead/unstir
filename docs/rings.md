@@ -237,6 +237,14 @@ as the old dock's do (`Marks.line`).
   ran past the sun, the covers' labels into the packs' line). An exception to "text never shrinks" for the rings
   alone: the settings sheet, the cards over the menu and the play screen still follow the setting.
 
+## The open Duo
+
+The rings are a whole screen in every window, the open Duo's wide one too, and never stand beside play: a level there
+plays alone, the tank in the leading half and its chrome in the trailing half (`PlayLayout`'s split). A second live
+`RingsView` beside a playing tank would bake its scene again at the half's size and keep both sets resident, and need
+the switch between levels the list had. Jack's call (2026-12-07, "The open Duo's right half" in `docs/decisions.md`)
+took this, as built, over DUOMENU = B's menu on the right.
+
 ## Step two, what is left
 
 The level
