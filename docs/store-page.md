@@ -258,7 +258,7 @@ the segments' whole 27.6 s, the four round whirlpool 03 giving up the same share
 - **Marketing URL** (optional). The policy is to live on Jack's own domain (C17 = A); once that domain serves, whether
   its home page is the marketing URL is his call (proposed 2026-11-13).
 - **Copyright.** The year and holder of the source files' copyright headers.
-- **In-app purchases.** Four products. An id never changes once it is registered with Apple; the bundle's was renamed
+- **In-app purchases.** Five products (the every-pack pass added 2026-12-07, HANDOFF.md to-do 75). An id never changes once it is registered with Apple; the bundle's was renamed
   from its first name, Complete, to `triptych1` by Jack on 2026-11-13, before any was. Display names (30 characters at most, assumed; check)
   and descriptions (45 at most, assumed; check), proposed 2026-11-13:
 
@@ -268,6 +268,11 @@ the segments' whole 27.6 s, the four round whirlpool 03 giving up the same share
   | `com.screendead.Unstir.pack.escapement` | Escapement | Escapement | 30 problems with clocks in them | 31 |
   | `com.screendead.Unstir.pack.prism` | Prism | Prism | 30 specimens in three colours | 29 |
   | `com.screendead.Unstir.triptych1` | Triptych I | Triptych I | Lens, Escapement and Prism | 26 |
+  | `com.screendead.Unstir.everypack` | Every Pack | Every Pack | Every pack we release | 21 |
+
+  The every-pack pass (Jack, 2026-11-30; id 2026-12-01) is still to be created in App Store Connect, non-consumable
+  and family-shareable as the others; its price is Jack's, set in January from TestFlight (the `.storekit` file's
+  9.99 is a test price only). Its copy says "every pack we release", never a number of packs.
 
   The reference name is App Store Connect's own, never shown to players. `StoreKit/Unstir.storekit`, the local test
   file, holds the same names and descriptions. First Stir's product, in that file, is not created in App Store

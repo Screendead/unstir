@@ -1075,7 +1075,12 @@ Closed: moved word for word to `docs/history.md`.
     the logic that grants every current and future pack; a store card shown first; store copy; one pinned test that
     the entitlement loads under its stored key and unlocks a pack added after the purchase; then the App Store
     Connect product to add. Its price rises at 6 and at 9 packs in total (Jack triggers them after launch). The packs
-    and Complete keep their prices. Not started. Its product id is `com.screendead.Unstir.everypack` (Jack, 2026-12-01); its price is set in
+    and Complete keep their prices. Built on `store/every-pack-pass` (2026-12-07): the product in the `.storekit` file
+    at a test price, the grant by rule (`Ledger.state`), the pass first on the shelf and its line above Triptych I's on
+    every card, its card and copy, and the pinned test (`testTheEveryPackPassOwnsEveryPackEvenOneAddedLater`); built
+    without a Swift toolchain, so CI was its first build, and its card's look waits for shots on the Mac (`shots.sh
+    card-everypack`, `card-lens-pass`). Left: the App Store Connect product, the Texas notice, and the price. Its
+    product id is `com.screendead.Unstir.everypack` (Jack, 2026-12-01); its price is set in
     early January from TestFlight (candidates in `HANDOFF.private.md`). Waits on the menu remake landing. Its strongest evidence for a higher start is
     Complete's conversion on TestFlight (`docs/testflight.md`).
 76. Later packs (Jack, 2026-11-30): 6 to 12 over at least two years of support. Each gets a "New Content" featuring
