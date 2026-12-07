@@ -49,8 +49,8 @@ shot duo-tabletop-daily-result "Duo tabletop: today's daily two over par, its ca
   "${table[@]}" SCREEN=result MODE=daily NOW=17:00
 shot duo-tabletop-fullest "Duo tabletop: plughole 30 replayed at par with a stir undone against a best of +6, the fullest card a level shows (what clean takes, new best, again, up a notch): the caption risen so the card ends above unstirred., clear of the fold." \
   "${table[@]}" SCREEN=undone LEVEL=30 BESTS=plughole:000000000000000000000000000006 CLOCK=0
-shot duo-tabletop-pack-complete "Duo tabletop: Lens 25 solved, Lens complete and its pointer under the card, all above unstirred. and the fold." \
-  "${table[@]}" PACK=lens LEVEL=25 SCREEN=clean OWNED=first-stir,lens BESTS=lens:000000000000000000000000- CLOCK=0
+shot duo-tabletop-pack-complete "Duo tabletop: Lens 90 solved, Lens complete and its pointer under the card, all above unstirred. and the fold." \
+  "${table[@]}" PACK=lens LEVEL=90 SCREEN=clean OWNED=first-stir,lens BESTS=lens:00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000- CLOCK=0
 shot duo-tabletop-escapement "Duo tabletop: Escapement 02 a move in, the ticks' counter in the upright half." \
   "${table[@]}" PACK=escapement OWNED=escapement LEVEL=2 PLAYED=2:4
 shot duo-tabletop-prism "Duo tabletop: Prism 01 with the colour letters, the swatches under the note in the upright half." \
@@ -91,8 +91,8 @@ hold=8 shot duo-open-ax3 "Duo open at accessibility3: plughole 30's fullest card
   "${duo[@]}" SCREEN=undone LEVEL=30 BESTS=plughole:000000000000000000000000000006 OWNED= CLOCK=0 TYPESIZE=accessibility3
 hold=8 shot duo-open-ax5 "Duo open at the largest accessibility size: the last tier's last level over par, its more puzzles in the packs line, the card held at the play screen's type cap and whole in the trailing half under the header and title." \
   "${duo[@]}" SCREEN=result TIER=charybdis LEVEL=$(grep -c '"level\.C[0-9]*\.title"' Sources/Levels.swift) STACK=0:+3,1:-4 PAR=2 KEYS= OWNED=first-stir CLOCK=0 TYPESIZE=accessibility5
-hold=10 shot duo-open-pack-complete "Duo open: Lens 25 solved, Lens complete and its pointer on the card in the trailing half." \
-  "${duo[@]}" PACK=lens LEVEL=25 SCREEN=clean OWNED=first-stir,lens BESTS=lens:000000000000000000000000- CLOCK=0
+hold=10 shot duo-open-pack-complete "Duo open: Lens 90 solved, Lens complete and its pointer on the card in the trailing half." \
+  "${duo[@]}" PACK=lens LEVEL=90 SCREEN=clean OWNED=first-stir,lens BESTS=lens:00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000- CLOCK=0
 hold=10 shot duo-open-lost "Duo open: Escapement 02 out of ticks: the lost card in the trailing half on the level's paper, the stamp on the glass." \
   "${duo[@]}" PACK=escapement OWNED=escapement LEVEL=2 PLAYED=0:1,0:1,0:1 CLOCK=1
 hold=9 shot duo-open-fresh "Duo open: a fresh install's first screen, plughole 01 opening, its note in the trailing half." \
