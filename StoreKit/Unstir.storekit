@@ -3,6 +3,21 @@
   "nonRenewingSubscriptions": [],
   "products": [
     {
+      "displayPrice": "9.99",
+      "familyShareable": true,
+      "internalID": "6740000006",
+      "localizations": [
+        {
+          "description": "Every pack we release",
+          "displayName": "Every Pack",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.screendead.Unstir.everypack",
+      "referenceName": "Every Pack",
+      "type": "NonConsumable"
+    },
+    {
       "displayPrice": "2.99",
       "familyShareable": true,
       "internalID": "6740000001",

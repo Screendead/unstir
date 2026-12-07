@@ -900,6 +900,18 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   needs, its cover, words (`Pack.named`; the card's "or all three in Triptych I" counts them, `Offer.countWord`) and clip
   all read `Pack.bundled`. Its name, wherever a player reads it, is `Offer.bundleName`, "Triptych I" (Jack's call M1, round 15: a numeral from day one, so a second bundle is Triptych II)
   (runner-up Folio), and the `.storekit` file's display name with it.
+  The every-pack pass (`Offer.everyPack`, sold as `Pack.everyPackID`, `com.screendead.Unstir.everypack`; Jack,
+  2026-11-30 and 2026-12-01; HANDOFF.md to-do 75) grants by rule, never by a list: `Ledger.state` owns every pack once
+  the pass is owned, so a case added to `Pack` after the purchase is owned too
+  (`testTheEveryPackPassOwnsEveryPackEvenOneAddedLater`), and nothing about it is stored but StoreKit's entitlement.
+  The pass itself reads owned only by its own product (`Store.state(Offer)`): owning every pack out now owns none still
+  to come. It is first in `Offer.all` and on the shelf (`Offer.shelf`, once any pack is on sale), and on every card
+  but its own its line ("or every pack we release · price ›", `PackCard.passLine`) sits above Triptych I's; its copy
+  never counts the packs, and its name, `Offer.passName`, "Every Pack", is never translated. Its card reads "PASS",
+  holds the packs out now "and every pack after" (`Offer.grants`, the packs that ship), and its clip cuts between them
+  (`Clip.everyPack`). Restore, Ask to Buy (`Asked`, through `Pack.productIDs`), approvals, promoted purchases,
+  analytics (`purchased.everypack`) and the harness (`everypack`) take it as they take Triptych I; a pack waiting only
+  on the pass's request names the pass. The packs and Triptych I keep their prices.
   `Store` is StoreKit 2 with no server and nothing that grants stored (`asked.<product>` only remembers an Ask to Buy
   made here, from `purchase`'s pending result until its approval is said or it is revoked, so the approval is said
   once: `Asked`, `Ledger.answers`, read after the launch's entitlements and each update; with it `asked.at.<product>`,

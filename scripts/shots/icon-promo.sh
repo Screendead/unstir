@@ -9,6 +9,7 @@ hold=60 shot promo-lens "Lens's promoted-purchase image: its dock cover, Kaleido
 shot promo-escapement "Escapement's promoted-purchase image: its dock cover, problem 2 on its engraved plate as dealt, its ratchet, dial and knobs, inside the bezel on black." PROMO=escapement
 shot promo-prism "Prism's promoted-purchase image: its dock cover, specimen 1 on the fern as dealt, its tinted knobs, inside the bezel on black." PROMO=prism
 hold=12 shot promo-complete "Triptych's promoted-purchase image: a wedge of each of its three packs' covers with their knobs, inside the bezel on black." PROMO=complete
+hold=12 shot promo-everypack "The every-pack pass's promoted-purchase image: a wedge of each pack out now, with their knobs, inside the bezel on black." PROMO=everypack
 hold=4 shot promoted-menu "A purchase of Lens started on its App Store page (UNSTIR_PROMOTED), the menu up: a second in, Lens's card opens over it and buys, landing in the harness's states as owned." \
   PROMOTED=lens STORE=lens:unowned BESTS=plughole:000000000
 hold=4 shot promoted-level "The same from inside plughole 05: the level gives way to the menu with Lens's card over it, owned." \

@@ -4,6 +4,9 @@
     "%@ unstirred" : {
       "comment" : "The curtain after a pack's last level, under the pack's name: its levels counted"
     },
+    "%@, and every pack after" : {
+      "comment" : "What the every-pack pass holds. The packs out now, then every later one. Never a number of packs"
+    },
     "%@, unstirred." : {
       "comment" : "VoiceOver: the curtain after a tier's last level. The tier"
     },
@@ -172,6 +175,9 @@
       "comment" : "First Stir ending beat",
       "shouldTranslate" : false
     },
+    "Buy %@, every pack we release" : {
+      "comment" : "VoiceOver: a pack's card, the every-pack pass's button. Its name"
+    },
     "Chimneys smoke across the town." : {
       "comment" : "First Stir ending beat",
       "shouldTranslate" : false
@@ -269,6 +275,9 @@
     "Over the quay" : {
       "comment" : "First Stir scene title",
       "shouldTranslate" : false
+    },
+    "PASS" : {
+      "comment" : "The every-pack pass's card, over its name"
     },
     "Righting the boat" : {
       "comment" : "First Stir scene title",
@@ -604,6 +613,9 @@
       "comment" : "Editors' build words",
       "shouldTranslate" : false
     },
+    "every pack we release" : {
+      "comment" : "The every-pack pass's pitch, on its card. Never a number of packs"
+    },
     "made by screendead · thank you for playing" : {
       "comment" : "The credit after the last free level. screendead is the maker's name, never translated"
     },
@@ -656,6 +668,9 @@
     "open every tier" : {
       "comment" : "Editors' build words",
       "shouldTranslate" : false
+    },
+    "or every pack we release · " : {
+      "comment" : "A pack's card: buys the every-pack pass instead. Never a number of packs"
     },
     "run in progress, best %lld tanks" : {
       "comment" : "VoiceOver: the endless row, a run saved. Its best",
