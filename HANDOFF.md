@@ -78,9 +78,10 @@ Claude's items for the launch, each its own later PR; this list records them. Ow
   `{{DEVELOPER_NAME}}`, `{{CONTACT_ADDRESS}}`, `{{EMAIL_PROVIDER}}`, `{{EMAIL_PROVIDER_COUNTRY}}` and `{{WEB_HOST}}`,
   each filled only at publishing, off the repo (C17 = A); none can be filled from the repo. Its missing legal basis is
   still open (loose ends). Then `POLICY_URL` points at the hosted page. Waits on the host.
-- **Store copy counts.** `docs/store-page.md`, the StoreKit descriptions and every player-facing count. The store page
+- ~~**Store copy counts.** `docs/store-page.md`, the StoreKit descriptions and every player-facing count. The store page
   still says Lens 25, Escapement 30, Prism 30, where `master` has 90 each and more are being added. Waits on the level
-  agents finishing.
+  agents finishing.~~ Done 2026-12-07, #329: the store page, StoreKit, the featuring nomination, the shot cases and
+  architecture's examples say 90 each; the game's own counts come from `Pack.counted` and were already right.
 - **iPad prototype** (Jack, 2026-12-01, "iPad prototype"): build it now, with before and after shots to Jack by
   mid-December; it ships at launch only if impeccable by 8 January 2027, else as the first update (F6). It strengthens the pitch and
   featuring. Mac stays unpromised: pointer input needs a rethink.
