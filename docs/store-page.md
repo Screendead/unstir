@@ -23,7 +23,7 @@ Prism's 90 specimens, with Triptych I. First Stir is out of v1 and compiled out 
 out of the copy: iCloud sync of bests (`ICLOUD = NO`); turning it on changes the description's last line and the
 privacy policy. Game Center ships on (Jack, 2026-11-18): the last line drops "and the game sends nothing" and says "No
 account to make", and the policy has a Game Center section; the label stays Data Not Collected, as Apple's guidance
-leaves data Apple collects out of a developer's label. Not built: charybdis. Out of v1: the sandbox (Jack's call
+leaves data Apple collects out of a developer's label. Out of v1: the sandbox (Jack's call
 store-sandbox = A, round 16).
 
 ## Name (30 characters at most)
