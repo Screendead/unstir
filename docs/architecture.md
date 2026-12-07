@@ -1347,7 +1347,8 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   "music", "sounds" and "haptics" (`Settings`, stored as `music.off`, `sounds.off` and `haptics.off`, each absent while
   on; Jack's call C17, round 13; a harnessed launch holds them and the letters in memory, `Settings.held`, never
   stored), "colour letters" (`Letters`), "supporter mark" once `Store.bought` (`Settings.supporter`, stored as
-  `supporter.off`, on until switched off), the analytics switch (`NeonToggle`, which calls
+  `supporter.off`, on until switched off; the mark shows by `Settings.supporterShown`, a pack owned and the switch on,
+  as a glint after the rings' wordmark, `docs/rings.md`, and ✦ after the share line's name), the analytics switch (`NeonToggle`, which calls
   `decide`) where the build has analytics, "restore purchases" (`Store.restore`, saying what it found as the cards do),
   "report a problem", a mail (`MailSheet`) to Info.plist's `SupportAddress` with `Log.url` attached as
   `unstir-log.txt` and `UnstirApp.device` in the body, or, with no account in Apple's Mail, `Log.url` handed to the
@@ -1434,6 +1435,8 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   of layers that hold those bitmaps and only move, scale and fade, with a hidden paging `UIScrollView` as the swipe,
   no display link and nothing running at rest (the `rest` tour counts zero main-thread work); `RingsMenu` is its
   SwiftUI host, laying the old menu's pack card, settings sheet and consent question over it. `RootView` builds it as the menu.
+  The supporter mark rides in `RingsView.State` (`supporter`, from `Store.bought` and the sheet's switch mirrored in
+  `RingsMenu`) and is drawn into the wordmark's bitmap; a flip of the switch alone swaps that one layer's bitmap.
 - **OpenWarm.swift** and **OpenProbe.swift**: a launch's first level open paid on the tap for the level screen's first
   SwiftUI build, its shaders' compile and the stored map's Metal pipeline. `OpenWarm.run`, once a process as the rings'
   launch art starts baking, draws the level screen once off screen with an `ImageRenderer` on an inert game (nothing

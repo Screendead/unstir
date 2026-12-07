@@ -36,7 +36,7 @@ menu-switch-landing.png  Plughole all at par, swiped to whirlpool (UNSTIR_TIERDE
 menu-switch-locked.png  Plughole all at par, swiped to whirlpool and on to vortex (UNSTIR_TIERDEMO), 20 of whirlpool's 30 solved: vortex is locked, so the list landed on its header, over the gate and its short list.
 menu-back-up.png  Up a notch from plughole 30 into whirlpool 01, then back: the menu on whirlpool, not plughole.
 card-back-solved.png  Back from Lens 02's result card after a solve, Lens's card up (UNSTIR_CARD): the card centred on 03, the row next › opens.
-rings-launch.png  The rings at rest on whirlpool, 14 of 27 solved (05, 09 and 12 over par), Lens owned: the sun in the ring with the tier, its count and level 15 dark on it, the daily's star over the ring four days running, three covers under it.
+rings-launch.png  The rings at rest on whirlpool, 14 of 27 solved (05, 09 and 12 over par), Lens owned, so the supporter mark after UNSTIR: the sun in the ring with the tier, its count and level 15 dark on it, the daily's star over the ring four days running, three covers under it.
 rings-locked.png  The rings on vortex, shut: its sun down, a dusk disc rimmed in the tier's blue, with what opens it; every bead dark.
 rings-bead.png  The rings on whirlpool, bead 09 tapped: a halo round it, and the middle names it, its best and par, and says tap again to play.
 rings-swipe.png  The rings stopped halfway from whirlpool to vortex (UNSTIR_RINGSPOSE=place:2.5): whirlpool's ring grown and fading, vortex's coming up small, the suns crossing, the floor's lines mid-run.
@@ -794,8 +794,8 @@ settings.png  Settings: music, sounds and haptics on, colour letters, restore pu
 settings-quiet.png  Settings with music and haptics off.
 settings-restored.png  The gear's sheet after a restore found nothing: nothing to restore on this Apple ID.
 settings-supporter.png  The gear's sheet with a pack owned: a supporter mark switch, on, under colour letters.
-menu-supporter.png  Menu with a pack owned: the supporter mark, a hairline four-pointed glint in plughole's sweep, after the title.
-menu-supporter-off.png  The same with the settings' supporter mark switched off: the title alone, as before any purchase.
+menu-supporter.png  The rings with a pack owned: the supporter mark, a hairline four-pointed glint in the wordmark's chrome, high after UNSTIR.
+menu-supporter-off.png  The same with the settings' supporter mark switched off: the wordmark alone, as before any purchase.
 menu-no-supporter.png  The same with nothing owned: no mark.
 settings-editors.png  The editors' build's settings: open every tier, every level and pack too, without buying, under colour letters, off.
 escapement-book-01.png  Escapement 1 as dealt: tri, clocks 0+, scramble 0:-1,1:+3,0:-1,2:-4.

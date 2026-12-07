@@ -261,7 +261,7 @@ final class Game {
     var shareText: String? {
         guard !level.archived else { return nil }
         guard let day = Share.day(of: level.id) else { return nil }
-        let bought: Bool = Store.shared.bought, supporter: Bool = bought && Settings.supporter
+        let supporter = Settings.supporterShown(bought: Store.shared.bought, on: Settings.supporter)
         return Share.text(day: day, moves: moves, par: par, firstTry: firstTry, clean: clean, undos: undos, resets: resets,
                           supporter: supporter)
     }

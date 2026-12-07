@@ -1,7 +1,7 @@
 # Copyright © 2026 Jack Lusher. All rights reserved.
 # The rings (docs/rings.md), the menu. Sourced in order by scripts/shots.sh.
 ringsBests=plughole:000000010000000000100010000,whirlpool:00001000100100,escapement:0,prism:00
-shot rings-launch "The rings at rest on whirlpool, 14 of 27 solved (05, 09 and 12 over par), Lens owned: the sun in the ring with the tier, its count and level 15 dark on it, the daily's star over the ring four days running, three covers under it." \
+shot rings-launch "The rings at rest on whirlpool, 14 of 27 solved (05, 09 and 12 over par), Lens owned, so the supporter mark after UNSTIR: the sun in the ring with the tier, its count and level 15 dark on it, the daily's star over the ring four days running, three covers under it." \
   MENU=rings TIER=whirlpool BESTS=$ringsBests DAILIES=4 OWNED=lens
 shot rings-locked "The rings on vortex, shut: its sun down, a dusk disc rimmed in the tier's blue, with what opens it; every bead dark." \
   MENU=rings TIER=whirlpool BESTS=$ringsBests DAILIES=4 OWNED=lens RINGSPOSE=ring:3
