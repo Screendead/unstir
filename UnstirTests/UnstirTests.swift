@@ -636,7 +636,7 @@ final class UnstirTests: XCTestCase {
         XCTAssertNil(solve(last.last!, tier: .charybdis))
     }
 
-    private static let shelf: [Offer] = [.pack(.lens), .pack(.escapement), .pack(.prism), .complete]
+    private static let shelf: [Offer] = [.everyPack, .pack(.lens), .pack(.escapement), .pack(.prism), .complete]
     private static func owning(_ packs: Set<Pack>) -> (Pack) -> Bool { { packs.contains($0) } }
 
     /// The pointer names the first pack on the shelf the player doesn't own, never the one just completed, and none

@@ -303,9 +303,9 @@ final class Analytics {
     func cardSeen(_ pack: Pack) { once("card", pack.rawValue) }
     func tasteFinished(_ pack: Pack) { once("taste", pack.rawValue) }
 
-    /// A verified purchase made on this phone, of a pack or Triptych I.
+    /// A verified purchase made on this phone, of a pack, Triptych I or the every-pack pass ("purchased.everypack").
     func purchased(_ productID: String) {
-        let name = productID == Pack.triptychID ? "complete" : Pack.allCases.first { $0.productID == productID }?.rawValue
+        let name = Offer.all.first { $0.productID == productID }?.key
         if let name { once("purchased", name) }
     }
 

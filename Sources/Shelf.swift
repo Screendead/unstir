@@ -2,10 +2,13 @@
 
 import SwiftUI
 
-/// What the shelf sells: a pack, or the bundle (`complete`), which grants `Pack.bundled`.
+/// What the shelf sells: a pack, the bundle (`complete`), which grants `Pack.bundled`, or the every-pack pass
+/// (`everyPack`), which grants every pack by rule, those added after its purchase too.
 enum Offer: Hashable, Sendable {
     /// The bundle's name wherever a player reads it, and the App Store's display name with it (Jack's pick, M1).
     static let bundleName = "Triptych I"
+    /// The pass's name, never translated, as the bundle's isn't; it never counts the packs (Jack, 2026-11-30).
+    static let passName = "Every Pack"
 
     /// A count of packs in words.
     static func countWord(_ n: Int) -> String {
@@ -19,16 +22,19 @@ enum Offer: Hashable, Sendable {
 
     case pack(Pack)
     case complete
+    case everyPack
 
-    static let all: [Offer] = Pack.allCases.map(Offer.pack) + [.complete]
+    /// The pass first, ahead of the packs and Triptych I (Jack, 2026-11-30).
+    static let all: [Offer] = [.everyPack] + Pack.allCases.map(Offer.pack) + [.complete]
 
     /// The covers the dock shows. A pack goes on sale only once it has levels past its taste, and the bundle only once
-    /// every pack it grants is on sale (Jack, 2026-10-26, S1); a build outside Release shows every cover, so the shop can
-    /// be looked at.
+    /// every pack it grants is on sale (Jack, 2026-10-26, S1); the pass, first, once any pack is; a build outside
+    /// Release shows every cover, so the shop can be looked at.
     static func shelf(release: Bool = Build.release, ready: (Pack) -> Bool = { $0.levels.count > $0.taste }) -> [Offer] {
         guard release else { return all }
         let sold = Pack.sold(release: release), packs = sold.filter(ready)
-        return packs.map(Offer.pack) + (Pack.bundled.allSatisfy(packs.contains) ? [.complete] : [])
+        guard !packs.isEmpty else { return [] }
+        return [.everyPack] + packs.map(Offer.pack) + (Pack.bundled.allSatisfy(packs.contains) ? [.complete] : [])
     }
 
     /// The pack a completion's card points to: the first on the shelf the player doesn't own, other than the one just
@@ -85,26 +91,54 @@ enum Offer: Hashable, Sendable {
     /// Whether this build sells it.
     var sold: Bool { pack.map { Pack.sold().contains($0) } ?? true }
 
-    /// Some of what it sells is still to come.
-    var arriving: Bool { (pack.map { [$0] } ?? Pack.bundled).contains { $0.levels.count < $0.planned } }
+    /// The packs it grants: a pack itself, Triptych I's `bundled`, and for the pass every pack that ships, by rule.
+    var grants: [Pack] {
+        switch self {
+        case .pack(let p): [p]
+        case .complete: Pack.bundled
+        case .everyPack: Pack.allCases.filter(\.ships)
+        }
+    }
 
-    /// A pack's prefix, or "complete", as the harness names it and the clip's file is named.
+    /// Some of what it sells is still to come.
+    var arriving: Bool { grants.contains { $0.levels.count < $0.planned } }
+
+    /// A pack's prefix, "complete" or "everypack", as the harness names it and the clip's file is named.
     init?(name: String) {
-        if name == "complete" { self = .complete } else if let p = Pack(rawValue: name) { self = .pack(p) } else { return nil }
+        switch name {
+        case "complete": self = .complete
+        case "everypack": self = .everyPack
+        default:
+            guard let p = Pack(rawValue: name) else { return nil }
+            self = .pack(p)
+        }
     }
 
     var key: String {
         switch self {
         case .pack(let p): p.rawValue
         case .complete: "complete"
+        case .everyPack: "everypack"
         }
     }
 
     var pack: Pack? { if case .pack(let p) = self { p } else { nil } }
 
-    var name: String { pack?.name ?? Offer.bundleName }
+    var name: String {
+        switch self {
+        case .pack(let p): p.name
+        case .complete: Offer.bundleName
+        case .everyPack: Offer.passName
+        }
+    }
 
-    var productID: String { pack?.productID ?? Pack.triptychID }
+    var productID: String {
+        switch self {
+        case .pack(let p): p.productID
+        case .complete: Pack.triptychID
+        case .everyPack: Pack.everyPackID
+        }
+    }
 
     var pitch: String {
         switch self {
@@ -114,6 +148,7 @@ enum Offer: Hashable, Sendable {
                                         comment: "Escapement's pitch, on its card")
         case .pack(.prism): String(localized: "each rod stirs only some colours", comment: "Prism's pitch, on its card")
         case .complete: String(localized: "three packs, for less", comment: "The bundle's pitch, on its card")
+        case .everyPack: String(localized: "every pack we release", comment: "The every-pack pass's pitch, on its card. Never a number of packs")
         }
     }
 
@@ -129,6 +164,8 @@ enum Offer: Hashable, Sendable {
                                    comment: "What Prism holds. Its levels counted")
         case .complete: String(localized: "\(Pack.named(Pack.bundled)) \u{00B7} \(Pack.bundled.map(\.planned).reduce(0, +)) levels",
                                comment: "What the bundle holds. Its packs, then their levels")
+        case .everyPack: String(localized: "\(Pack.named(Offer.everyPack.grants)), and every pack after",
+                                comment: "What the every-pack pass holds. The packs out now, then every later one. Never a number of packs")
         }
     }
 
@@ -146,6 +183,7 @@ enum Offer: Hashable, Sendable {
         case .pack(.escapement): [Color(0xF3EAD8), Color(0xD8402A)]
         case .pack(.prism): [Color(0xFF2A2A), Color(0x2AFF5A), Color(0x3A6BFF)]
         case .complete: [Color(0xFFC857), .neonCyan, Color(0xD8402A)]
+        case .everyPack: [Color(0xFFC857), .magenta, .neonCyan, Color(0x2AFF5A)]
         }
     }
 
@@ -156,6 +194,7 @@ enum Offer: Hashable, Sendable {
         case .pack(.escapement): Color(0xD8402A)
         case .pack(.prism): .white
         case .complete: .neonCyan
+        case .everyPack: Color(0xFFC857)
         }
     }
 
@@ -172,14 +211,16 @@ enum Offer: Hashable, Sendable {
 }
 
 extension Store {
-    /// The bundle is owned once its own product or every pack it grants is.
+    /// The bundle is owned once its own product or every pack it grants is. The pass only by its own product: owning
+    /// every pack out now owns none still to come.
     func state(_ offer: Offer) -> Purchase {
+        let l = harness ?? ledger
         switch offer {
         case .pack(let p): return state(p)
         case .complete:
-            let l = harness ?? ledger
             if Pack.bundled.allSatisfy({ l.state($0) == .owned }) { return .owned }
             return l.products[Pack.triptychID] ?? .unowned
+        case .everyPack: return l.products[Pack.everyPackID] ?? .unowned
         }
     }
 
@@ -490,7 +531,8 @@ struct PackCard: View {
                 ScrollViewReader { reader in
                     ScrollView {
                         VStack(alignment: .leading, spacing: 0) {
-                            (offer.pack == nil ? Text("BUNDLE", comment: "The bundle's card, over its name")
+                            (offer == .everyPack ? Text("PASS", comment: "The every-pack pass's card, over its name")
+                                : offer.pack == nil ? Text("BUNDLE", comment: "The bundle's card, over its name")
                                 : Text("PACK", comment: "A pack's card, over its name"))
                                 .font(.ui(.eyebrow)).tracking(2).foregroundStyle(Color.text3)
                                 .padding(.top, 12)
@@ -514,13 +556,13 @@ struct PackCard: View {
                                         .accessibilityActions {
                                             // The names' links, which a combined element may not offer VoiceOver.
                                             if offer.pack == nil {
-                                                ForEach(Pack.bundled, id: \.self) { pack in
+                                                ForEach(offer.grants, id: \.self) { pack in
                                                     Button("Open \(pack.name)") { onOffer(.pack(pack)) }
                                                 }
                                             }
                                         }
                                 }
-                                if offer.pack == nil, state != .owned, let saving = store.saving {
+                                if offer == .complete, state != .owned, let saving = store.saving {
                                     fact(String(localized: "save", comment: "The bundle's card: the key beside what it saves"),
                                          Text("\(saving) on the packs you don't have", comment: "The bundle's saving. A price"))
                                 }
@@ -557,6 +599,12 @@ struct PackCard: View {
                             .padding(.top, levels.isEmpty ? 0 : 16)
                             .id("buy")
                             .padding(.top, levels.isEmpty ? 0 : 16)
+                            // The pass first, ahead of Triptych I (Jack, 2026-11-30), on every card but its own.
+                            if store.ready, offer != .everyPack, state != .owned, store.canPay,
+                               store.state(.everyPack) != .owned, let pass = store.price(Pack.everyPackID),
+                               Offer.shelf().contains(.everyPack) {
+                                passLine(pass).padding(.top, 14)
+                            }
                             if store.ready, offer.pack != nil, state != .owned, store.canPay, let saving = store.saving,
                                Offer.shelf().contains(.complete) {
                                 completeLine(saving).padding(.top, 14)
@@ -667,7 +715,7 @@ struct PackCard: View {
         guard offer.pack == nil else { return Text(offer.holds) } // loc: verbatim localized by Offer
         // Pack names never translate, so each is found in the localized line.
         var s = AttributedString(offer.holds)
-        for pack in Pack.bundled {
+        for pack in offer.grants {
             guard let name = s.range(of: pack.name) else { continue }
             s[name].link = URL(string: "unstir-pack:\(pack.rawValue)")
             s[name].underlineStyle = Text.LineStyle(pattern: .dot)
@@ -788,7 +836,7 @@ struct PackCard: View {
                 HStack(spacing: 8) {
                     PulsingDot(colour: .amber)
                     (asked ? Text("waiting for approval", comment: "A pack's card: its Ask to Buy sent")
-                        : Text("\(Offer.bundleName) is waiting for approval", comment: "A pack's card: the bundle's Ask to Buy sent"))
+                        : Text("\(grantor) is waiting for approval", comment: "A pack's card: the bundle's Ask to Buy sent"))
                         .font(.ui(.headline)).foregroundStyle(Color.amber)
                 }
                 // Asking again failed, and the first request is still with the parent: the failure stands in for
@@ -798,7 +846,7 @@ struct PackCard: View {
                 } else {
                     (asked ? Text("Ask to Buy sent \u{00B7} tap asked to send it again",
                                   comment: "A pack's card: its Ask to Buy sent. Asked is the buy pill's word")
-                        : Text("\(offer.name) opens once \(Offer.bundleName) is approved.",
+                        : Text("\(offer.name) opens once \(grantor) is approved.",
                                comment: "A pack's card: the bundle's Ask to Buy sent. The pack, then the bundle"))
                         .font(.ui(.detail)).foregroundStyle(Color.text2)
                         .fixedSize(horizontal: false, vertical: true)
@@ -826,6 +874,11 @@ struct PackCard: View {
 
     private var unshared: Bool { offer.pack.map(store.unshared) ?? false }
 
+    /// What a pack waits on when its own product isn't asked for: Triptych I's request, else the pass's.
+    private var grantor: String {
+        (offer.pack.map { Pack.bundled.contains($0) && store.asked(.complete) } ?? true) ? Offer.bundleName : Offer.passName
+    }
+
     private func line(_ s: String, _ colour: Color, glow: Bool = true) -> some View {
         Text(s).font(.ui(.headline)).foregroundStyle(colour).shadow(color: colour.opacity(glow ? 0.6 : 0), radius: 4) // loc: verbatim localized by the caller
             .fixedSize(horizontal: false, vertical: true)
@@ -835,7 +888,7 @@ struct PackCard: View {
     @ViewBuilder private func action(_ state: Purchase) -> some View {
         if state == .owned {
             // The bundle has no levels of its own: its owner goes on in the first pack with a level left to play.
-            let pack = offer.pack == nil ? Pack.bundled.first(where: { Self.pickUp($0.levels) != nil }) : nil
+            let pack = offer.pack == nil ? offer.grants.first(where: { Self.pickUp($0.levels) != nil }) : nil
             if let level = pack.flatMap({ Self.pickUp($0.levels) }) ?? next {
                 let continues = Self.continues(pack?.levels ?? levels), name = pack?.name ?? offer.name
                 let title = switch (continues, pack) {
@@ -966,6 +1019,33 @@ struct PackCard: View {
                 Text(title) // loc: verbatim localized by the caller
                 // No price yet: what stands in for it is smaller and fainter.
                 if let trailing { Text(trailing).font(dim ? .ui(.detail) : .ui(.button)).opacity(dim ? 0.45 : 1) } // loc: verbatim the App Store's price, or localized by Pricing
+            }
+        }
+    }
+
+    /// The pass's line, as Triptych I's: its failure is said here, beside the button that tried.
+    private func passLine(_ price: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Button { buy(.everyPack) } label: {
+                (Text("or every pack we release\u{00A0}\u{00B7}\u{00A0}",
+                      comment: "A pack's card: buys the every-pack pass instead. Never a number of packs").foregroundStyle(Color.text3)
+                 + Text(verbatim: price.replacingOccurrences(of: " ", with: "\u{00A0}")).foregroundStyle(Color.text2) // loc: verbatim the App Store's price
+                 + Text(verbatim: " \u{203A}").foregroundStyle(Color.text3)) // loc: verbatim a chevron
+                .font(.ui(.detail))
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .hit(10, 8)
+            }
+            .buttonStyle(Sounding())
+            // The pass's own request is asked again only from its own card.
+            .disabled(buying || store.state(.everyPack) == .pending)
+            .accessibilityLabel(Text("Buy \(Offer.passName), every pack we release",
+                                     comment: "VoiceOver: a pack's card, the every-pack pass's button. Its name"))
+            .accessibilityValue(Text(verbatim: price)) // loc: verbatim the App Store's price
+            if store.state(.everyPack) == .failed {
+                Text("\(Offer.passName)'s purchase didn't go through").font(.ui(.detail, .semibold)).foregroundStyle(Color.magenta)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let why = store.failures[Pack.everyPackID]?.words { detail(why) }
             }
         }
     }
