@@ -287,18 +287,18 @@ Where it stands (2026-12-01): #322 took the list menu out, and with it stage 5's
 played in its leading half beside an empty trailing half. Branch `duo/split-without-list` fills it: the tank alone in
 the leading half, centred, at stage 1's glass (424 pt, 1273 px, every level but endless's 348; the four-tap limit a
 phone's), and the header, title, note, controls and the result or lost card stacked in the trailing half, as the
-tabletop stacks its upright half. **Recommendation for Jack, not decided:** this over the rings menu beside play. The
+tabletop stacks its upright half. **Jack's call (2026-12-07): A, as built**, as Claude recommended over the rings menu beside play. The
 rings are a full-screen scene (sky, sun, floor, about 23 to 31 MB of baked art at one size), so a second live
 `RingsView` in the half would bake a second set at the half's size and keep it resident beside the tank, need its
 own model reads, opening and swipe sounds held quiet beside play, and bring back the switch between levels (saving the
 playing try, letting go of a finger, parking cards) that #322 just removed; none of it can be judged without a Duo.
 It touches DUOMENU = B (the menu on the right): the tank stays left at stage 1's glass, and the right half is the
-level's own chrome, as D-layout = 3 first had it. Two calls change only if Jack accepts it: s5-chrome = B (chrome
+level's own chrome, as D-layout = 3 first had it. Two calls change with it: s5-chrome = B (chrome
 round the tank, "beside the menu"), and s5b-glass = A's per-list glasses (419 maelstrom, 415 Escapement, 394 Prism
-with letters), which become 424 for every level but endless. The PR waits for Jack, not CI. Review fixes: the
+with letters), which become 424 for every level but endless. Review fixes: the
 trailing half is narrower than the half round the tank was (359.5 pt open, 350 like a book, against 443.5), so at the
-type cap the longest notes (plughole 01, 06, 16, maelstrom 01) take three lines, and the split's caption keeps room
-for three; the card hangs under the header and title rather than over the whole half, which the card test now also
+type cap the longest notes (plughole 01, 06, 16, maelstrom 01) took three lines; Jack chose
+(2026-12-07) to shorten them, with four more that wrapped there, so the split's caption keeps two lines. The card hangs under the header and title rather than over the whole half, which the card test now also
 places like a book at accessibility5 (the play screen holds the cap's type, so it is the cap's card). Not yet seen:
 the `duo-open-*` shots (`scripts/shots.sh duo-`) and the tests need a Mac.
 
@@ -1060,7 +1060,7 @@ Closed: moved word for word to `docs/history.md`.
    F31, F32 and F33. Two lines depart from the inventory's words: endless's first tank says "Eight and it spills."
    (the inventory had "Eight spills."), and after the merge of N1's notes F31's and F32's sentences went in only where
    they add a rule, so M1 reads "One knob has seized. Turn the tank. Turns count as moves." and Escapement chapter 1's
-   rule "A clock ticks after every move. Each let-go is a move." Two calls for Jack came out of the review:
+   rule "A clock ticks after every move. Each let-go is a move." All three were shortened 2026-12-07. Two calls for Jack came out of the review:
    - The daily's "again" (from F18). A retry from the daily's card would save a second solve over its one counted
      try, so the PR leaves "again" off the daily's card, which keeps the daily as it was. The other ways: a retry
      from the card that plays as practice, saving nothing, or one that counts. Recommendation: off, as built. Jack's call P1 = B (2026-11-01): practice, saving nothing; built on `daily-again`, PR #105.

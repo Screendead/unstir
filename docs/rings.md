@@ -242,8 +242,8 @@ as the old dock's do (`Marks.line`).
 The rings are a whole screen in every window, the open Duo's wide one too, and never stand beside play: a level there
 plays alone, the tank in the leading half and its chrome in the trailing half (`PlayLayout`'s split). A second live
 `RingsView` beside a playing tank would bake its scene again at the half's size and keep both sets resident, and need
-the switch between levels the list had. This is Claude's recommendation over the list's old place, built but not
-decided: it waits on Jack's call against DUOMENU = B's menu on the right (2026-12-01; `HANDOFF.md`, the Duo's staged plan).
+the switch between levels the list had. Jack's call (2026-12-07, "The open Duo's right half" in `docs/decisions.md`)
+took this, as built, over DUOMENU = B's menu on the right.
 
 ## Step two, what is left
 
