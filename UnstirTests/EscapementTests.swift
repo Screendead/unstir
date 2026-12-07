@@ -30,7 +30,7 @@ import XCTest
         XCTAssertEqual(level.clocks.map(\.rod), [0])
         XCTAssertEqual(level.par, 2)
         XCTAssertEqual(level.budget, 2)
-        XCTAssertEqual(level.note, "Unstir in 2 ticks. A clock ticks after every move. Each let-go is a move.")
+        XCTAssertEqual(level.note, "Unstir in 2 ticks. A clock ticks after each let-go.")
         XCTAssertEqual(level.demo, tri("0:-3,1:+2"))
         XCTAssertTrue(Level.escapement.dropFirst().allSatisfy(\.demo.isEmpty))
     }
@@ -349,7 +349,7 @@ import XCTest
         XCTAssertEqual(Level.escapementChapters, ["The Clock", "Tempo", "Two Clocks", "Wound Back", "Grand Complication",
                                                   "Long Count", "Chronograph", "Retrograde", "Triple Calendar", "Countdown",
                                                   "Gear Train", "Dead Beat", "Fusee", "Tourbillon", "Perpetual"])
-        let rules = [1: " A clock ticks after every move. Each let-go is a move.", 7: " Sometimes the first move is to wait.",
+        let rules = [1: " A clock ticks after each let-go.", 7: " Sometimes the first move is to wait.",
                      13: " Two clocks tick in turn.", 19: " A wound-back clock ticks the other way.", 25: " Three clocks.",
                      2: " Tap wait: the clock ticks, nothing turns.", 31: " Not every loose seam is due.",
                      37: " Read both dials before every move.", 43: " One clock forward, one wound back.",
