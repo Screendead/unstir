@@ -167,7 +167,8 @@ extension Achievement {
     /// records.
     struct Record {
         var best: (String) -> Best? = { _ in nil }
-        /// Dailies with a best: only a first try saves one, in any order of days.
+        /// Dailies with a best from their own day: only a first try saves one, in any order of days. An archive day's
+        /// best is saved on any try, so it never counts.
         var dailies = 0
         /// Some daily's best is clean (`Game.clean`): only the daily shows clean, so only a daily earns No Wake (Jack,
         /// 2026-11-13).
@@ -183,7 +184,11 @@ extension Achievement {
             let clean = bests.filter { $0.key.hasPrefix("best.daily-") }.values.contains { v in
                 (v as? Data).flatMap { try? JSONDecoder().decode(Best.self, from: $0) }?.clean == true
             }
-            return Record(best: Best.load, dailies: bests.keys.filter { $0.hasPrefix("best.daily-") }.count,
+            let dailies = bests.filter {
+                $0.key.hasPrefix("best.daily-")
+                    && ($0.value as? Data).flatMap { try? JSONDecoder().decode(Best.self, from: $0) }?.archived != true
+            }.count
+            return Record(best: Best.load, dailies: dailies,
                           clean: clean, tankTurned: Best.tankTurned, swirled: Best.swirled, tanks: Best.tanks,
                           spilled: Best.spilled)
         }
