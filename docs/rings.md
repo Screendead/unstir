@@ -65,8 +65,8 @@ The mock-up is the source of truth for the look: `design/negative-space/world/ri
   old title's still hairline four-pointed glint, drawn to the wordmark's size (9 pt to its 23 pt letters, as 13 to the
   old title's 34), high after the R like a superscript, clipped to the wordmark's own chrome gradient (white into
   cyan at that height) over a 3 pt pink glow. The old menu drew it in the tier's sweep (13 pt, kept by Jack's call
-  R-mark); the size and colour here wait on Jack's call (HANDOFF to-do 48), the other option being the ring in
-  front's hue. It is part of the wordmark's bitmap (`.wordmark(supporter:)`), and
+  R-mark); the size and colour here are Jack's call of 2026-12-07 (A, over the ring in front's hue or the old
+  13 pt). It is part of the wordmark's bitmap (`.wordmark(supporter:)`), and
   the letters stand where they do without it. `RingsView.State.supporter` carries it: a purchase landing rebuilds
   the menu as any store change does, and the switch flipping behind the settings sheet swaps the wordmark's bitmap
   alone (`mark`), the ring in front and its picked bead untouched. Shots `menu-supporter`, `menu-supporter-off`,
