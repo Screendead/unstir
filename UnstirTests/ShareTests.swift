@@ -5,6 +5,9 @@ import XCTest
 
 private let first = 2026_10_25
 
+/// A line as the game shares it: with the link on its own last line once launch day sets it.
+private func linked(_ line: String) -> String { Share.url.isEmpty ? line : line + "\n" + Share.url }
+
 final class ShareTests: XCTestCase {
     func testDailiesNumberFromTheFirstDay() {
         XCTAssertEqual(Share.number(first, from: first), 1)
@@ -16,23 +19,34 @@ final class ShareTests: XCTestCase {
         XCTAssertNil(Share.number(2026_10_24, from: first))
     }
 
+    /// The link is the App Store page under the shares' own campaign, and none until both values are set.
+    func testTheLinkIsTheAppStorePageUnderTheSharesCampaign() {
+        XCTAssertEqual(Share.link(appID: "123456789", providerToken: "987654"),
+                       "https://apps.apple.com/app/id123456789?pt=987654&ct=daily-share")
+        XCTAssertEqual(Share.link(appID: "123456789", providerToken: nil), "")
+        XCTAssertEqual(Share.link(appID: nil, providerToken: "987654"), "")
+        XCTAssertEqual(Share.text(day: 2026_10_25, moves: 3, par: 3, firstTry: true, clean: true, undos: 0, resets: 0,
+                                  firstDay: first, url: "https://apps.apple.com/app/id1"),
+                       "Unstir #1 \u{00B7} \u{25CF}\u{25CF}\u{25CF} \u{00B7} 3 moves (par 3) \u{00B7} clean\nhttps://apps.apple.com/app/id1")
+    }
+
     /// Until launch day is set, and on a day before it, the line names the date.
     func testUntilLaunchDayIsSetTheLineNamesTheDate() {
         XCTAssertNil(Share.number(2026_10_25, from: nil))
         XCTAssertEqual(Share.text(day: 2026_10_25, moves: 3, par: 3, firstTry: true, clean: true, undos: 0, resets: 0, firstDay: nil),
-                       "Unstir 2026-10-25 \u{00B7} \u{25CF}\u{25CF}\u{25CF} \u{00B7} 3 moves (par 3) \u{00B7} clean")
+                       linked("Unstir 2026-10-25 \u{00B7} \u{25CF}\u{25CF}\u{25CF} \u{00B7} 3 moves (par 3) \u{00B7} clean"))
         XCTAssertEqual(Share.text(day: 2026_09_28, moves: 3, par: 3, firstTry: true, clean: true, undos: 0, resets: 0, firstDay: first),
-                       "Unstir 2026-09-28 \u{00B7} \u{25CF}\u{25CF}\u{25CF} \u{00B7} 3 moves (par 3) \u{00B7} clean")
+                       linked("Unstir 2026-09-28 \u{00B7} \u{25CF}\u{25CF}\u{25CF} \u{00B7} 3 moves (par 3) \u{00B7} clean"))
     }
 
     /// A player who owns a pack carries the supporter mark after the daily's name.
     func testTheSupporterMarkFollowsTheName() {
         XCTAssertEqual(Share.text(day: 2026_10_25, moves: 3, par: 3, firstTry: true, clean: true, undos: 0, resets: 0,
                                   supporter: true, firstDay: nil),
-                       "Unstir 2026-10-25 \u{2726} \u{00B7} \u{25CF}\u{25CF}\u{25CF} \u{00B7} 3 moves (par 3) \u{00B7} clean")
+                       linked("Unstir 2026-10-25 \u{2726} \u{00B7} \u{25CF}\u{25CF}\u{25CF} \u{00B7} 3 moves (par 3) \u{00B7} clean"))
         XCTAssertEqual(Share.text(day: 2026_11_04, moves: 1, par: 1, firstTry: false, clean: false, undos: 0, resets: 0,
                                   supporter: true, firstDay: 2026_10_25),
-                       "Unstir #11 \u{2726} \u{00B7} \u{25CF}\u{25CF}\u{25CB} \u{00B7} practice \u{00B7} 1 move (par 1)")
+                       linked("Unstir #11 \u{2726} \u{00B7} \u{25CF}\u{25CF}\u{25CB} \u{00B7} practice \u{00B7} 1 move (par 1)"))
     }
 
     func testTheNumberFollowsTheDailysOwnDay() throws {
@@ -48,16 +62,16 @@ final class ShareTests: XCTestCase {
 
     func testTheLineSaysMovesAgainstParAndHowItWent() {
         XCTAssertEqual(Share.text(day: 2026_10_25, moves: 7, par: 6, firstTry: true, clean: false, undos: 0, resets: 0, firstDay: first),
-                       "Unstir #1 \u{00B7} \u{25CF}\u{25CB}\u{25CB} \u{00B7} 7 moves (par 6)")
+                       linked("Unstir #1 \u{00B7} \u{25CF}\u{25CB}\u{25CB} \u{00B7} 7 moves (par 6)"))
         XCTAssertEqual(Share.text(day: 2026_11_04, moves: 1, par: 1, firstTry: true, clean: true, undos: 0, resets: 0, firstDay: first),
-                       "Unstir #11 \u{00B7} \u{25CF}\u{25CF}\u{25CF} \u{00B7} 1 move (par 1) \u{00B7} clean")
+                       linked("Unstir #11 \u{00B7} \u{25CF}\u{25CF}\u{25CF} \u{00B7} 1 move (par 1) \u{00B7} clean"))
         XCTAssertEqual(Share.text(day: 2026_10_26, moves: 6, par: 6, firstTry: true, clean: false, undos: 2, resets: 1, firstDay: first),
-                       "Unstir #2 \u{00B7} \u{25CF}\u{25CF}\u{25CB} \u{00B7} 6 moves (par 6) \u{00B7} 2 undos \u{00B7} 1 reset")
+                       linked("Unstir #2 \u{00B7} \u{25CF}\u{25CF}\u{25CB} \u{00B7} 6 moves (par 6) \u{00B7} 2 undos \u{00B7} 1 reset"))
     }
 
     func testPracticeSaysSo() {
         XCTAssertEqual(Share.text(day: 2026_10_27, moves: 6, par: 6, firstTry: false, clean: false, undos: 1, resets: 0, firstDay: first),
-                       "Unstir #3 \u{00B7} \u{25CF}\u{25CF}\u{25CB} \u{00B7} practice \u{00B7} 6 moves (par 6) \u{00B7} 1 undo")
+                       linked("Unstir #3 \u{00B7} \u{25CF}\u{25CF}\u{25CB} \u{00B7} practice \u{00B7} 6 moves (par 6) \u{00B7} 1 undo"))
     }
 
     @MainActor func testADailysSolveSharesItsDots() {
@@ -72,7 +86,7 @@ final class ShareTests: XCTestCase {
         game.commit(rod: 0, steps: +3)
         game.commit(rod: 2, steps: -3)
         XCTAssertTrue(game.solved)
-        XCTAssertEqual(game.shareText, "Unstir 2026-11-01 \u{00B7} \u{25CF}\u{25CB}\u{25CB} \u{00B7} 3 moves (par 2) \u{00B7} 1 undo")
+        XCTAssertEqual(game.shareText, linked("Unstir 2026-11-01 \u{00B7} \u{25CF}\u{25CB}\u{25CB} \u{00B7} 3 moves (par 2) \u{00B7} 1 undo"))
         XCTAssertNil(Game(level: Level.plughole[0]).shareText)
     }
 
@@ -85,7 +99,7 @@ final class ShareTests: XCTestCase {
         game.commit(rod: 0, steps: -4)
         XCTAssertTrue(game.solved)
         XCTAssertFalse(game.counts)
-        XCTAssertEqual(game.shareText, "Unstir 2026-11-02 \u{00B7} \u{25CF}\u{25CF}\u{25CB} \u{00B7} practice \u{00B7} 1 move (par 1)")
+        XCTAssertEqual(game.shareText, linked("Unstir 2026-11-02 \u{00B7} \u{25CF}\u{25CF}\u{25CB} \u{00B7} practice \u{00B7} 1 move (par 1)"))
     }
 
     /// "again" on the daily's card plays it as practice: it saves no best, so the first try's stands, and no streak
@@ -116,7 +130,7 @@ final class ShareTests: XCTestCase {
         XCTAssertNil(game.bests)
         XCTAssertEqual(Daily.run(today: day), 1)
         XCTAssertTrue(Best.started(id))
-        XCTAssertEqual(game.shareText, "Unstir 2026-11-03 \u{00B7} \u{25CF}\u{25CF}\u{25CB} \u{00B7} practice \u{00B7} 1 move (par 1) \u{00B7} 1 reset")
+        XCTAssertEqual(game.shareText, linked("Unstir 2026-11-03 \u{00B7} \u{25CF}\u{25CF}\u{25CB} \u{00B7} practice \u{00B7} 1 move (par 1) \u{00B7} 1 reset"))
     }
 
     /// Only "again" after a daily's solve makes practice: a reset mid-try, or another level's again, keeps the first try.
