@@ -46,31 +46,68 @@ jobs:
       # time; xcodebuild's phase and task lines pass too, so the log's timestamps show when each began. grep holds
       # piped lines back in blocks, which stamps a few minutes' lines with one time, unless it flushes each.
       # `shell: bash` adds pipefail; without it the step's status is grep's, which passes once any test has run.
+      #
+      # The simulator boots beside the compile, but never beside the build's planning: booting beside the cache's
+      # restore slowed its untar from 3 to 124 s, and beside a build's planning one build description took 164 s
+      # against 3 to 5 s. So the boot waits in the background for the build's first compile task in the log, then
+      # looks the device up and boots it. A first boot is heavy (widgets, posters and daemons ran the host's load to
+      # 280 to 600 on 2026-12-01) and goes on well past `bootstatus`: booted after the build, the boot step took 108 to
+      # 116 s and the warm-up 87 to 340 s (runs 46648251549, 46651218393 and 46651223327, each after a 150 to 180 s
+      # build that recompiled Sources). So that the compile keeps the CPU, the simulator's processes (its launchd_sim
+      # and that launchd's children) are held at nice 20 while the build runs, laid on every 2 s as new ones start,
+      # and set back to 0 when it ends, so the tests run at the usual priority. Expected, measured only on the PR that
+      # made this: most of the boot and its settling hidden in the build, and the build somewhat slower beside it, as
+      # the hold shares out the CPU but not the disk or the memory. The step prints when the boot began.
       - name: Build for testing
         shell: bash
         run: |
-          scripts/test-store.sh build-for-testing -showBuildTimingSummary COMPILER_INDEX_STORE_ENABLE=NO | tee "$RUNNER_TEMP/build.log" | grep --line-buffered -E "^([A-Za-z*]|.*(error|warning):)"
-      # The simulator boots once the build is done. Booting beside it can stall the build (one build description took
-      # 164 s, against 3 to 5 s without it) for far more than the 20 s of a cache hit's build it could hide. The id goes
-      # to the test step in a file, empty if none is found, so that step fails.
+          log=$RUNNER_TEMP/build.log; built=$RUNNER_TEMP/built; : > "$log"
+          hold() { for l in $(pgrep -x launchd_sim); do sudo -n renice "$1" -p "$l" $(pgrep -P "$l") > /dev/null 2>&1 || true; done; }
+          boot() {
+            until grep -qE '^((CompileMetalFile|SwiftDriver|SwiftCompile|CompileAssetCatalogVariant) |\*\* )' "$log"; do
+              [[ -e $built ]] && { echo "the build ended before its first compile task, so the boot step boots"; return; }
+              sleep 1
+            done
+            echo "boot began ${SECONDS} s into the build"
+            udid=$(xcrun simctl list devices available | grep 'iPhone' | grep 'Pro Max (' | head -1 | grep -oE '[0-9A-F-]{36}' || true)
+            echo "$udid" > "$RUNNER_TEMP/udid"
+            [[ -n $udid ]] || return
+            xcrun simctl boot "$udid" &
+            until [[ -e $built ]]; do hold 20; sleep 2; done
+            echo "build ended at ${SECONDS} s, simulator $(xcrun simctl list devices | grep -F "$udid" | grep -oE '\((Booted|Booting|Shutdown)\)' || echo 'state unknown')"
+          }
+          trap 'touch "$built"' EXIT
+          boot > "$RUNNER_TEMP/boot.log" 2>&1 &
+          scripts/test-store.sh build-for-testing -showBuildTimingSummary COMPILER_INDEX_STORE_ENABLE=NO | tee "$log" | grep --line-buffered -E "^([A-Za-z*]|.*(error|warning):)"
+          touch "$built"; wait; hold 0
+          cat "$RUNNER_TEMP/boot.log"
+      # Waits for the boot the build step began, or boots the simulator if that never began. The id goes to the test
+      # step in a file, so that step reads no device list.
       - name: Boot the simulator
+        shell: bash
         run: |
-          udid=$(xcrun simctl list devices available | grep 'iPhone' | grep 'Pro Max (' | head -1 | grep -oE '[0-9A-F-]{36}' || true)
-          echo "$udid" > "$RUNNER_TEMP/udid"
-          xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b > /dev/null
+          udid=$(cat "$RUNNER_TEMP/udid" 2> /dev/null || true)
+          if [[ -z $udid ]]; then
+            udid=$(xcrun simctl list devices available | grep 'iPhone' | grep 'Pro Max (' | head -1 | grep -oE '[0-9A-F-]{36}' || true)
+            echo "$udid" > "$RUNNER_TEMP/udid"
+          fi
+          [[ -n $udid ]] || { echo "no Pro Max simulator" >&2; exit 1; }
+          SECONDS=0; xcrun simctl bootstatus "$udid" -b > /dev/null; echo "waited ${SECONDS} s for the boot"
       # The first launch after a boot has taken the simulator 218 s against 2 s (2026-11-13, in xcodebuild's own
       # launch of the test host, with nothing logged), so the app is launched once here, where each part is timed
-      # and the host's load printed either side: a stall then has a step and a busiest process to its name.
+      # and the host's load printed either side: a stall then has a step and a busiest process to its name. Listing
+      # the busiest processes took 1 to 43 s at the loads above, so the lists are taken beside the install and the
+      # tests and printed after them.
       - name: Warm the simulator
         shell: bash
         run: |
           udid=$(cat "$RUNNER_TEMP/udid")
           app=build/store/Build/Products/Debug-iphonesimulator/Unstir.app
-          load() { uptime; ps -Aro %cpu,etime,comm | awk 'NR <= 8 { n = split($0, part, "/"); print $1, $2, part[n] }'; }
-          load
+          load() { ps -Aro %cpu,etime,comm | awk 'NR <= 8 { n = split($0, part, "/"); print $1, $2, part[n] }'; }
+          uptime; load > "$RUNNER_TEMP/load-before.txt" 2>&1 &
           SECONDS=0; xcrun simctl install "$udid" "$app"; echo "install ${SECONDS} s"
           SECONDS=0; xcrun simctl launch "$udid" com.screendead.Unstir; echo "launch ${SECONDS} s"
-          load
+          uptime; load > "$RUNNER_TEMP/load-after.txt" 2>&1 &
           xcrun simctl terminate "$udid" com.screendead.Unstir || true
       # The StoreKit tests and First Stir's suite (out of v1; its vignette render alone takes two minutes) run nightly
       # on master (nightly.yml).
@@ -100,3 +137,6 @@ jobs:
       - name: Slowest tests
         if: always()
         run: scripts/ci-times.sh "$RUNNER_TEMP/test.log"
+      - name: Busiest processes around the warm launch
+        if: always()
+        run: for f in before after; do echo "$f the launch:"; cat "$RUNNER_TEMP/load-$f.txt" 2> /dev/null || true; done
