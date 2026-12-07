@@ -1148,8 +1148,9 @@ TestFlight is ready, not earlier; that gives the first year the most selling tim
   State, 2026-12-01: every step is done, by Jack's word on his calls page that day; the build that passed review
   is version 1.0, build 20261118.2202. Details in `HANDOFF.private.md`.
 - Declared Age Range's entitlement: `AGE_RANGE=YES` signs it in and `scripts/archive-ios.sh` sets it (2026-11-12).
-  Still owed: the first signed archive shows the App ID takes it (the script refuses to export one without it); then
-  make `AGE_RANGE` default to YES for phone builds too, without asking (Jack, 2026-11-15).
+  The build that passed review (1.0, 20261118.2202) was archived with it, so the App ID takes it; `AGE_RANGE` now
+  defaults to YES for every phone build (`AGE_RANGE[sdk=iphoneos*]` in `Config/Unstir.xcconfig`), NO for the
+  simulator, as Jack asked without asking again (2026-11-15). Branch `scripts/age-range-default`, 2026-12-07.
 - Before each paid pack ships, send Apple the significant-change notice Texas requires (a new purchase is one). The
   pass (to-do 75) is one too, and each later pack (to-do 76).
 - Once a year, with the ICO renewal (remind Jack): delete Unstir support mail and logs older than 12 months, and
