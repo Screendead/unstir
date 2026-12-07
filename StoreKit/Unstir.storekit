@@ -23,7 +23,7 @@
       "internalID": "6740000002",
       "localizations": [
         {
-          "description": "25 panels where some rods zoom",
+          "description": "90 panels where some rods zoom",
           "displayName": "Lens",
           "locale": "en_US"
         }
@@ -38,7 +38,7 @@
       "internalID": "6740000003",
       "localizations": [
         {
-          "description": "30 problems with clocks in them",
+          "description": "90 problems with clocks in them",
           "displayName": "Escapement",
           "locale": "en_US"
         }
@@ -53,7 +53,7 @@
       "internalID": "6740000005",
       "localizations": [
         {
-          "description": "30 specimens in three colours",
+          "description": "90 specimens in three colours",
           "displayName": "Prism",
           "locale": "en_US"
         }

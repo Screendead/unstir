@@ -1,6 +1,7 @@
 # App Store page
 
-Counts pending (2026-12-01): the packs' level counts are still moving, so every count here is updated once the level work settles.
+Counts updated 2026-12-07 against `master`: Lens 90 panels, Escapement 90 problems, Prism 90 specimens (`Pack.planned`,
+`Pack.levels`), and five free tiers of 30.
 
 Drafted 2026-10-27; Jack's calls ST1 to ST7 applied 2026-10-29, each A, so each section holds the chosen text and the
 options set aside under it. Revised 2026-11-13 against the game as built: every passage changed that day is marked
@@ -17,8 +18,8 @@ Store Connect and the hosted pages, never into a tracked file. The same goes for
 
 What it is true to: `master` on 2026-11-18, built for release with its tracked defaults (no analytics and iCloud sync
 off, Game Center on): five tiers of 30 levels, 150 free, Charybdis the fifth (Jack, 2026-11-28), the daily with its frost days, endless, the daily archive and the
-supporter mark that any purchase opens, and the three packs as built, Lens's 25 panels, Escapement's 30 problems and
-Prism's 30 specimens, with Triptych I. First Stir is out of v1 and compiled out of Release. Built but off in v1, so left
+supporter mark that any purchase opens, and the three packs as built, Lens's 90 panels, Escapement's 90 problems and
+Prism's 90 specimens, with Triptych I. First Stir is out of v1 and compiled out of Release. Built but off in v1, so left
 out of the copy: iCloud sync of bests (`ICLOUD = NO`); turning it on changes the description's last line and the
 privacy policy. Game Center ships on (Jack, 2026-11-18): the last line drops "and the game sends nothing" and says "No
 account to make", and the policy has a Game Center section; the label stays Data Not Collected, as Apple's guidance
@@ -90,9 +91,9 @@ PACKS
 
 Three packs add their own pictures, tanks and rules. The first three levels of each are free to play.
 
-- Lens, 25 panels: some rods zoom instead of turning. Read how far a picture has grown against a halftone dot screen that never lies about scale.
-- Escapement, 30 problems: composed problems with clocks in them. A clock's rod ticks a step by itself after every move you make, on a budget of ticks. Time your heals so every tick finds its seam, and tap wait to let the clocks tick while nothing turns.
-- Prism, 30 specimens: every picture is drawn three times, in red, green and blue light, and each rod stirs only some of the colours. Unstir until the ghosts snap back into one white line.
+- Lens, 90 panels: some rods zoom instead of turning. Read how far a picture has grown against a halftone dot screen that never lies about scale.
+- Escapement, 90 problems: composed problems with clocks in them. A clock's rod ticks a step by itself after every move you make, on a budget of ticks. Time your heals so every tick finds its seam, and tap wait to let the clocks tick while nothing turns.
+- Prism, 90 specimens: every picture is drawn three times, in red, green and blue light, and each rod stirs only some of the colours. Unstir until the ghosts snap back into one white line.
 
 Triptych I unlocks Lens, Escapement and Prism in one purchase. Packs and Triptych I can be shared with your family through Family Sharing. Any purchase also opens the archive of past dailies and adds a small supporter mark by the title and in your share line, which you can switch off.
 
@@ -106,8 +107,8 @@ Choices and checks in it:
   family-shareable, and the store code handles family grants. Turn it on for each in App Store Connect too; once on it
   can't be turned off (check).
 - **Prices.** Left out: they vary by storefront and the store shows them beside each purchase.
-- **Pack sizes.** In, each in its pack's own noun as its card counts it (`Pack.counted`): Lens 25 panels, Escapement 30
-  problems, Prism 30 specimens (proposed 2026-11-13).
+- **Pack sizes.** In, each in its pack's own noun as its card counts it (`Pack.counted`): Lens 90 panels, Escapement 90
+  problems, Prism 90 specimens (proposed 2026-11-13; the counts updated 2026-12-07).
 - **Frost days and maelstrom's plans** (proposed 2026-11-13). Both shipped on 2026-11-12. The maelstrom line says
   "some levels" without naming rows, as which rows need a plan is still Jack's to see. Frost days are in the code from
   2026-10-01 to 2029-12-31, 164 of those 1,188 days, one in 7.2.
@@ -264,9 +265,9 @@ the segments' whole 27.6 s, the four round whirlpool 03 giving up the same share
 
   | Product id | Reference name | Display name | Description | Chars |
   |---|---|---|---|---|
-  | `com.screendead.Unstir.pack.lens` | Lens | Lens | 25 panels where some rods zoom | 30 |
-  | `com.screendead.Unstir.pack.escapement` | Escapement | Escapement | 30 problems with clocks in them | 31 |
-  | `com.screendead.Unstir.pack.prism` | Prism | Prism | 30 specimens in three colours | 29 |
+  | `com.screendead.Unstir.pack.lens` | Lens | Lens | 90 panels where some rods zoom | 30 |
+  | `com.screendead.Unstir.pack.escapement` | Escapement | Escapement | 90 problems with clocks in them | 31 |
+  | `com.screendead.Unstir.pack.prism` | Prism | Prism | 90 specimens in three colours | 29 |
   | `com.screendead.Unstir.triptych1` | Triptych I | Triptych I | Lens, Escapement and Prism | 26 |
 
   The reference name is App Store Connect's own, never shown to players. `StoreKit/Unstir.storekit`, the local test
