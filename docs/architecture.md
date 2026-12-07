@@ -1213,6 +1213,17 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   `archived`, again is no practice, and it has no share line or next daily's time; but a day that kept a best on its
   day keeps it, the archive replaying it as practice (`Game.counts`), so the archive never moves `Daily.run`.
   `Resume.known` holds its days, so a try left there survives a launch.
+- **Share.swift** holds the daily's share line (`Share.text`, which `Game.shareText` calls on the daily's own day):
+  the name, "Unstir #n" counted in whole UTC calendar days from daily #1 (`Share.number`), or the date before it or
+  while it is unset; ✦ for a supporter; the three dots; the words; and the link on its own last line. The link is the
+  App Store page itself, tagged with App Store Connect's campaign tokens so its analytics count the installs shares
+  bring, and there is no hosted share page (Jack's call, 2026-12-07: option A; M2 = A): `Share.link` forms
+  `https://apps.apple.com/app/id<appID>?pt=<providerToken>&ct=daily-share` (`Share.campaign`). Apple counts a
+  campaign only with both the provider token, the account's own `pt=` from any campaign link App Store Connect
+  generates, and the campaign token. Launch day sets the three values at the top, `appID`, `providerToken` and
+  `firstDay` (the launch-day branch); until both link values are set `Share.url` is empty and the line has no link,
+  and until `firstDay` is set it names the date. `ShareTests` compare lines through `linked`, so setting them breaks
+  no test.
 - **Shelf.swift** holds the shelf (Jack's pick, round 3, S2: a dock of live covers) and the cards. `Offer` is a pack or
   the bundle, with its card's words and colours. The packs show on the rings once plughole 09 is solved, a pack is
   owned or asked for, or under the developer unlock (`PackDock.shown`, Jack's call C5, round 13), each offer on
