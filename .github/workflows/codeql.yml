@@ -1,8 +1,9 @@
 # Copyright © 2026 Jack Lusher. All rights reserved.
 name: CodeQL
 
-# Swift takes about 18 minutes under CodeQL, so it is scanned on merges to master and weekly; pull requests get the
-# workflow scan alone. No paths-ignore: a master ruleset that requires code scanning can't merge a PR it skipped.
+# Swift is slow under CodeQL (18.6 minutes' build for 14 files on 2026-10-26; at 100 files, two architectures, it ran
+# past 30 every week from 2026-11-02), so it is scanned on merges to master, weekly and on dispatch; pull requests get
+# the workflow scan alone. No paths-ignore: a master ruleset that requires code scanning can't merge a PR it skipped.
 on:
   pull_request:
     branches: [master]
@@ -10,6 +11,7 @@ on:
     branches: [master]
   schedule:
     - cron: '0 6 * * 1'
+  workflow_dispatch:
 
 concurrency:
   group: codeql-${{ github.head_ref || github.ref }}-${{ github.event_name }}
@@ -19,7 +21,8 @@ jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
     runs-on: ${{ matrix.language == 'swift' && 'macos-26' || 'ubuntu-latest' }}
-    timeout-minutes: 30
+    # Twice the 30 minutes that cut off every Swift scan from 2026-11-02 to 11-30 while it built two architectures.
+    timeout-minutes: 60
     permissions:
       security-events: write
       contents: read
@@ -36,14 +39,22 @@ jobs:
           build-mode: ${{ matrix.language == 'swift' && 'manual' || 'none' }}
       # Under CodeQL's build tracing, Xcode reports the Metal toolchain missing, though the Test job compiles the same
       # shaders. CodeQL doesn't read Metal, and Swift finds the shaders by name at run time, so the build leaves them out.
+      # A generic simulator destination builds arm64 and x86_64 (ONLY_ACTIVE_ARCH is NO without a device), and CodeQL
+      # traced and extracted both: one architecture is the same source, as test-store.sh builds it. Untraced, the
+      # nightly iOS 27 job's cold build of app and tests took 2 minutes (2026-12-07); the tracing is the rest. The
+      # index store is work CodeQL never reads. Task lines pass the filter, so a run cut off shows what it was
+      # compiling, and the timing summary where a finished one spent its time; `shell: bash` gives pipefail.
       - name: Build
         if: matrix.language == 'swift'
+        shell: bash
         run: |
           curl -sSL https://github.com/yonaskolb/XcodeGen/releases/download/2.46.0/xcodegen.zip -o "$RUNNER_TEMP/xcodegen.zip"
           unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
           "$RUNNER_TEMP/xcodegen/bin/xcodegen" generate --quiet
           xcodebuild build -project Unstir.xcodeproj -scheme Unstir -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath build CODE_SIGNING_ALLOWED=NO EXCLUDED_SOURCE_FILE_NAMES='*.metal' -quiet
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO EXCLUDED_SOURCE_FILE_NAMES='*.metal' ARCHS=arm64 \
+            COMPILER_INDEX_STORE_ENABLE=NO -showBuildTimingSummary \
+            | grep --line-buffered -E "^([A-Za-z*]|.*(error|warning):)"
       - uses: github/codeql-action/analyze@v4
         with:
           category: /language:${{ matrix.language }}
