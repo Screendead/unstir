@@ -82,9 +82,10 @@ Claude's items for the launch, each its own later PR; this list records them. Ow
   `{{DEVELOPER_NAME}}`, `{{CONTACT_ADDRESS}}`, `{{EMAIL_PROVIDER}}`, `{{EMAIL_PROVIDER_COUNTRY}}` and `{{WEB_HOST}}`,
   each filled only at publishing, off the repo (C17 = A); none can be filled from the repo. Its missing legal basis is
   still open (loose ends). Then `POLICY_URL` points at the hosted page. Waits on the host.
-- **Store copy counts.** `docs/store-page.md`, the StoreKit descriptions and every player-facing count. The store page
+- ~~**Store copy counts.** `docs/store-page.md`, the StoreKit descriptions and every player-facing count. The store page
   still says Lens 25, Escapement 30, Prism 30, where `master` has 90 each and more are being added. Waits on the level
-  agents finishing.
+  agents finishing.~~ Done 2026-12-07, #329: the store page, StoreKit, the featuring nomination, the shot cases and
+  architecture's examples say 90 each; the game's own counts come from `Pack.counted` and were already right.
 - **iPad prototype** (Jack, 2026-12-01, "iPad prototype"): build it now, with before and after shots to Jack by
   mid-December; it ships at launch only if impeccable by 8 January 2027, else as the first update (F6). It strengthens the pitch and
   featuring. Mac stays unpromised: pointer input needs a rethink.
@@ -879,16 +880,9 @@ Closed: moved word for word to `docs/history.md`.
     The list menu went in #322 and the rings never drew the glint, so the switch did nothing on the menu. Built
     2026-12-01 on `rings/supporter-mark`: the glint after the rings' wordmark, with VoiceOver's title header saying
     "Unstir, supporter" as the old title did (`docs/rings.md`). The show rule (a purchase and the switch on) is as
-    M6 built it. **Its look is a call for Jack, not settled:** R-mark = A kept the glint as built, 13 pt in the
-    tier's sweep with the tier's glow, and the rings change what the player sees. Recommendation, awaiting Jack:
-    **A**, as built on the branch: 9 pt (13 to the old 34 pt title as 9 to the wordmark's 23 pt letters), high after
-    the R like a superscript, clipped to the wordmark's white-into-cyan chrome over a fixed 3 pt pink glow, so it
-    reads as part of the title. **B**: the same glint and size in the ring in front's hue (`RingsHue`, as the
-    chevrons take) with that hue's glow, nearest the old tier sweep; costs a wordmark bitmap per ring, swapped as the
-    rings step, and the title changes colour while the chrome letters don't. **C**: the old 13 pt size in either
-    colour. Before and after: the old `menu-supporter` shot (master before #322) beside the branch's. The PR lists it
-    under calls for Jack, so it waits for him rather than merging on the standing permission; the decision row goes
-    in `docs/decisions.md` once he picks.
+    M6 built it. Jack's call (2026-12-07, calls page): **A**, as built: 9 pt, high after the wordmark's R like a
+    superscript, in the wordmark's white-into-cyan chrome over a fixed 3 pt pink glow. Merged 2026-12-07 (PR #325).
+    Shots on the Mac: `scripts/shots.sh menu-supporter`.
 49. The daily share line (plan step 2), separate from sharing, before TestFlight.
    Merged 2026-10-25 (PR #24). Jack's call (2026-10-25, D1): daily #1 is launch day; until `Share.firstDay` is set,
    the line shows the date instead of a number.
@@ -1152,8 +1146,9 @@ TestFlight is ready, not earlier; that gives the first year the most selling tim
   State, 2026-12-01: every step is done, by Jack's word on his calls page that day; the build that passed review
   is version 1.0, build 20261118.2202. Details in `HANDOFF.private.md`.
 - Declared Age Range's entitlement: `AGE_RANGE=YES` signs it in and `scripts/archive-ios.sh` sets it (2026-11-12).
-  Still owed: the first signed archive shows the App ID takes it (the script refuses to export one without it); then
-  make `AGE_RANGE` default to YES for phone builds too, without asking (Jack, 2026-11-15).
+  The build that passed review (1.0, 20261118.2202) was archived with it, so the App ID takes it; `AGE_RANGE` now
+  defaults to YES for every phone build (`AGE_RANGE[sdk=iphoneos*]` in `Config/Unstir.xcconfig`), NO for the
+  simulator, as Jack asked without asking again (2026-11-15). Branch `scripts/age-range-default`, 2026-12-07.
 - Before each paid pack ships, send Apple the significant-change notice Texas requires (a new purchase is one). The
   pass (to-do 75) is one too, and each later pack (to-do 76).
 - Once a year, with the ICO renewal (remind Jack): delete Unstir support mail and logs older than 12 months, and

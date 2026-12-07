@@ -4,8 +4,7 @@ A brief for the App Store featuring nomination, item 58 of the plan. Part 1 cove
 what the game can truthfully claim. Part 3 is a prompt for a writing model. It holds everything that model needs, so it
 reads no files and opens no pages. Drafted 2026-11-23. Apple's pages were read that day, and the product facts were
 checked against `master` that day. Refreshed 2026-12-01 against `master` and the launch plan (`HANDOFF.md`, "Launch:
-Arcade pitch, then the App Store"); the packs' level counts are still moving, so they stay brackets until the level
-work settles.
+Arcade pitch, then the App Store"). The packs' level counts were filled in 2026-12-07 from `master`: 90 each.
 
 ## 1. How nominations work
 
@@ -83,12 +82,12 @@ Checked against `master` on 2026-11-23.
   freeze. The daily is shared as three dots: solved, at par, clean. Endless mode has no undo, reset or par; a brim
   fills with every wasted stir and spills at eight.
 - **Three paid packs**, each with its own rule. The first three levels of each are free to play.
-  - Lens: [LENS COUNT] panels where some rods zoom instead of turning, read against a halftone dot screen.
-  - Escapement: [ESCAPEMENT COUNT] composed problems with clocks that tick a step after every move.
-  - Prism: [PRISM COUNT] specimens drawn in red, green and blue light, where each rod stirs only some of the colours.
+  - Lens: 90 panels where some rods zoom instead of turning, read against a halftone dot screen.
+  - Escapement: 90 composed problems with clocks that tick a step after every move.
+  - Prism: 90 specimens drawn in red, green and blue light, where each rod stirs only some of the colours.
 
-  The counts are still moving: `master` had 90 each on 2026-12-01, with more being added. Fill them from `master`
-  (each pack's card count, `Pack.counted`) when the nomination is sent.
+  The counts are `master`'s on 2026-12-07 (each pack's card count, `Pack.counted`); check them again when the
+  nomination is sent.
 
   Triptych I bundles all three. Family Sharing is on. Any purchase also opens the archive of past dailies and adds a
   small supporter mark, which can be switched off.
@@ -127,7 +126,6 @@ Checked against `master` on 2026-11-23.
 - whether the editors' TestFlight link and reel will be in the links
 - any line about himself beyond "made by one developer"
 - whether a pre-order is planned (dropping it is an open call, 2026-11-30)
-- the packs' counts, once the level work settles
 
 ## 3. The prompt
 
@@ -150,7 +148,7 @@ THE GAME (all confirmed true)
 - Free: 150 levels in five tiers of 30. Plughole (neon pictures, three to seven rods), Whirlpool (live pictures that move as you play: glass, chainmail, coral, neurons, marbled ink), Vortex (a swirl as wide as the glass that stirs through every other rod), Maelstrom (seized knobs: the player turns the whole tank to bring seams round to a working knob; some levels need a plan), Charybdis (locks on polished stone: a locked knob turns only while its key points to its notch, and every turn of a key stirs the picture too; the hardest). Each tier opens when the one before it is solved.
 - Every level has a par, its fewest moves.
 - A daily tank, the same for everyone on the same date. About one day in seven is a frost day, when two knobs freeze. The result is shared as three dots: solved, at par, clean. Endless mode: no undo, reset or par; a brim fills with every wasted stir and spills at eight.
-- Three paid packs, each adding a new rule. The first three levels of each are free. Lens ([LENS COUNT] panels): some rods zoom instead of turning, read against a halftone dot screen. Escapement ([ESCAPEMENT COUNT] composed problems): clocks tick a step after every move. Prism ([PRISM COUNT] specimens): each picture is drawn in red, green and blue light, and each rod stirs only some colours. Triptych I bundles all three. Family Sharing is on.
+- Three paid packs, each adding a new rule. The first three levels of each are free. Lens (90 panels): some rods zoom instead of turning, read against a halftone dot screen. Escapement (90 composed problems): clocks tick a step after every move. Prism (90 specimens): each picture is drawn in red, green and blue light, and each rod stirs only some colours. Triptych I bundles all three. Family Sharing is on.
 - Monetisation: no ads, no timers, no energy, no account. Undos are never sold; a small bank refills each day you play. Reset is always free.
 - Privacy label: Data Not Collected. Progress stays on the phone.
 - Craft: the app ships no image files. Every picture is drawn by code, and the live pictures are Metal shaders that move as you play. All sound and music is synthesised from the game's own sources. Haptics. 17 Game Center achievements.
