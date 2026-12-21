@@ -38,7 +38,9 @@ targets:
       Release: Config/Unstir.xcconfig
     settings:
       base:
-        TARGETED_DEVICE_FAMILY: 1
+        # iPhone and iPad (Jack, 2026-12-01: "iPad prototype"). The iPhone stays portrait; the iPad turns every way and
+        # runs in Split View and Stage Manager, which need all four orientations and no UIRequiresFullScreen.
+        TARGETED_DEVICE_FAMILY: "1,2"
     info:
       path: Sources/Info.plist
       properties:
@@ -59,6 +61,8 @@ targets:
         SupportAddress: $(SUPPORT_ADDRESS)
         PolicyURL: $(POLICY_URL)
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown,
+                                                UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
   UnstirTests:
     type: bundle.unit-test
     platform: iOS
