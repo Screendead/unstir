@@ -42,15 +42,19 @@ Jack's words: parallelise everything, but have each agent fully own one particul
 it impeccably, without needing 15 rounds of "reviews", "fixes" and "oversight".
 
 - **Parallel by default.** Work splits into as many independent pieces as can run at once, each with one owner.
-- **Ownership is total.** The owner of a piece is responsible for it being finished, not for it passing a test.
-  They notice their own roughness and fix it before they hand it in, without being reprompted.
+- **Ownership is total.** The owner of a piece is responsible for it being finished; passing its checks is part of
+  that, never all of it. They notice their own roughness and fix it before they hand it in, without being reprompted.
 - **Done means impeccable.** For anything Jack will see, done means it would satisfy him at a glance on his
   phone, the reference iPhone 13 Pro Max: the glass vivid and the picture readable without explanation; every
   card, label and button whole on every screen and type size the game supports, with text never shrunk to fit (the
   tank scales instead); motion smooth at the phone's frame rate; each sound at its level; no placeholder art, sound or text. A paid pack ships with no flaw accepted. Tests prove
   it works; the owner's own eye proves it is finished.
-- **No oversight layers.** No review rounds, no fix-and-recheck cycles, no supervisors checking supervisors. The
-  quality comes from the owner, not from inspection after the fact.
+- **The owner's checks, not oversight layers** (Jack, 2026-12-21). No supervisors checking supervisors and no
+  fix-and-recheck rounds: the quality comes from the owner. These are the owner's own tools, expected and not extra
+  rounds: a finish line a machine can check (a build, a script, a measured number), named in the brief where the piece
+  has one and run before hand-in, which need not become a committed test; one fresh-context look (`/simplify`, or a
+  reviewer who has not seen the work) before handing in anything Jack will see, its findings fixed by the owner; and
+  tests that catch what the eye cannot see (below).
 - **No "done but rough".** A hand-in never ships with a list of known roughness. "Left" means truly blocked, with
   the reason.
 
