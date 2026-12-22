@@ -23,7 +23,7 @@ Prism's 90 specimens, with Triptych I. First Stir is out of v1 and compiled out 
 out of the copy: iCloud sync of bests (`ICLOUD = NO`); turning it on changes the description's last line and the
 privacy policy. Game Center ships on (Jack, 2026-11-18): the last line drops "and the game sends nothing" and says "No
 account to make", and the policy has a Game Center section; the label stays Data Not Collected, as Apple's guidance
-leaves data Apple collects out of a developer's label. Not built: charybdis. Out of v1: the sandbox (Jack's call
+leaves data Apple collects out of a developer's label. Out of v1: the sandbox (Jack's call
 store-sandbox = A, round 16).
 
 ## Name (30 characters at most)
@@ -286,7 +286,7 @@ the segments' whole 27.6 s, the four round whirlpool 03 giving up the same share
 
   The daily and Endless open once Plughole level 23 is solved. About one daily in seven is a frost day, with two knobs frozen under frosted glass: this is intended.
 
-  Paid packs: the row of pack covers at the bottom of the menu appears once Plughole level 9 is solved. Lens, Escapement and Prism each play their first three levels free; buying a pack, or Triptych I for all three, opens the rest. Any purchase also opens the archive of past dailies (a row under today's daily) and a supporter mark (a small star by the title and in the daily's share line, with an off switch in settings). "restore purchases" is in settings (the gear by the title) and on each pack's card.
+  Paid packs: the row of pack covers at the bottom of the menu appears once Plughole level 9 is solved. Lens, Escapement and Prism each play their first three levels free; buying a pack, or Triptych I for all three, opens the rest. Any purchase also opens the archive of past dailies (the ring above Plughole's) and a supporter mark (a small star by the title and in the daily's share line, with an off switch in settings). "restore purchases" is in settings (the ring of dots at the bottom of the menu) and on each pack's card.
 
   Age range: where the system says a law applies, the app asks Apple's Declared Age Range API once a launch. Every level suits all ages, so the answer changes nothing and is not kept.
 

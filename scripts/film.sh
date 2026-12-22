@@ -385,6 +385,10 @@ layer() {  # name pack level ratchet
 layer layer-lens-25 lens 25 0
 layer layer-escapement-29 escapement 29 1
 layer layer-prism-30 prism 30 0
+# The menu gliding down through every ring and back (UNSTIR_RINGSTOUR, which a Release build reads only with PROBES=YES),
+# each free tier solved but for a few of the last's levels, for the pitch film (scripts/pitch-film.sh).
+film rings-tour 14 "$whole" MENU=rings TIER=plughole DAILIES=4 RINGSTOUR=swipe \
+  BESTS=plughole:$(printf '0%.0s' {1..30}),whirlpool:$(printf '0%.0s' {1..30}),vortex:$(printf '0%.0s' {1..30}),maelstrom:$(printf '0%.0s' {1..30}),charybdis:$(printf '0%.0s' {1..12}),endless:9
 # The store preview's opening and unstir (ST5 = A, scripts/store-media.sh): open-L12 long enough to wind in whole, and
 # editors-whirlpool-03 with the interface, as the preview's other segments have it.
 film store-open-L12 10 "$tank,fps=6,scale=240:-1,tile=6x5:padding=4" LEVEL=12 OPEN=1
