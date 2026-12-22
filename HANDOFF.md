@@ -1,6 +1,6 @@
 # Handoff — Unstir
 
-*Updated 2026-12-01. Audience: the next agent, or Jack. This file holds the current task: the plan, where it stands,
+*Updated 2026-12-22. Audience: the next agent, or Jack. This file holds the current task: the plan, where it stands,
 open thoughts, and the options set aside. Update it when a step closes or a call is made. Git holds the history. The repo is public: personal and account
 details go in `HANDOFF.private.md`, which is gitignored.*
 
@@ -49,8 +49,8 @@ the catalogue", Jack's under "Open for Jack", the account steps under "The Apple
 
 | When | What | Owner |
 |---|---|---|
-| By about 2026-12-11 | The pitch film cut; the pitch text final; the Arcade form submitted | Claude (film, text); Jack (form) |
-| By Friday 2026-12-18 | The App Launch featuring nomination submitted; earlier is better, for the holidays | Jack |
+| By about 2026-12-11; now 2026-12-28 | The pitch film cut; the pitch text final (both done 2026-12-22); the Arcade form submitted (done, Jack, 2026-12-22) | Claude (film, text); Jack (form) |
+| By Friday 2026-12-18; now Monday 2026-12-28, three weeks before the window | The App Launch featuring nomination submitted (done, Jack, 2026-12-22); its text is in `docs/featuring-nomination.md`, part 4 | Jack |
 | December to mid-January | The account and upload steps; the pass built; the share page and policy page live; iPad if approved; TestFlight measurements; the store copy's counts final | Jack (account); Claude (the rest) |
 | Friday 2027-01-15 | The Arcade check: no reply means the App Store in the window; real interest means Jack weighs the offer | Jack |
 | 2027-01-18 to 2027-01-29 | The launch window; the launch-day branch merges on Jack's date | Jack (date); Claude (branch) |
@@ -61,12 +61,13 @@ Claude's items for the launch, each its own later PR; this list records them. Ow
 
 - **Pitch film.** 60-90 s through `scripts/film.sh`: one twist that hooks, a deep scramble unwound, whirlpool's live
   pictures, one shot from each pack, a frost day. Kept in the tools folder, not git; Release and HEVC on a quiet Mac,
-  as every promotional film. Not started. Waits on the level and menu work settling. Due about 2026-12-11.
+  as every promotional film. Cut 2026-12-22 (`scripts/pitch-film.sh`), in the tools folder's `submissions-20261222`.
 - **Arcade pitch text.** Final, paste-ready, checked claim by claim against `master`, kept in `HANDOFF.private.md`
   (a starting draft is there, 2026-12-01). It says "no third-party tracking", never "no tracking" (Game Center
   ships); "runs smoothly on older iPhones" only once `scripts/gpu-bench.sh phone` on Jack's oldest phone shows it;
-  "passed App Store review" only once that is verified (see "The Apple Developer account"). Due about 2026-12-11.
-- **The forever pass:** to-do 75. Waits on its price and product id (Jack's calls) and the menu remake landing.
+  "passed App Store review" only once that is verified (see "The Apple Developer account"). Final 2026-12-22, in
+  `submissions-20261222/arcade.txt`; Jack adds his town.
+- **The forever pass:** to-do 75. Built (#332); waits on Jack's look at its name and sweep, and its price.
 - **The share landing page.** Open whether it is wanted at all (Jack, 2026-12-01: "I'm not sure there needs to be a
   hosted share page?"); if it is, on Cloudflare Pages. A static page: the name, one looping clip, the App Store badge once the link exists, a
   line on the daily. Plus a launch-day branch that sets `Share.url` and `Share.firstDay` from one value, with a pinned
@@ -91,6 +92,33 @@ Claude's items for the launch, each its own later PR; this list records them. Ow
   for Jack; if not, its text goes in `HANDOFF.private.md` for him to paste. Waits on the API key.
 - **TestFlight measurements**, recorded in `docs/testflight.md` ("What launch needs from TestFlight"). Waits on the
   first upload and testers other than Jack.
+
+### Open work (2026-12-07)
+
+Jack's calls of 2026-12-07 (two calls pages; rows in `docs/decisions.md`): the rings' supporter mark A (merged,
+#325); the open Duo A with the notes shortened (#326, eight notes reworded, four beyond his four, waiting on his look
+at the wording); the share link A (#328, the launch-day draft, needing the app id, the provider token and the date).
+Merged the same day: #327 (the calls), #329 (every pack count at 90), #330 (`AGE_RANGE` YES for every phone build).
+Open: #331 (CodeQL built both architectures under tracing, so the Swift scan ran past 30 minutes from 2026-11-02;
+`ARCHS=arm64`, timeout 60; its dispatched scan waits on a macOS runner), #332 (the every-pack pass, to-do 75: its
+name "Every Pack" and gold sweep are drafts for Jack). CI's time: the suite is about 2 of the PR job's 11-14 min; the
+simulator's boot and warm take 3.5-7.6 (`ci/sim-boot`). Jack's Mac attaches to cloud sessions: sandboxed commands
+compile only (no tests, shots, signing or Apple's API); Jack allowed unsandboxed runs on 2026-12-07.
+
+### Open work (2026-12-22)
+
+On the 13 Pro Max, master's rings: nothing runs at rest, glides hold 120 Hz with about one doubled frame each, a level's
+first frame comes 54-75 ms after the tap, then one 33-62 ms hold about 0.2 s in (scripted, muted; no finger). **Open:**
+in 1 launch of 21 the floor's lines along it drew partly grey, in stepped bands, the cross lines still pink (a probe
+build under `RINGSPOSE`; 0 of 12 on the plain build; cause unknown, perhaps kin to the pale band in `docs/rings.md`).
+Captures: the tools folder's `rings-phone-20261222`. Build 1.0 (20261222.315), `master`'s app code, went to TestFlight
+on 2026-12-22 for internal testers and, by Jack's OK, the public link (beta review passed at once). Its What to Test text now points at the rings' dots for
+settings (`docs/testflight.md`). Past Charybdis is still not in App Store Connect (read
+through its API). November's approved 1.0 (20261118.2202) was withdrawn
+on 2026-12-22 and 1.0 (20261222.315) sent to App Review in its place, manual release still on, with `docs/store-page.md`'s
+text and notes (Jack). An approval is a fallback, not a launch: a January build takes in what isn't merged (the pass, the share
+link, `fix/daily-achievements-archive`, pushed with no PR) and needs its own review. The packs' store descriptions
+still say 25, 30 and 30 levels: the API won't edit an approved one.
 
 ### The heat investigation (2026-11-12, live)
 
@@ -150,9 +178,13 @@ The merges, the store media's retake and Jack's five answers of 2026-11-15 are c
   exists. Left:
   1. Listen to the four social clips with sound before any post (`store-media-sound-280/social/`).
   2. The Arcade form at developer.apple.com/apple-arcade ("Tell us about your game"), with the film and the
-     paste-ready text, as soon as both exist, ideally in the first half of December.
-  3. The App Launch featuring nomination in App Store Connect, by Friday 2026-12-18, for the 18-29 January window as a
+     paste-ready text, sent 2026-12-22 (Jack), with a screenshot PDF on the policy's site,
+     which stays up while Apple reviews. Apple replies only if it is interested.
+  3. The App Launch featuring nomination in App Store Connect, submitted 2026-12-22 (Jack), for the 18-29 January window as a
      range (no launch date yet: it follows Arcade and featuring, Jack 2026-12-01).
+     Its TestFlight link is the editors' build with every tier open (F11): 1.0 (20261222.410), on its own group,
+     "App Store editors", beta review passed 2026-12-22. A submitted nomination's links can be edited.
+     App Store Connect also asks for new age-rating answers (location sharing, dating) by 2027-01-15.
   4. On Friday 2027-01-15: Arcade or the App Store. Then a press release inside the window.
   5. After launch, the pass's price rises at 6 and at 9 packs in total.
 - Back to Claude (2026-12-01): the search results image. Jack uploaded `store-header-282/search.png`, and App Store
@@ -1077,7 +1109,7 @@ Closed: moved word for word to `docs/history.md`.
     the entitlement loads under its stored key and unlocks a pack added after the purchase; then the App Store
     Connect product to add. Its price rises at 6 and at 9 packs in total (Jack triggers them after launch). The packs
     and Complete keep their prices. Not started. Its product id is `com.screendead.Unstir.everypack` (Jack, 2026-12-01); its price is set in
-    early January from TestFlight (candidates in `HANDOFF.private.md`). Waits on the menu remake landing. Its strongest evidence for a higher start is
+    early January from TestFlight (candidates in `HANDOFF.private.md`). Its strongest evidence for a higher start is
     Complete's conversion on TestFlight (`docs/testflight.md`).
 76. Later packs (Jack, 2026-11-30): 6 to 12 over at least two years of support. Each gets a "New Content" featuring
     nomination at least 3 weeks before it ships, and the Texas notice ("The Apple Developer account"). Owner Claude,
@@ -1176,37 +1208,7 @@ weeks. That's a reason to ship soon, not to rely on being first.
 
 ## Media out of git (Jack's call, 2026-09-28)
 
-`.git` was 311 MB, of which code and docs were 0.3 MB; the rest was shots and films. PNGs and MP4s neither delta nor
-compress, so every re-render added its full size for good, and every clone and CI checkout downloaded all of it.
-
-- `shots/` stays in the working directory, ignored by git, except `shots/index.txt`. The scripts still write there.
-- `git filter-repo` removes the media from every commit, including the three comparison folders from the first
-  commit (`v1`, `before`, `v2-before-tune`); nobody remembers what they compared. Then force-push `master` (Jack
-  approved this in advance) and delete the merged `process-and-ci`.
-- Order: untrack the media in a commit before the rewrite, so the rewrite's reset leaves the files on disk. Keep a
-  throwaway bundle in the scratchpad until the push is checked.
-- GitHub keeps PR #1's own ref to the old commits, so their media stays on that PR page; clones and CI don't fetch it.
-- Kept in git: four README images in `docs/images/`, 440 px wide as WebP, 40–55 KB each: `grid-d2-right-half`
-  (the mechanic, mid-drag), `level05` (sunset), `level27` (deep hex) and `nightmare24-chainmail`, Claude's suggestion,
-  which Jack kept.
-- Pictures for a PR get attached to its description or comments, not committed. GitHub has no API for those
-  attachments, so it takes the browser: Chrome's file upload into the comment box works (PR #2), with Jack signed in
-  to GitHub there. Videos must stay under 10 MB; crop films to the tank and re-encode.
-
-**For the next rewrite.** `filter-repo` strips commit signatures, and the `master` ruleset requires signed commits and
-blocks force-pushes with no bypass. So re-sign every rewritten commit (`git commit-tree -S` per commit, keeping authors
-and dates), have Jack pause the ruleset, and expect Jack to run the force-push himself: auto mode refuses it.
-
-**Order (done).** Jack reviews the heartbeat; commit the difficulty work without its media; untrack the media; rewrite and
-force-push `master`; push `difficulty` and open its PR. After that merges, one `housekeeping` branch carries the
-copyright headers and the README, so the new files get headers too.
-
-**README.** What Unstir is, the picked images, how to build, run and test (from CLAUDE.md), and that the code is all
-rights reserved with no licence (see "The repo is public").
-
-**Copyright headers.** One line at the top of every `.swift`, `.metal` and `.sh` file (after a script's shebang):
-`Copyright © 2026` and Jack's name, `All rights reserved.` CLAUDE.md gains the rule, so new files get it, and its
-personal-details rule makes an exception for this line. The header records ownership; copyright exists without it.
+Done: moved word for word to `docs/history.md`, "Moved from HANDOFF on 2026-12-07 (Media out of git)".
 
 ## Competitor scan
 

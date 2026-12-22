@@ -25,18 +25,22 @@ struct RingsMenu: View {
     /// The settings' supporter mark switch, mirrored here as the sheet moves it, so the title gains or drops the mark
     /// behind the sheet.
     @State private var supporter = Settings.supporter
+    /// The editors' switch as settings last left it.
+    @State private var unlocked = Best.unlocked
     @State private var window: CGFloat = 800
     @State private var cameFrom: CameFrom?
     @Environment(\.scenePhase) private var phase
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    /// What of the store the covers show, as one number, read here so a purchase or the launch's read draws them again.
+    /// What of the store the covers show, and the editors' switch, as one number, read here so a purchase, the launch's
+    /// read or the switch draws the rings again.
     private var stored: Int {
         let store = Store.shared
         var hasher = Hasher()
         hasher.combine(store.ready)
         hasher.combine(store.shelved)
+        hasher.combine(unlocked)
         for pack in Pack.allCases { hasher.combine(store.state(pack)) }
         return hasher.finalize()
     }
@@ -69,6 +73,7 @@ struct RingsMenu: View {
             .animation(.easeOut(duration: 0.25), value: asking)
             .onChange(of: card) { cameFrom = cameFrom?.kept(as: card) }
             .onChange(of: phase) { if phase == .active { today = .now } }
+            .onChange(of: settings) { if !settings { unlocked = Best.unlocked } }
             .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in today = .now }
             .onGeometryChange(for: CGFloat.self) { $0.size.height + $0.safeAreaInsets.top + $0.safeAreaInsets.bottom } action: {
                 window = $0

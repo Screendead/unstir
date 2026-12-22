@@ -193,7 +193,7 @@ logs 12 months). The mail's body carries the device line too. Without `SUPPORT_A
 so the TestFlight archive is built with it set (`Config/Local.xcconfig` for an Xcode archive).
 
 The ask, a draft for Jack, describing the log as the app's own row does (`ConsentWords.reportDetail`), and not as
-anonymous, since the mail carries the sender's address: "Day 3: please send us your log. Tap the gear by the title,
+anonymous, since the mail carries the sender's address: "Day 3: please send us your log. Tap the small ring of dots at the bottom of the menu,
 then 'report a problem', and send. The log holds your touches, moves, purchases and errors."
 
 ## The What to Test text (a draft for Jack)
@@ -207,7 +207,7 @@ poll shows who answered.
 ```
 Thanks for testing Unstir. Play as you would any game, with no help from us: that is the test.
 
-On day 3, please tap the gear by the title, then "report a problem", and send the log. It holds your touches, moves, purchases and errors.
+On day 3, please tap the small ring of dots at the bottom of the menu, then "report a problem", and send the log. It holds your touches, moves, purchases and errors.
 
 Purchases in this test build are free and charge nothing: buy a pack if you want to play past its first three levels.
 
@@ -219,7 +219,7 @@ Then answer these in TestFlight's feedback (take a screenshot, or open TestFligh
 5. In one sentence, what is Unstir?
 ```
 
-Measured with a script: 765 characters (646 before the purchases line, proposed 2026-11-13).
+Live on build 20261222.315, the dots for the old menu's gear by Jack's OK (2026-12-22): 792 characters.
 
 Why these five: 1 cross-checks the day-2 number with the reason behind it; 2 finds where testers get stuck; 3 asks
 of each opening, where the game teaches itself (Plughole, Whirlpool, Vortex, Maelstrom, Lens, Escapement, Prism);

@@ -24,18 +24,21 @@ through as a summary, so its field details are not quoted.
   - a description: the 1,000-character box, "Tell us the details of your nomination"
   - the publish date, a day or a range
   - related apps, up to 10
-  - countries and regions (pre-filled from the app's availability)
+  - countries and regions (the form ticks all 175, not the app's availability: untick the EU, the EEA and mainland
+    China, which leaves the 145 it is sold in; done 2026-12-22)
   - localizations (pre-filled)
   - optional In-App Events
   - **Supplemental Materials**: up to 5 URLs, which may include "TestFlight public links" and art assets
   - **Helpful Details**: accessibility, inclusivity, priority, "unique aspects of your app or team"
 
-  The help page states no character limits. The 1,000 is what the form itself shows.
+  The help page states no character limits. The form itself shows 1,000 for the description, 500 for Helpful Details
+  and 60 for the name.
 - **Timing.** The "Getting featured" page: "a minimum of two weeks notice… we recommend submitting a nomination up to
   three months in advance". The help page asks for at least three weeks. Go by the longer one: send it as soon as the
   launch date is set, ideally three months ahead. The launch plan (Jack, 2026-11-30): an App Launch nomination for the
   18-29 January 2027 window, submitted by Friday 18 December 2026 at the latest, earlier for the holidays; the Arcade
-  check on 15 January 2027 comes first.
+  check on 15 January 2027 comes first. Submitted 22 December 2026 (Jack), inside the three weeks, which
+  end on Monday 28 December.
 - **After sending.** The type and related apps are fixed once submitted; everything else can be edited and resubmitted.
   If the game is considered, Apple may email Admin, App Manager and Marketing users for promotional artwork. That
   artwork is separate from the store screenshots.
@@ -95,8 +98,8 @@ Checked against `master` on 2026-11-23.
   day you play. Reset is free.
 - **Privacy.** The privacy label is Data Not Collected. Progress stays on the phone. The rating is expected to be 4+.
 - **Craft.**
-  - The app bundles no image files: every picture is drawn by code, and the live ones are Metal shaders that move as
-    you play.
+  - Every puzzle picture is drawn by code, and the live ones are Metal shaders that move as you play. Don't say the app
+    ships no image files: the rings menu's three pack covers are PNGs (2026-12-22).
   - All sound is synthesised from the game's own sources: a music bed, and a layer for each pack.
   - Haptics.
   - 17 Game Center achievements.
@@ -151,7 +154,7 @@ THE GAME (all confirmed true)
 - Three paid packs, each adding a new rule. The first three levels of each are free. Lens (90 panels): some rods zoom instead of turning, read against a halftone dot screen. Escapement (90 composed problems): clocks tick a step after every move. Prism (90 specimens): each picture is drawn in red, green and blue light, and each rod stirs only some colours. Triptych I bundles all three. Family Sharing is on.
 - Monetisation: no ads, no timers, no energy, no account. Undos are never sold; a small bank refills each day you play. Reset is always free.
 - Privacy label: Data Not Collected. Progress stays on the phone.
-- Craft: the app ships no image files. Every picture is drawn by code, and the live pictures are Metal shaders that move as you play. All sound and music is synthesised from the game's own sources. Haptics. 17 Game Center achievements.
+- Craft: every puzzle picture is drawn by code, and the live pictures are Metal shaders that move as you play. All sound and music is synthesised from the game's own sources. Haptics. 17 Game Center achievements.
 - Accessibility: VoiceOver labels everything shown as a glyph, count or colour. Reduce Motion has still versions of every animation. Text follows Dynamic Type, and the tank shrinks to make room rather than the text. Colour letters follow Differentiate Without Colour.
 - iPhone only, iOS 17 and later. English only.
 
@@ -175,4 +178,28 @@ A. Lead with the mechanic.
 B. Lead with the one-person craft.
 C. Lead with fairness and the daily.
 Put each version alone in its own plain code block, with nothing else inside the block. After the three, give one line per version naming its single strongest sentence. Nothing else.
+```
+
+## 4. The text to paste (2026-12-22)
+
+The description, 898 characters:
+
+```text
+A picture sits in a glass tank of thick fluid. Rods under the glass have stirred it, one after another. Turn them back in the right order and it snaps clean. That is Unstir. The last stir is always on top: where two rings cross, the newer one runs unbroken across the older, so the picture itself is the clue.
+
+There are 150 free levels in five tiers. Pictures start to move as you play, a swirl drags the whole glass, knobs seize so you must turn the tank, and locks open only to a key. Three paid packs of 90 levels each add a rule: lenses that zoom, clocks that tick with every move, and light split into colours. A daily tank is the same for everyone.
+
+I made all of it: the code, the puzzles, the pictures, drawn live in Metal, and the sound, synthesised from scratch. There are no ads, undos are never sold, and the app collects no data. It supports VoiceOver, Reduce Motion and Dynamic Type.
+```
+
+Helpful Details, 491 characters (the box holds 500):
+
+```text
+Concept: a new kind of puzzle, designed for iPhone. You unmix a picture. Each twist bends it like fluid under your finger, every pixel drawn live in Metal and tuned for 120 Hz, with a haptic tick at every step.
+
+Accessibility: VoiceOver speaks what the screen shows. Reduce Motion has its own still versions. Text follows Dynamic Type. Colour letters follow Differentiate Without Colour.
+
+Team: one independent developer in the UK.
+
+Fairness: no ads, energy or account. Family Sharing is on.
 ```
