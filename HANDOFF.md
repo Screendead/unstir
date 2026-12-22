@@ -111,9 +111,12 @@ On the 13 Pro Max, master's rings: nothing runs at rest, glides hold 120 Hz with
 first frame comes 54-75 ms after the tap, then one 33-62 ms hold about 0.2 s in (scripted, muted; no finger). **Open:**
 in 1 launch of 21 the floor's lines along it drew partly grey, in stepped bands, the cross lines still pink (a probe
 build under `RINGSPOSE`; 0 of 12 on the plain build; cause unknown, perhaps kin to the pale band in `docs/rings.md`).
-Captures: the tools folder's `rings-phone-20261222`. TestFlight still has the build of 18 November, without the rings,
-Charybdis or the 90-level packs: upload one before its link goes in the nomination. `fix/daily-achievements-archive`
-is pushed with no PR.
+Captures: the tools folder's `rings-phone-20261222`. Build 1.0 (20261222.315), `master`'s app code, went to TestFlight
+on 2026-12-22 for internal testers and, by Jack's OK, the public link (beta review passed at once). Its link can go in the
+nomination. Its What to Test text now points at the rings' dots for
+settings (`docs/testflight.md`). Past Charybdis is still not in App Store Connect (read
+through its API). Also read there: version 1.0 with build 20261118.2202 passed the full App Review and is held
+for manual release, so "Release" would ship November's game. The launch build needs a review of its own. `fix/daily-achievements-archive` is pushed with no PR.
 
 ### The heat investigation (2026-11-12, live)
 
