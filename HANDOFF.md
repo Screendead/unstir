@@ -115,8 +115,11 @@ Captures: the tools folder's `rings-phone-20261222`. Build 1.0 (20261222.315), `
 on 2026-12-22 for internal testers and, by Jack's OK, the public link (beta review passed at once). Its link can go in the
 nomination. Its What to Test text now points at the rings' dots for
 settings (`docs/testflight.md`). Past Charybdis is still not in App Store Connect (read
-through its API). Also read there: version 1.0 with build 20261118.2202 passed the full App Review and is held
-for manual release, so "Release" would ship November's game. The launch build needs a review of its own. `fix/daily-achievements-archive` is pushed with no PR.
+through its API). November's approved 1.0 (20261118.2202) was withdrawn
+on 2026-12-22 and 1.0 (20261222.315) sent to App Review in its place, manual release still on, with `docs/store-page.md`'s
+text and notes (Jack). An approval is a fallback, not a launch: a January build takes in what isn't merged (the pass, the share
+link, `fix/daily-achievements-archive`, pushed with no PR) and needs its own review. The packs' store descriptions
+still say 25, 30 and 30 levels: the API won't edit an approved one.
 
 ### The heat investigation (2026-11-12, live)
 
