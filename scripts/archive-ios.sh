@@ -72,7 +72,7 @@ support=$(read_plist SupportAddress)
 policy=$(read_plist PolicyURL)
 entitlements=$(codesign -d --entitlements - --xml "$app" 2>/dev/null || true)
 echo "archived $archive: version $(read_plist CFBundleShortVersionString) ($built)," \
-  "support address $([[ -n "$support" ]] && echo set || echo EMPTY),"
+  "support address $([[ -n "$support" ]] && echo set || echo EMPTY)," \
   "policy URL $([[ "$policy" =~ ^https?:// ]] && echo set || echo UNSET)," \
   "age range entitlement $([[ "$entitlements" == *com.apple.developer.declared-age-range* ]] && echo signed in || echo absent)," \
   "Game Center $(read_plist GameCenter), its entitlement $([[ "$entitlements" == *com.apple.developer.game-center* ]] && echo signed in || echo absent)"

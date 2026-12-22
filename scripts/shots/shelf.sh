@@ -26,9 +26,9 @@ shot card-prism-no-complete "Prism's card with Lens and First Stir owned (First 
   CARD=prism OWNED=lens,first-stir CLOCK=5.4
 shot card-first-stir "First Stir's card, unowned." CARD=first-stir STORE=lens:unowned CLOCK=5.4
 shot card-escapement "Escapement's card, unowned." CARD=escapement STORE=lens:unowned CLOCK=5.4
-shot card-prism "Prism's card, unowned: the fern printed off register in red, green and blue, its clip, letters for colour-blind play, in settings, and its 30 specimens under five tray headings." \
+shot card-prism "Prism's card, unowned: the fern printed off register in red, green and blue, its clip, letters for colour-blind play, in settings, and its 90 specimens under fifteen tray headings." \
   CARD=prism STORE=lens:unowned CLOCK=5.4
-shot card-prism-levels "Prism's card, owned, scrolled to its specimens under the five trays." CARD=prism OWNED=prism CARDSCROLL=1 CLOCK=5.4
+shot card-prism-levels "Prism's card, owned, scrolled to its specimens under the fifteen trays." CARD=prism OWNED=prism CARDSCROLL=1 CLOCK=5.4
 shot card-complete "Triptych's card, unowned: save \$2.98 on the packs you don't have." CARD=complete STORE=lens:unowned CLOCK=5.4
 shot card-complete-saves-nothing "UNSTIR_CARD=complete with Lens and First Stir owned: Triptych saves nothing on the two left, so no card opens, as none does going back to it, and the dock has no Triptych cover." \
   CARD=complete OWNED=lens,first-stir CLOCK=5.4
