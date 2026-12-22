@@ -63,6 +63,8 @@ struct RingsModel: Equatable, Sendable {
     /// Empty until the packs show (`PackDock.shown`, Jack's call C5) and the store has settled.
     let covers: [Cover]
     let packsLine: String?
+    /// The every-pack pass's way in, after the packs' line: gone once the pass is owned.
+    let passLine: String?
 
     /// `endless`: its saved run, as the root reads it for the menu.
     @MainActor init(today: Date, endless: Resume?) {
@@ -120,10 +122,14 @@ struct RingsModel: Equatable, Sendable {
             }
             let owned = Pack.sold().filter { store.state($0) == .owned }.count
             packsLine = covers.isEmpty || owned == Pack.sold().count ? nil
-                : String(localized: "packs \u{00B7} first 3 levels of each free", comment: "The rings' foot, under the packs' covers")
+                : String(localized: "first 3 levels free", comment: "The rings' foot, under the packs' covers: each pack's")
+            // The pass has no cover, as it is no pack, so the foot is where the menu sells it (Jack, 2026-11-30: first).
+            passLine = !Offer.shelf().contains(.everyPack) || store.state(.everyPack) == .owned ? nil
+                : String(localized: "every pack we release \u{203A}", comment: "The rings' foot: opens the every-pack pass's card. Never a number of packs")
         } else {
             covers = []
             packsLine = nil
+            passLine = nil
         }
     }
 

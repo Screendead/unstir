@@ -111,7 +111,7 @@ final class RingsView: UIView, UIScrollViewDelegate {
     }
 
     enum Hit: Equatable {
-        case settings, daily, cover(Int), bead(Int), middle, renew, nothing
+        case settings, daily, cover(Int), pass, bead(Int), middle, renew, nothing
         /// A chevron: the ring over (-1) or under (1) the one in front.
         case step(Int)
     }
@@ -416,9 +416,13 @@ final class RingsView: UIView, UIScrollViewDelegate {
                 }
             }
         }
-        if let line = model.packsLine {
-            seat(.text(RingsText(line, .data, plan.pt(12, .caption1), .ink(0.8), tracking: plan.large ? 0 : 0.4, finish: .shadowed,
-                                 wrap: plan.large ? plan.size.width - 16 : nil)), plan.packsLine, in: chrome)
+        let news: [RingsText.Run] = [(model.packsLine, RingsInk.ink(0.8)), (model.passLine, .gold)].compactMap { line, ink in
+            line.map { RingsText.Run(string: $0, voice: .data, size: plan.pt(12, .caption1), ink: ink) }
+        }
+        if !news.isEmpty {
+            var foot = RingsText(runs: news, gap: 14, stack: plan.large)
+            foot.finish = .shadowed
+            seat(.text(foot), plan.packsLine, in: chrome)
         }
         seat(.settings, plan.settings, in: chrome)
 
@@ -696,6 +700,8 @@ final class RingsView: UIView, UIScrollViewDelegate {
     /// What lies under a point: a bead by the nearest on the ring's circle, each with at least a 44 pt target.
     func hit(_ point: CGPoint) -> Hit {
         guard let plan, let model else { return .nothing }
+        // The foot's line stands within settings' reach, so it is asked first; the covers keep what is above it.
+        if model.passLine != nil, passTarget(plan).contains(point) { return .pass }
         if hypot(point.x - plan.settings.x, point.y - plan.settings.y) < 26 { return .settings }
         let v = CGPoint(x: point.x - plan.centre.x, y: point.y - plan.centre.y), r = hypot(v.x, v.y)
         // A chevron's target gives way to a bead's own 44 points, and wins over a cover's padding.
@@ -722,6 +728,11 @@ final class RingsView: UIView, UIScrollViewDelegate {
         return r < plan.radius - 26 ? .middle : .nothing
     }
 
+    /// The foot's line, the screen wide, down to where settings' motes start.
+    private func passTarget(_ plan: RingsPlan) -> CGRect {
+        CGRect(x: 16, y: plan.packsLine.y - 20, width: plan.size.width - 32, height: 34)
+    }
+
     @objc private func tapped(_ tap: UITapGestureRecognizer) {
         act(hit(tap.location(in: self)))
     }
@@ -743,6 +754,10 @@ final class RingsView: UIView, UIScrollViewDelegate {
             Sound.shared.play(.ringTap)
             Log.write("card \(model.covers[i].offer.key) shown")
             onOffer(model.covers[i].offer)
+        case .pass:
+            Sound.shared.play(.ringTap)
+            Log.write("card \(Offer.everyPack.key) shown")
+            onOffer(.everyPack)
         case let .bead(i):
             guard ring.open else { return Sound.shared.play(.ringLocked) }
             if i == picked ?? ring.way { open(ring.spots[i]) } else { pick(i) }
@@ -911,6 +926,9 @@ final class RingsView: UIView, UIScrollViewDelegate {
             element(cover.name, cover.line, CGRect(x: c.x - foot - 10, y: c.y - foot - 6, width: 2 * foot + 20, height: 2 * foot + 56)) {
                 [weak self] in self?.act(.cover(i))
             }
+        }
+        if model.passLine != nil {
+            element(Offer.passName, Offer.everyPack.pitch, passTarget(plan)) { [weak self] in self?.act(.pass) }
         }
         element(String(localized: "settings", comment: "VoiceOver: the rings' settings, the motes at the foot"), nil,
                 around(plan.settings, 52, 52)) { [weak self] in self?.act(.settings) }
