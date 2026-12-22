@@ -1,6 +1,6 @@
 # Handoff — Unstir
 
-*Updated 2026-12-01. Audience: the next agent, or Jack. This file holds the current task: the plan, where it stands,
+*Updated 2026-12-22. Audience: the next agent, or Jack. This file holds the current task: the plan, where it stands,
 open thoughts, and the options set aside. Update it when a step closes or a call is made. Git holds the history. The repo is public: personal and account
 details go in `HANDOFF.private.md`, which is gitignored.*
 
@@ -49,8 +49,8 @@ the catalogue", Jack's under "Open for Jack", the account steps under "The Apple
 
 | When | What | Owner |
 |---|---|---|
-| By about 2026-12-11 | The pitch film cut; the pitch text final; the Arcade form submitted | Claude (film, text); Jack (form) |
-| By Friday 2026-12-18 | The App Launch featuring nomination submitted; earlier is better, for the holidays | Jack |
+| By about 2026-12-11; now 2026-12-28 | The pitch film cut; the pitch text final (both done 2026-12-22); the Arcade form submitted | Claude (film, text); Jack (form) |
+| By Friday 2026-12-18; now Monday 2026-12-28, three weeks before the window | The App Launch featuring nomination submitted; its text is in `docs/featuring-nomination.md`, part 4 | Jack |
 | December to mid-January | The account and upload steps; the pass built; the share page and policy page live; iPad if approved; TestFlight measurements; the store copy's counts final | Jack (account); Claude (the rest) |
 | Friday 2027-01-15 | The Arcade check: no reply means the App Store in the window; real interest means Jack weighs the offer | Jack |
 | 2027-01-18 to 2027-01-29 | The launch window; the launch-day branch merges on Jack's date | Jack (date); Claude (branch) |
@@ -61,12 +61,13 @@ Claude's items for the launch, each its own later PR; this list records them. Ow
 
 - **Pitch film.** 60-90 s through `scripts/film.sh`: one twist that hooks, a deep scramble unwound, whirlpool's live
   pictures, one shot from each pack, a frost day. Kept in the tools folder, not git; Release and HEVC on a quiet Mac,
-  as every promotional film. Not started. Waits on the level and menu work settling. Due about 2026-12-11.
+  as every promotional film. Cut 2026-12-22 (`scripts/pitch-film.sh`), in the tools folder's `submissions-20261222`.
 - **Arcade pitch text.** Final, paste-ready, checked claim by claim against `master`, kept in `HANDOFF.private.md`
   (a starting draft is there, 2026-12-01). It says "no third-party tracking", never "no tracking" (Game Center
   ships); "runs smoothly on older iPhones" only once `scripts/gpu-bench.sh phone` on Jack's oldest phone shows it;
-  "passed App Store review" only once that is verified (see "The Apple Developer account"). Due about 2026-12-11.
-- **The forever pass:** to-do 75. Waits on its price and product id (Jack's calls) and the menu remake landing.
+  "passed App Store review" only once that is verified (see "The Apple Developer account"). Final 2026-12-22, in
+  `submissions-20261222/arcade.txt`; Jack adds his town.
+- **The forever pass:** to-do 75. Built (#332); waits on Jack's look at its name and sweep, and its price.
 - **The share landing page.** Open whether it is wanted at all (Jack, 2026-12-01: "I'm not sure there needs to be a
   hosted share page?"); if it is, on Cloudflare Pages. A static page: the name, one looping clip, the App Store badge once the link exists, a
   line on the daily. Plus a launch-day branch that sets `Share.url` and `Share.firstDay` from one value, with a pinned
@@ -103,6 +104,16 @@ Open: #331 (CodeQL built both architectures under tracing, so the Swift scan ran
 name "Every Pack" and gold sweep are drafts for Jack). CI's time: the suite is about 2 of the PR job's 11-14 min; the
 simulator's boot and warm take 3.5-7.6 (`ci/sim-boot`). Jack's Mac attaches to cloud sessions: sandboxed commands
 compile only (no tests, shots, signing or Apple's API); Jack allowed unsandboxed runs on 2026-12-07.
+
+### Open work (2026-12-22)
+
+On the 13 Pro Max, master's rings: nothing runs at rest, glides hold 120 Hz with about one doubled frame each, a level's
+first frame comes 54-75 ms after the tap, then one 33-62 ms hold about 0.2 s in (scripted, muted; no finger). **Open:**
+in 1 launch of 21 the floor's lines along it drew partly grey, in stepped bands, the cross lines still pink (a probe
+build under `RINGSPOSE`; 0 of 12 on the plain build; cause unknown, perhaps kin to the pale band in `docs/rings.md`).
+Captures: the tools folder's `rings-phone-20261222`. TestFlight still has the build of 18 November, without the rings,
+Charybdis or the 90-level packs: upload one before its link goes in the nomination. `fix/daily-achievements-archive`
+is pushed with no PR.
 
 ### The heat investigation (2026-11-12, live)
 
@@ -162,8 +173,8 @@ The merges, the store media's retake and Jack's five answers of 2026-11-15 are c
   exists. Left:
   1. Listen to the four social clips with sound before any post (`store-media-sound-280/social/`).
   2. The Arcade form at developer.apple.com/apple-arcade ("Tell us about your game"), with the film and the
-     paste-ready text, as soon as both exist, ideally in the first half of December.
-  3. The App Launch featuring nomination in App Store Connect, by Friday 2026-12-18, for the 18-29 January window as a
+     paste-ready text, both ready since 2026-12-22. Not sent by then (Jack).
+  3. The App Launch featuring nomination in App Store Connect, by Monday 2026-12-28, not sent by 22 December (Jack), for the 18-29 January window as a
      range (no launch date yet: it follows Arcade and featuring, Jack 2026-12-01).
   4. On Friday 2027-01-15: Arcade or the App Store. Then a press release inside the window.
   5. After launch, the pass's price rises at 6 and at 9 packs in total.
@@ -1082,7 +1093,7 @@ Closed: moved word for word to `docs/history.md`.
     the entitlement loads under its stored key and unlocks a pack added after the purchase; then the App Store
     Connect product to add. Its price rises at 6 and at 9 packs in total (Jack triggers them after launch). The packs
     and Complete keep their prices. Not started. Its product id is `com.screendead.Unstir.everypack` (Jack, 2026-12-01); its price is set in
-    early January from TestFlight (candidates in `HANDOFF.private.md`). Waits on the menu remake landing. Its strongest evidence for a higher start is
+    early January from TestFlight (candidates in `HANDOFF.private.md`). Its strongest evidence for a higher start is
     Complete's conversion on TestFlight (`docs/testflight.md`).
 76. Later packs (Jack, 2026-11-30): 6 to 12 over at least two years of support. Each gets a "New Content" featuring
     nomination at least 3 weeks before it ships, and the Texas notice ("The Apple Developer account"). Owner Claude,
