@@ -24,19 +24,21 @@ through as a summary, so its field details are not quoted.
   - a description: the 1,000-character box, "Tell us the details of your nomination"
   - the publish date, a day or a range
   - related apps, up to 10
-  - countries and regions (pre-filled from the app's availability)
+  - countries and regions (the form ticks all 175, not the app's availability: untick the EU, the EEA and mainland
+    China, which leaves the 145 it is sold in; done 2026-12-22)
   - localizations (pre-filled)
   - optional In-App Events
   - **Supplemental Materials**: up to 5 URLs, which may include "TestFlight public links" and art assets
   - **Helpful Details**: accessibility, inclusivity, priority, "unique aspects of your app or team"
 
-  The help page states no character limits. The 1,000 is what the form itself shows.
+  The help page states no character limits. The form itself shows 1,000 for the description, 500 for Helpful Details
+  and 60 for the name.
 - **Timing.** The "Getting featured" page: "a minimum of two weeks notice… we recommend submitting a nomination up to
   three months in advance". The help page asks for at least three weeks. Go by the longer one: send it as soon as the
   launch date is set, ideally three months ahead. The launch plan (Jack, 2026-11-30): an App Launch nomination for the
   18-29 January 2027 window, submitted by Friday 18 December 2026 at the latest, earlier for the holidays; the Arcade
-  check on 15 January 2027 comes first. Not sent by 22 December (Jack); three weeks before 18 January is Monday 28
-  December.
+  check on 15 January 2027 comes first. Submitted 22 December 2026 (Jack), inside the three weeks, which
+  end on Monday 28 December.
 - **After sending.** The type and related apps are fixed once submitted; everything else can be edited and resubmitted.
   If the game is considered, Apple may email Admin, App Manager and Marketing users for promotional artwork. That
   artwork is separate from the store screenshots.
@@ -190,12 +192,14 @@ There are 150 free levels in five tiers. Pictures start to move as you play, a s
 I made all of it: the code, the puzzles, the pictures, drawn live in Metal, and the sound, synthesised from scratch. There are no ads, undos are never sold, and the app collects no data. It supports VoiceOver, Reduce Motion and Dynamic Type.
 ```
 
-Helpful Details:
+Helpful Details, 491 characters (the box holds 500):
 
 ```text
-Accessibility: VoiceOver speaks what the screen shows as glyphs, counts or colour. Reduce Motion has its own still versions of the animations. Text follows Dynamic Type, and in play the tank shrinks to make room rather than the text. Colour letters follow Differentiate Without Colour. Sound, music and haptics each have their own switch.
+Concept: a new kind of puzzle, designed for iPhone. You unmix a picture. Each twist bends it like fluid under your finger, every pixel drawn live in Metal and tuned for 120 Hz, with a haptic tick at every step.
 
-Team: one independent developer in the UK, making the code, puzzles, pictures and sound.
+Accessibility: VoiceOver speaks what the screen shows. Reduce Motion has its own still versions. Text follows Dynamic Type. Colour letters follow Differentiate Without Colour.
 
-Fairness: no ads, timers, energy or account. Undos are never sold. The first three levels of every pack are free. Family Sharing is on.
+Team: one independent developer in the UK.
+
+Fairness: no ads, energy or account. Family Sharing is on.
 ```

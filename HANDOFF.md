@@ -49,8 +49,8 @@ the catalogue", Jack's under "Open for Jack", the account steps under "The Apple
 
 | When | What | Owner |
 |---|---|---|
-| By about 2026-12-11; now 2026-12-28 | The pitch film cut; the pitch text final (both done 2026-12-22); the Arcade form submitted | Claude (film, text); Jack (form) |
-| By Friday 2026-12-18; now Monday 2026-12-28, three weeks before the window | The App Launch featuring nomination submitted; its text is in `docs/featuring-nomination.md`, part 4 | Jack |
+| By about 2026-12-11; now 2026-12-28 | The pitch film cut; the pitch text final (both done 2026-12-22); the Arcade form submitted (done, Jack, 2026-12-22) | Claude (film, text); Jack (form) |
+| By Friday 2026-12-18; now Monday 2026-12-28, three weeks before the window | The App Launch featuring nomination submitted (done, Jack, 2026-12-22); its text is in `docs/featuring-nomination.md`, part 4 | Jack |
 | December to mid-January | The account and upload steps; the pass built; the share page and policy page live; iPad if approved; TestFlight measurements; the store copy's counts final | Jack (account); Claude (the rest) |
 | Friday 2027-01-15 | The Arcade check: no reply means the App Store in the window; real interest means Jack weighs the offer | Jack |
 | 2027-01-18 to 2027-01-29 | The launch window; the launch-day branch merges on Jack's date | Jack (date); Claude (branch) |
@@ -176,9 +176,13 @@ The merges, the store media's retake and Jack's five answers of 2026-11-15 are c
   exists. Left:
   1. Listen to the four social clips with sound before any post (`store-media-sound-280/social/`).
   2. The Arcade form at developer.apple.com/apple-arcade ("Tell us about your game"), with the film and the
-     paste-ready text, both ready since 2026-12-22. Not sent by then (Jack).
-  3. The App Launch featuring nomination in App Store Connect, by Monday 2026-12-28, not sent by 22 December (Jack), for the 18-29 January window as a
+     paste-ready text, sent 2026-12-22 (Jack), with a screenshot PDF on the policy's site,
+     which stays up while Apple reviews. Apple replies only if it is interested.
+  3. The App Launch featuring nomination in App Store Connect, submitted 2026-12-22 (Jack), for the 18-29 January window as a
      range (no launch date yet: it follows Arcade and featuring, Jack 2026-12-01).
+     Its TestFlight link is the public build; the editors' build with every tier open (F11) isn't uploaded yet, and
+     its link can replace that one, as a submitted nomination's links can be edited.
+     App Store Connect also asks for new age-rating answers (location sharing, dating) by 2027-01-15.
   4. On Friday 2027-01-15: Arcade or the App Store. Then a press release inside the window.
   5. After launch, the pass's price rises at 6 and at 9 packs in total.
 - Back to Claude (2026-12-01): the search results image. Jack uploaded `store-header-282/search.png`, and App Store
