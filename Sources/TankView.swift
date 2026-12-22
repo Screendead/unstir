@@ -803,7 +803,11 @@ struct LevelView: View {
                     UnstirButton(.secondary, effect: spent ? .tap : .undo, dim: game.history.isEmpty || spent) {
                         if settling { undoQueued = true } else { undo() }
                     } label: {
-                        if game.level.sandbox { Text("undo") } else { Text("undo \u{00B7} \(game.bank)") }
+                        // The row always holds its one line; a share rounded a hair short would cut or wrap it.
+                        Group {
+                            if game.level.sandbox { Text("undo") } else { Text("undo \u{00B7} \(game.bank)") }
+                        }
+                        .fixedSize()
                     }
                         .accessibilityLabel(game.level.sandbox ? Text("Undo", comment: "VoiceOver: the undo button") // loc: verbatim each a key
                                             : Text("Undo, \(game.bank) left", comment: "VoiceOver: the undo button. Undos left"))
@@ -1178,7 +1182,7 @@ struct LevelView: View {
         return UnstirButton(.secondary, dim: !(live || lit)) {
             if let k = waitRod { waitMove(on: k) }
         } label: {
-            label
+            label.fixedSize()
         }
         // Lit, the control inverts: an ink capsule under a label in the page's ground.
         .overlay {
