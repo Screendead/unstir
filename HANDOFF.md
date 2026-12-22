@@ -112,11 +112,13 @@ first frame comes 54-75 ms after the tap, then one 33-62 ms hold about 0.2 s in 
 in 1 launch of 21 the floor's lines along it drew partly grey, in stepped bands, the cross lines still pink (a probe
 build under `RINGSPOSE`; 0 of 12 on the plain build; cause unknown, perhaps kin to the pale band in `docs/rings.md`).
 Captures: the tools folder's `rings-phone-20261222`. Build 1.0 (20261222.315), `master`'s app code, went to TestFlight
-on 2026-12-22 for internal testers and, by Jack's OK, the public link (beta review passed at once). Its link can go in the
-nomination. Its What to Test text now points at the rings' dots for
+on 2026-12-22 for internal testers and, by Jack's OK, the public link (beta review passed at once). Its What to Test text now points at the rings' dots for
 settings (`docs/testflight.md`). Past Charybdis is still not in App Store Connect (read
-through its API). Also read there: version 1.0 with build 20261118.2202 passed the full App Review and is held
-for manual release, so "Release" would ship November's game. The launch build needs a review of its own. `fix/daily-achievements-archive` is pushed with no PR.
+through its API). November's approved 1.0 (20261118.2202) was withdrawn
+on 2026-12-22 and 1.0 (20261222.315) sent to App Review in its place, manual release still on, with `docs/store-page.md`'s
+text and notes (Jack). An approval is a fallback, not a launch: a January build takes in what isn't merged (the pass, the share
+link, `fix/daily-achievements-archive`, pushed with no PR) and needs its own review. The packs' store descriptions
+still say 25, 30 and 30 levels: the API won't edit an approved one.
 
 ### The heat investigation (2026-11-12, live)
 
@@ -180,8 +182,8 @@ The merges, the store media's retake and Jack's five answers of 2026-11-15 are c
      which stays up while Apple reviews. Apple replies only if it is interested.
   3. The App Launch featuring nomination in App Store Connect, submitted 2026-12-22 (Jack), for the 18-29 January window as a
      range (no launch date yet: it follows Arcade and featuring, Jack 2026-12-01).
-     Its TestFlight link is the public build; the editors' build with every tier open (F11) isn't uploaded yet, and
-     its link can replace that one, as a submitted nomination's links can be edited.
+     Its TestFlight link is the editors' build with every tier open (F11): 1.0 (20261222.410), on its own group,
+     "App Store editors", beta review passed 2026-12-22. A submitted nomination's links can be edited.
      App Store Connect also asks for new age-rating answers (location sharing, dating) by 2027-01-15.
   4. On Friday 2027-01-15: Arcade or the App Store. Then a press release inside the window.
   5. After launch, the pass's price rises at 6 and at 9 packs in total.
