@@ -176,6 +176,17 @@ final class AchievementTests: XCTestCase {
         XCTAssertNotNil(r.best("pin-clean"))
     }
 
+    /// An archive day's best is saved on any try and never on its day, so it is not a daily for Today's Tank or A Week
+    /// of Tanks.
+    func testAnArchivedBestIsNotADaily() {
+        let d = UserDefaults.standard, key = "best.daily-19990103", saved = d.object(forKey: key)
+        defer { d.set(saved, forKey: key) }
+        d.removeObject(forKey: key)
+        let before = Record.stored().dailies
+        Best(over: 0, seconds: 1, archived: true).save("daily-19990103")
+        XCTAssertEqual(Record.stored().dailies, before)
+    }
+
     /// A spill sets Over the Lip's flag where the level stores progress, never the harness's.
     @MainActor func testASpillSetsItsFlag() {
         let d = UserDefaults.standard, saved = d.object(forKey: "endless.spilled")
