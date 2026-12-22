@@ -37,8 +37,8 @@ through as a summary, so its field details are not quoted.
   three months in advance". The help page asks for at least three weeks. Go by the longer one: send it as soon as the
   launch date is set, ideally three months ahead. The launch plan (Jack, 2026-11-30): an App Launch nomination for the
   18-29 January 2027 window, submitted by Friday 18 December 2026 at the latest, earlier for the holidays; the Arcade
-  check on 15 January 2027 comes first. Saved as a draft in App Store Connect on 22 December, for Jack to submit; three weeks before 18 January is Monday 28
-  December.
+  check on 15 January 2027 comes first. Submitted 22 December 2026 (Jack), inside the three weeks, which
+  end on Monday 28 December.
 - **After sending.** The type and related apps are fixed once submitted; everything else can be edited and resubmitted.
   If the game is considered, Apple may email Admin, App Manager and Marketing users for promotional artwork. That
   artwork is separate from the store screenshots.
