@@ -74,9 +74,12 @@
 		7387F87E72AA8B35A9B1C115 /* Engraving.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA44B6DE028AB83D502C8EC5 /* Engraving.swift */; };
 		73CE5E561F50B4F1DEC2E63C /* ResumeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C894A517DFF2C4F5F12AFC3B /* ResumeTests.swift */; };
 		79D52A8EF45A795194455A50 /* Sky.metal in Sources */ = {isa = PBXBuildFile; fileRef = 2926E44D61C37EEF53C771BA /* Sky.metal */; };
+		7C1AEFAC80FE1B2C078041D7 /* LensArtDirectorsCutEnd.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CC4248A873B9C3B4E4D4425 /* LensArtDirectorsCutEnd.swift */; };
 		80D1E4CFB598CF030732B42B /* RingsMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DB7F85671967B2615E09751 /* RingsMenu.swift */; };
 		81B20D11379D2ECD9A762AB5 /* EscapementArtChapter12.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5CAFBC3EB14C100C1F2C304 /* EscapementArtChapter12.swift */; };
+		824E2EEA9887885587FE7944 /* LensArtDirectorsCut.swift in Sources */ = {isa = PBXBuildFile; fileRef = 359DE6BEAFA8DBBD56569C8B /* LensArtDirectorsCut.swift */; };
 		826769813DDDA6BD96FAE06E /* Spoken.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CE724B24586C771A00348BD /* Spoken.swift */; };
+		82DE4FECCA705A5D0A3B09A4 /* LensArtFadeOut.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A4F855DC2717670E34EFCB2 /* LensArtFadeOut.swift */; };
 		87529D1AE6435E7B409D5D4E /* Sound.swift in Sources */ = {isa = PBXBuildFile; fileRef = D89654A86FE88E89D5339382 /* Sound.swift */; };
 		880003D42E6629AE7D665B1C /* StoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBBF51F07B822677549432BB /* StoreTests.swift */; };
 		89213FBB921BA38C225D83A2 /* ShareTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A6CCA53A1161021BB7A82C3 /* ShareTests.swift */; };
@@ -130,6 +133,7 @@
 		D10CAA173CBE682652375AB2 /* Type.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BCC0A4E08C966E2AD0FA13B /* Type.swift */; };
 		D18E0CA5A532D24864C99127 /* ResultMarks.swift in Sources */ = {isa = PBXBuildFile; fileRef = E201E2C589F6C145C60C830A /* ResultMarks.swift */; };
 		D19E907E79657C7B9EBEFD28 /* TapsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCE8CF37570EED1B144E5201 /* TapsTests.swift */; };
+		D30FC00DF2E399BDD623DFE3 /* LensArtFadeOutEnd.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3F4F6C9B80C2F4885A57965 /* LensArtFadeOutEnd.swift */; };
 		D4E985813E9409D13DA4E0D9 /* TankView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0CD5709FED7976550A2E52 /* TankView.swift */; };
 		D6B0AFD0C202CE7089130A00 /* RingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 727C8EA6C9150980051339E4 /* RingsView.swift */; };
 		D743967665795B21B03B6D88 /* AchievementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAAABE968196C7403939ADC9 /* AchievementTests.swift */; };
@@ -177,6 +181,7 @@
 		02DCBCEAE9EA5C16D6101548 /* Share.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Share.swift; sourceTree = "<group>"; };
 		059E21DBCF779B91F994E8E5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		09BBC7A2B31B982E25F0D60C /* SoundTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundTests.swift; sourceTree = "<group>"; };
+		0A4F855DC2717670E34EFCB2 /* LensArtFadeOut.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LensArtFadeOut.swift; sourceTree = "<group>"; };
 		0B80E0606D266BF05C66786E /* FirstStir.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstStir.swift; sourceTree = "<group>"; };
 		0D958FCA92212546745A433D /* Marbling.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Marbling.metal; sourceTree = "<group>"; };
 		0EC74E6ECBE7D7A52E9B9AB3 /* EngravingOctopus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngravingOctopus.swift; sourceTree = "<group>"; };
@@ -203,6 +208,7 @@
 		30FA262F866C0D3A93C721A4 /* LensArtJumpCut.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LensArtJumpCut.swift; sourceTree = "<group>"; };
 		31807869E592C189FDCC0657 /* UnstirTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = UnstirTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3563E755B60D53DE6CF0DE13 /* EscapementArtChapter7.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EscapementArtChapter7.swift; sourceTree = "<group>"; };
+		359DE6BEAFA8DBBD56569C8B /* LensArtDirectorsCut.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LensArtDirectorsCut.swift; sourceTree = "<group>"; };
 		36AEC02911D39C4B6171D9D4 /* FirstStirRescue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstStirRescue.swift; sourceTree = "<group>"; };
 		39871826221A4144696D6FB7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		3BBB36CAD79FB810C40F7003 /* EscapementArtPlates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EscapementArtPlates.swift; sourceTree = "<group>"; };
@@ -272,6 +278,7 @@
 		9AC7565D93EC5AC584CF0825 /* HandTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandTests.swift; sourceTree = "<group>"; };
 		9B4B009E49499F923115A97B /* LensArtBigPicture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LensArtBigPicture.swift; sourceTree = "<group>"; };
 		9C1D22B8050E976E3D264E88 /* ToneTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToneTests.swift; sourceTree = "<group>"; };
+		9CC4248A873B9C3B4E4D4425 /* LensArtDirectorsCutEnd.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LensArtDirectorsCutEnd.swift; sourceTree = "<group>"; };
 		9DB7F85671967B2615E09751 /* RingsMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingsMenu.swift; sourceTree = "<group>"; };
 		9EC3A45E465CAA804D7DE66E /* EngravingReef.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngravingReef.swift; sourceTree = "<group>"; };
 		A2354CA664A9CF0FD0C4750A /* ResultMarksTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultMarksTests.swift; sourceTree = "<group>"; };
@@ -304,6 +311,7 @@
 		D1F91870B1E87E24EFC084E0 /* Glass.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Glass.metal; sourceTree = "<group>"; };
 		D322AA44C06018F3A665792F /* Brim.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Brim.metal; sourceTree = "<group>"; };
 		D354628349DE2A0B65B9E3C3 /* EngravingStarfish.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngravingStarfish.swift; sourceTree = "<group>"; };
+		D3F4F6C9B80C2F4885A57965 /* LensArtFadeOutEnd.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LensArtFadeOutEnd.swift; sourceTree = "<group>"; };
 		D5CAFBC3EB14C100C1F2C304 /* EscapementArtChapter12.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EscapementArtChapter12.swift; sourceTree = "<group>"; };
 		D692C82FAF648856F00B09E0 /* PackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackTests.swift; sourceTree = "<group>"; };
 		D7BB3D044BF3A8169E655531 /* FirstStirDawn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstStirDawn.swift; sourceTree = "<group>"; };
@@ -476,8 +484,12 @@
 				9B4B009E49499F923115A97B /* LensArtBigPicture.swift */,
 				8582290C096A27A793005B80 /* LensArtCloseUp.swift */,
 				700FE27C8061161204ADB23A /* LensArtCutIn.swift */,
+				359DE6BEAFA8DBBD56569C8B /* LensArtDirectorsCut.swift */,
+				9CC4248A873B9C3B4E4D4425 /* LensArtDirectorsCutEnd.swift */,
 				847E2AAF381D478610F4199A /* LensArtDollyZoom.swift */,
 				64A48099D8C6DA81CFAC630E /* LensArtDoubleTake.swift */,
+				0A4F855DC2717670E34EFCB2 /* LensArtFadeOut.swift */,
+				D3F4F6C9B80C2F4885A57965 /* LensArtFadeOutEnd.swift */,
 				EC3598C44BA038C1C82E6687 /* LensArtFinalCut.swift */,
 				8C98CBD5C2FF55C3A028178B /* LensArtFreezeFrame.swift */,
 				30FA262F866C0D3A93C721A4 /* LensArtJumpCut.swift */,
@@ -706,8 +718,12 @@
 				C940A6344D7C3951F53F1746 /* LensArtBigPicture.swift in Sources */,
 				12F08A807458236B1F206C6B /* LensArtCloseUp.swift in Sources */,
 				AF51F461DA88EDCD49AF2B68 /* LensArtCutIn.swift in Sources */,
+				824E2EEA9887885587FE7944 /* LensArtDirectorsCut.swift in Sources */,
+				7C1AEFAC80FE1B2C078041D7 /* LensArtDirectorsCutEnd.swift in Sources */,
 				1EA5EEE28BD9AF6F325406FA /* LensArtDollyZoom.swift in Sources */,
 				1C81C4836870BE840077E00B /* LensArtDoubleTake.swift in Sources */,
+				82DE4FECCA705A5D0A3B09A4 /* LensArtFadeOut.swift in Sources */,
+				D30FC00DF2E399BDD623DFE3 /* LensArtFadeOutEnd.swift in Sources */,
 				E0F3D5B8A5398654B4362D0E /* LensArtFinalCut.swift in Sources */,
 				34548727A98964B8B018DCB2 /* LensArtFreezeFrame.swift in Sources */,
 				EC18600AA0CF32FC31A34D41 /* LensArtJumpCut.swift in Sources */,
