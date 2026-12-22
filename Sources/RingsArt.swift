@@ -166,15 +166,12 @@ final class RingsArt: @unchecked Sendable {
         }
     }
 
-    /// Draws what is missing of `pieces`, each on a thread of the pool, and returns all of them.
+    /// Draws what is missing of `pieces`, off the main thread and one at a time (`RingsPaint.draw`), and returns all of
+    /// them.
     func bake(_ pieces: some Sequence<RingsPiece>, scale: CGFloat) async -> [RingsPiece: RingsBitmap] {
         let wanted = Set(pieces), missing = lock.withLock { wanted.filter { made[$0] == nil } }
-        let drawn = await withTaskGroup(of: (RingsPiece, RingsBitmap?).self) { group in
-            for piece in missing { group.addTask(priority: .userInitiated) { (piece, RingsPaint.draw(piece, scale: scale)) } }
-            var out: [RingsPiece: RingsBitmap] = [:]
-            for await (piece, bitmap) in group { out[piece] = bitmap }
-            return out
-        }
+        var drawn: [RingsPiece: RingsBitmap] = [:]
+        for piece in missing { drawn[piece] = RingsPaint.draw(piece, scale: scale) }
         lock.withLock { made.merge(drawn) { old, _ in old } }
         return have(wanted)
     }
@@ -251,7 +248,13 @@ enum RingsPaint {
     typealias RGB = RingsLook.RGB
     static let space = CGColorSpace(name: CGColorSpace.sRGB)!
 
-    static func draw(_ piece: RingsPiece, scale: CGFloat) -> RingsBitmap? {
+    private static let pen = NSLock()
+
+    /// One piece at a time: Core Graphics leaks a see-through colour between bitmaps drawn at once on two threads (the
+    /// stars' white into the floor's lines, `testPicturesDrawnAtOnceKeepTheirColours`).
+    static func draw(_ piece: RingsPiece, scale: CGFloat) -> RingsBitmap? { pen.withLock { drawn(piece, scale: scale) } }
+
+    private static func drawn(_ piece: RingsPiece, scale: CGFloat) -> RingsBitmap? {
         switch piece {
         case let .ground(ground): Self.ground(ground)
         case let .sun(hue, shut, clear): sun(hue, shut: shut, clear: clear)
