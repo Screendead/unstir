@@ -113,8 +113,8 @@ in 1 launch of 21 the floor's lines along it drew partly grey, in stepped bands,
 build under `RINGSPOSE`; 0 of 12 on the plain build; cause unknown, perhaps kin to the pale band in `docs/rings.md`).
 Captures: the tools folder's `rings-phone-20261222`. Build 1.0 (20261222.315), `master`'s app code, went to TestFlight
 on 2026-12-22 for internal testers and, by Jack's OK, the public link (beta review passed at once). Its link can go in the
-nomination. Its What to Test text is November's and says "tap the gear by the title", but the rings' settings are the
-dots at the foot: a corrected line waits on Jack. Past Charybdis is still not in App Store Connect (read
+nomination. Its What to Test text now points at the rings' dots for
+settings (`docs/testflight.md`). Past Charybdis is still not in App Store Connect (read
 through its API). `fix/daily-achievements-archive` is pushed with no PR.
 
 ### The heat investigation (2026-11-12, live)
