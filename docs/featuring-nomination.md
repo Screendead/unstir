@@ -35,7 +35,8 @@ through as a summary, so its field details are not quoted.
   three months in advance". The help page asks for at least three weeks. Go by the longer one: send it as soon as the
   launch date is set, ideally three months ahead. The launch plan (Jack, 2026-11-30): an App Launch nomination for the
   18-29 January 2027 window, submitted by Friday 18 December 2026 at the latest, earlier for the holidays; the Arcade
-  check on 15 January 2027 comes first.
+  check on 15 January 2027 comes first. Not sent by 22 December (Jack); three weeks before 18 January is Monday 28
+  December.
 - **After sending.** The type and related apps are fixed once submitted; everything else can be edited and resubmitted.
   If the game is considered, Apple may email Admin, App Manager and Marketing users for promotional artwork. That
   artwork is separate from the store screenshots.
@@ -95,8 +96,8 @@ Checked against `master` on 2026-11-23.
   day you play. Reset is free.
 - **Privacy.** The privacy label is Data Not Collected. Progress stays on the phone. The rating is expected to be 4+.
 - **Craft.**
-  - The app bundles no image files: every picture is drawn by code, and the live ones are Metal shaders that move as
-    you play.
+  - Every puzzle picture is drawn by code, and the live ones are Metal shaders that move as you play. Don't say the app
+    ships no image files: the rings menu's three pack covers are PNGs (2026-12-22).
   - All sound is synthesised from the game's own sources: a music bed, and a layer for each pack.
   - Haptics.
   - 17 Game Center achievements.
@@ -151,7 +152,7 @@ THE GAME (all confirmed true)
 - Three paid packs, each adding a new rule. The first three levels of each are free. Lens (90 panels): some rods zoom instead of turning, read against a halftone dot screen. Escapement (90 composed problems): clocks tick a step after every move. Prism (90 specimens): each picture is drawn in red, green and blue light, and each rod stirs only some colours. Triptych I bundles all three. Family Sharing is on.
 - Monetisation: no ads, no timers, no energy, no account. Undos are never sold; a small bank refills each day you play. Reset is always free.
 - Privacy label: Data Not Collected. Progress stays on the phone.
-- Craft: the app ships no image files. Every picture is drawn by code, and the live pictures are Metal shaders that move as you play. All sound and music is synthesised from the game's own sources. Haptics. 17 Game Center achievements.
+- Craft: every puzzle picture is drawn by code, and the live pictures are Metal shaders that move as you play. All sound and music is synthesised from the game's own sources. Haptics. 17 Game Center achievements.
 - Accessibility: VoiceOver labels everything shown as a glyph, count or colour. Reduce Motion has still versions of every animation. Text follows Dynamic Type, and the tank shrinks to make room rather than the text. Colour letters follow Differentiate Without Colour.
 - iPhone only, iOS 17 and later. English only.
 
@@ -175,4 +176,26 @@ A. Lead with the mechanic.
 B. Lead with the one-person craft.
 C. Lead with fairness and the daily.
 Put each version alone in its own plain code block, with nothing else inside the block. After the three, give one line per version naming its single strongest sentence. Nothing else.
+```
+
+## 4. The text to paste (2026-12-22)
+
+The description, 898 characters:
+
+```text
+A picture sits in a glass tank of thick fluid. Rods under the glass have stirred it, one after another. Turn them back in the right order and it snaps clean. That is Unstir. The last stir is always on top: where two rings cross, the newer one runs unbroken across the older, so the picture itself is the clue.
+
+There are 150 free levels in five tiers. Pictures start to move as you play, a swirl drags the whole glass, knobs seize so you must turn the tank, and locks open only to a key. Three paid packs of 90 levels each add a rule: lenses that zoom, clocks that tick with every move, and light split into colours. A daily tank is the same for everyone.
+
+I made all of it: the code, the puzzles, the pictures, drawn live in Metal, and the sound, synthesised from scratch. There are no ads, undos are never sold, and the app collects no data. It supports VoiceOver, Reduce Motion and Dynamic Type.
+```
+
+Helpful Details:
+
+```text
+Accessibility: VoiceOver speaks what the screen shows as glyphs, counts or colour. Reduce Motion has its own still versions of the animations. Text follows Dynamic Type, and in play the tank shrinks to make room rather than the text. Colour letters follow Differentiate Without Colour. Sound, music and haptics each have their own switch.
+
+Team: one independent developer in the UK, making the code, puzzles, pictures and sound.
+
+Fairness: no ads, timers, energy or account. Undos are never sold. The first three levels of every pack are free. Family Sharing is on.
 ```
