@@ -30,12 +30,13 @@ through as a summary, so its field details are not quoted.
   - **Supplemental Materials**: up to 5 URLs, which may include "TestFlight public links" and art assets
   - **Helpful Details**: accessibility, inclusivity, priority, "unique aspects of your app or team"
 
-  The help page states no character limits. The 1,000 is what the form itself shows.
+  The help page states no character limits. The form itself shows 1,000 for the description, 500 for Helpful Details
+  and 60 for the name.
 - **Timing.** The "Getting featured" page: "a minimum of two weeks notice… we recommend submitting a nomination up to
   three months in advance". The help page asks for at least three weeks. Go by the longer one: send it as soon as the
   launch date is set, ideally three months ahead. The launch plan (Jack, 2026-11-30): an App Launch nomination for the
   18-29 January 2027 window, submitted by Friday 18 December 2026 at the latest, earlier for the holidays; the Arcade
-  check on 15 January 2027 comes first. Not sent by 22 December (Jack); three weeks before 18 January is Monday 28
+  check on 15 January 2027 comes first. Saved as a draft in App Store Connect on 22 December, for Jack to submit; three weeks before 18 January is Monday 28
   December.
 - **After sending.** The type and related apps are fixed once submitted; everything else can be edited and resubmitted.
   If the game is considered, Apple may email Admin, App Manager and Marketing users for promotional artwork. That
@@ -190,12 +191,12 @@ There are 150 free levels in five tiers. Pictures start to move as you play, a s
 I made all of it: the code, the puzzles, the pictures, drawn live in Metal, and the sound, synthesised from scratch. There are no ads, undos are never sold, and the app collects no data. It supports VoiceOver, Reduce Motion and Dynamic Type.
 ```
 
-Helpful Details:
+Helpful Details, 499 characters (the box holds 500):
 
 ```text
-Accessibility: VoiceOver speaks what the screen shows as glyphs, counts or colour. Reduce Motion has its own still versions of the animations. Text follows Dynamic Type, and in play the tank shrinks to make room rather than the text. Colour letters follow Differentiate Without Colour. Sound, music and haptics each have their own switch.
+Accessibility: VoiceOver speaks what the screen shows as glyphs, counts or colour. Reduce Motion has its own still versions of the animations. Text follows Dynamic Type; in play the tank shrinks, never the text. Colour letters follow Differentiate Without Colour. Sound, music and haptics switch off separately.
 
-Team: one independent developer in the UK, making the code, puzzles, pictures and sound.
+Team: one independent developer in the UK made the code, puzzles, pictures and sound.
 
-Fairness: no ads, timers, energy or account. Undos are never sold. The first three levels of every pack are free. Family Sharing is on.
+Fairness: no ads, energy or account. Each pack's first three levels are free. Family Sharing is on.
 ```
