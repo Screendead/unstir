@@ -24,7 +24,8 @@ through as a summary, so its field details are not quoted.
   - a description: the 1,000-character box, "Tell us the details of your nomination"
   - the publish date, a day or a range
   - related apps, up to 10
-  - countries and regions (pre-filled from the app's availability)
+  - countries and regions (the form ticks all 175, not the app's availability: untick the EU, the EEA and mainland
+    China, which leaves the 145 it is sold in; done 2026-12-22)
   - localizations (pre-filled)
   - optional In-App Events
   - **Supplemental Materials**: up to 5 URLs, which may include "TestFlight public links" and art assets
@@ -191,12 +192,14 @@ There are 150 free levels in five tiers. Pictures start to move as you play, a s
 I made all of it: the code, the puzzles, the pictures, drawn live in Metal, and the sound, synthesised from scratch. There are no ads, undos are never sold, and the app collects no data. It supports VoiceOver, Reduce Motion and Dynamic Type.
 ```
 
-Helpful Details, 499 characters (the box holds 500):
+Helpful Details, 491 characters (the box holds 500):
 
 ```text
-Accessibility: VoiceOver speaks what the screen shows as glyphs, counts or colour. Reduce Motion has its own still versions of the animations. Text follows Dynamic Type; in play the tank shrinks, never the text. Colour letters follow Differentiate Without Colour. Sound, music and haptics switch off separately.
+Concept: a new kind of puzzle, designed for iPhone. You unmix a picture. Each twist bends it like fluid under your finger, every pixel drawn live in Metal and tuned for 120 Hz, with a haptic tick at every step.
 
-Team: one independent developer in the UK made the code, puzzles, pictures and sound.
+Accessibility: VoiceOver speaks what the screen shows. Reduce Motion has its own still versions. Text follows Dynamic Type. Colour letters follow Differentiate Without Colour.
 
-Fairness: no ads, energy or account. Each pack's first three levels are free. Family Sharing is on.
+Team: one independent developer in the UK.
+
+Fairness: no ads, energy or account. Family Sharing is on.
 ```
