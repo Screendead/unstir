@@ -347,7 +347,7 @@ struct GPUBenchView: View {
                 .task {
                     let lens = Level.lens[0]
                     let side = PlayLayout.of(size: geo.size, insets: geo.safeAreaInsets, fold: PlayLayout.fold(geo, harness: nil),
-                                             halo: PlayLayout.Halo(lens), chrome: PlayLayout.Chrome(lens), scale: scale).side
+                                             halo: PlayLayout.Halo(lens), scale: scale).side
                     // Past the launch's own work, so it lands in no number.
                     try? await Task.sleep(for: .seconds(1))
                     await GPUBench.run(glass: Int((side * scale).rounded()))

@@ -132,7 +132,7 @@ enum RingsPiece: Hashable, Sendable {
     case halo
     /// The daily's evening star.
     case daily
-    case cover(Pack)
+    case cover(Offer)
     case settings
     /// The title, with the supporter mark after it once a pack is owned and the switch is on (Jack's call M6).
     case wordmark(supporter: Bool)
@@ -260,7 +260,7 @@ enum RingsPaint {
         case let .orbit(hue): orbit(hue)
         case .halo: halo(scale: scale)
         case .daily: daily(scale: scale)
-        case let .cover(pack): cover(pack, scale: scale)
+        case let .cover(offer): cover(offer, scale: scale)
         case .settings: settings(scale: scale)
         case let .wordmark(supporter): wordmark(supporter: supporter, scale: scale)
         case .play: play(scale: scale)
@@ -569,10 +569,10 @@ enum RingsPaint {
     /// A cover's width in points.
     static let coverWidth: CGFloat = 84
 
-    /// A pack's cover: its glass as the promoted-purchase image draws it, cut to a disc (`scripts/rings-covers.sh`).
-    static func cover(_ pack: Pack, scale: CGFloat) -> RingsBitmap? {
+    /// An offer's cover: its glass as the promoted-purchase image draws it, cut to a disc (`scripts/rings-covers.sh`).
+    static func cover(_ offer: Offer, scale: CGFloat) -> RingsBitmap? {
         let side = coverWidth + 36, r = coverWidth / 2
-        let glass = UIImage(named: "RingsCover-\(pack.rawValue)")?.cgImage
+        let glass = UIImage(named: "RingsCover-\(offer.key)")?.cgImage
         return raster(side, side, scale: scale) { ctx in
             let mid = CGPoint(x: side / 2, y: side / 2)
             ctx.saveGState()

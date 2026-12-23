@@ -36,7 +36,11 @@ enum Pack: String, CaseIterable, Sendable {
     /// under a new product (Jack's call M1 = B2, round 14).
     static let bundled: [Pack] = [.lens, .escapement, .prism]
 
-    static var productIDs: [String] { sold().map(\.productID) + [triptychID] }
+    /// The every-pack pass (Jack, 2026-11-30 and 2026-12-01), which grants every pack by rule, never by a list: a pack
+    /// added to `Pack` after the purchase is granted too. Its id never changes once registered with Apple.
+    static let everyPackID = "com.screendead.Unstir.everypack"
+
+    static var productIDs: [String] { [everyPackID] + sold().map(\.productID) + [triptychID] }
 
     /// Whether a Release build sells it. First Stir is out of v1, to be reworked (Jack, FS17), and Prism takes its place
     /// (PK1); a build outside Release keeps First Stir, so its levels, tests and films still run. Release also compiles
@@ -829,7 +833,7 @@ extension Level {
     /// one whole key each so a translator sees both sentences together.
     private static func escapementOpener(_ chapter: Int, budget: Int) -> String {
         switch chapter {
-        case 0: String(localized: "rule.escapement.1", defaultValue: "Unstir in \(budget) ticks. A clock ticks after every move. Each let-go is a move.",
+        case 0: String(localized: "rule.escapement.1", defaultValue: "Unstir in \(budget) ticks. A clock ticks after each let-go.",
                        comment: "Escapement's note under the tank opening its first chapter: the tick budget, then the chapter's rule")
         case 1: String(localized: "rule.escapement.2", defaultValue: "Unstir in \(budget) ticks. Sometimes the first move is to wait.",
                        comment: "Escapement's note under the tank opening its second chapter: the tick budget, then the chapter's rule")

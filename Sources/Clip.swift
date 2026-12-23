@@ -35,6 +35,7 @@ struct Clip: Sendable {
         case .pack(.escapement): escapement
         case .pack(.prism): prism
         case .complete: complete
+        case .everyPack: everyPack
         }
     }
 
@@ -59,6 +60,9 @@ struct Clip: Sendable {
 
     /// Each bundled pack's telling beat in turn: a zoom, a tick, a buried colour coming off.
     static let complete = cut(of: Pack.bundled)
+
+    /// The every-pack pass's: each pack it grants now, cut as Triptych I's are.
+    static let everyPack = cut(of: Offer.everyPack.grants)
 
     /// Each of `packs`' beats in turn, held at the first one's still.
     static func cut(of packs: [Pack]) -> Clip {

@@ -246,6 +246,42 @@ final class PackTests: XCTestCase {
         XCTAssertEqual(store.state(.prism), .owned)
     }
 
+    /// The every-pack pass loads under its stored product id and grants by rule: every case of `Pack`, so a pack added
+    /// after the purchase is owned too, never Triptych I's three alone (Jack, 2026-11-30).
+    @MainActor func testTheEveryPackPassOwnsEveryPackEvenOneAddedLater() {
+        XCTAssertEqual(Pack.everyPackID, "com.screendead.Unstir.everypack")
+        XCTAssertEqual(Offer.everyPack.productID, Pack.everyPackID)
+        XCTAssertTrue(Pack.productIDs.contains(Pack.everyPackID))
+        var ledger = Ledger()
+        ledger.record(Pack.everyPackID, .owned)
+        for pack in Pack.allCases { XCTAssertEqual(ledger.state(pack), .owned, pack.name) }
+        let store = Store()
+        store.pretend(ledger)
+        XCTAssertEqual(store.state(.everyPack), .owned)
+        XCTAssertEqual(store.state(.complete), .owned)
+    }
+
+    /// The rings' covers, the pass's with the packs' three, stand whole on the screen and off each other on every
+    /// iPhone's, at both type layouts.
+    @MainActor func testTheRingsCoversStandWholeOnEveryScreen() {
+        let screens: [(CGFloat, CGFloat, CGFloat, CGFloat)] = [(375, 667, 20, 0), (375, 812, 50, 34), (393, 852, 59, 34),
+                                                               (402, 874, 62, 34), (440, 956, 62, 34)]
+        for (w, h, top, bottom) in screens {
+            for type in [UIContentSizeCategory.large, .accessibilityExtraLarge] {
+                let plan = RingsPlan(size: CGSize(width: w, height: h), top: top, bottom: bottom, type: type)
+                for n in 1 ... 4 {
+                    let at = (0 ..< n).map { plan.cover($0, of: n) }
+                    for c in at {
+                        XCTAssertGreaterThanOrEqual(min(c.x, w - c.x) - RingsPaint.coverWidth / 2, 7.9, "\(w) wide, \(n) covers")
+                    }
+                    for (a, b) in zip(at, at.dropFirst()) {
+                        XCTAssertGreaterThan(hypot(b.x - a.x, b.y - a.y), RingsPaint.coverWidth, "\(w) wide, \(n) covers")
+                    }
+                }
+            }
+        }
+    }
+
     /// The supporter mark and the daily archive open on any pack owned, Triptych I or a family's share included, and on
     /// nothing pending, revoked or failed.
     @MainActor func testAnyPackOwnedHasBought() {
@@ -352,7 +388,7 @@ final class PackTests: XCTestCase {
         for pack in Pack.bundled { three.record(pack.productID, .owned) }
         store.pretend(three)
         XCTAssertEqual(store.state(.complete), .owned, "a pack outside the bundle is not needed")
-        XCTAssertEqual(Offer.all.map(\.key), Pack.allCases.map(\.rawValue) + ["complete"])
+        XCTAssertEqual(Offer.all.map(\.key), ["everypack"] + Pack.allCases.map(\.rawValue) + ["complete"])
         XCTAssertEqual(Offer.all.map { Offer(name: $0.key) }, Offer.all)
     }
 
@@ -574,8 +610,9 @@ final class PackTests: XCTestCase {
     func testAPackGoesOnTheShelfOnceItsLevelsAreIn() {
         XCTAssertEqual(Offer.shelf(release: false, ready: { _ in false }), Offer.all)
         XCTAssertEqual(Offer.shelf(release: true, ready: { _ in false }), [])
-        XCTAssertEqual(Offer.shelf(release: true, ready: { $0 != .lens }), [.pack(.escapement), .pack(.prism)])
-        XCTAssertEqual(Offer.shelf(release: true, ready: { _ in true }), [.pack(.lens), .pack(.escapement), .pack(.prism), .complete])
+        XCTAssertEqual(Offer.shelf(release: true, ready: { $0 != .lens }), [.everyPack, .pack(.escapement), .pack(.prism)])
+        XCTAssertEqual(Offer.shelf(release: true, ready: { _ in true }),
+                       [.everyPack, .pack(.lens), .pack(.escapement), .pack(.prism), .complete])
         for pack in Pack.allCases {
             XCTAssertEqual(Offer.shelf(release: true).contains(.pack(pack)), pack.ships && pack.levels.count > pack.taste,
                            pack.name)

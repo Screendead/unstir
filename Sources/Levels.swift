@@ -191,7 +191,7 @@ struct Level: Hashable, Sendable {
         (.tri, "0:+4",
          String(localized: "level.L1.title", defaultValue: "Drop",
                            comment: "Plughole level title, a word for draining water"),
-         String(localized: "level.L1.note", defaultValue: "Turn a rod to look. Let go where you started and nothing happens.",
+         String(localized: "level.L1.note", defaultValue: "Turn a rod to look. Let go where it started: no move.",
                            comment: "A level's lesson, one line under the tank")),
         (.tri, "1:-7",
          String(localized: "level.L2.title", defaultValue: "Drip",
@@ -209,12 +209,12 @@ struct Level: Hashable, Sendable {
         (.tri, "1:-2,2:+4,0:-6",
          String(localized: "level.L5.title", defaultValue: "Bubble",
                            comment: "Plughole level title, a word for draining water"),
-         String(localized: "level.L5.note", defaultValue: "Where two discs overlap, the order they come off matters.",
+         String(localized: "level.L5.note", defaultValue: "Where discs overlap, which comes off first matters.",
                            comment: "A level's lesson, one line under the tank")),
         (.tri, "0:+2,1:-4,0:+5",
          String(localized: "level.L6.title", defaultValue: "Fizz",
                            comment: "Plughole level title, a word for draining water"),
-         String(localized: "level.L6.note", defaultValue: "One rod was stirred twice. Its newer stir comes off first.",
+         String(localized: "level.L6.note", defaultValue: "One rod, two stirs. The newer comes off first.",
                            comment: "A level's lesson, one line under the tank")),
         (.tri, "2:+2,0:-3,1:+5,2:-6",
          String(localized: "level.L7.title", defaultValue: "Sprinkle",
@@ -258,7 +258,7 @@ struct Level: Hashable, Sendable {
         (.eye, "0:+4,2:+5,0:-4",
          String(localized: "level.L16.title", defaultValue: "Gurgle",
                            comment: "Plughole level title, a word for draining water"),
-         String(localized: "level.L16.note", defaultValue: "Turned, stirred past, turned back: all it leaves is a tail.",
+         String(localized: "level.L16.note", defaultValue: "Turned, stirred past, turned back: only a tail.",
                            comment: "A level's lesson, one line under the tank")),
         (.eye, "3:+3,2:-3,0:-6,2:-3,0:-6,1:-3,3:+4",
          String(localized: "level.L17.title", defaultValue: "Rinse",
@@ -548,7 +548,7 @@ struct Level: Hashable, Sendable {
         (.quad, "3:-4,2:+7,1:-8", [1], 4, .coral,
          String(localized: "level.M1.title", defaultValue: "Swell",
                            comment: "Maelstrom level title, a word for the sea, rising to its depths"),
-         String(localized: "level.M1.note", defaultValue: "One knob has seized. Turn the tank. Turns count as moves.",
+         String(localized: "level.M1.note", defaultValue: "A knob has seized. Turn the tank: turns are moves.",
                            comment: "A level's lesson, one line under the tank")),
         (.quad, "0:-3,2:+4,1:+5,2:+8", [2], 5, .neurons,
          String(localized: "level.M2.title", defaultValue: "Crest",
@@ -780,7 +780,7 @@ struct Level: Hashable, Sendable {
             level.seized = Set(frost.knobs)
             level.motion = .tank
             level.fixedPar = frost.par
-            level.note = String(localized: "Two knobs are frozen. Turn the tank. Turns count as moves.",
+            level.note = String(localized: "Two knobs are frozen. Turn the tank: turns are moves.",
                                 comment: "A frost day's daily: two knobs seized. One line under the tank")
         }
         return level
@@ -803,7 +803,7 @@ struct Level: Hashable, Sendable {
         // The brim's rule, said once, as the run starts.
         // The number in words, as Run.room (8) is: a word the translator writes, not a count.
         if run.tank == 0 {
-            level.note = String(localized: "A wrong stir fills the brim, even turned back. Eight and it spills.",
+            level.note = String(localized: "Eight wrong stirs spill the brim, even turned back.",
                                 comment: "Endless's first tank: the brim's rule. Eight is the brim's room, in words")
         }
         return level
