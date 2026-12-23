@@ -178,12 +178,12 @@ struct Harness {
     /// UNSTIR_OWNED and UNSTIR_STORE, in place of StoreKit's for this launch; never stored, and nil in Release.
     let purchases: Ledger?
 
-    /// UNSTIR_OWNED=lens,escapement (or complete): those owned. UNSTIR_STORE=lens:pending,complete:revoked: each
-    /// product (a pack's prefix, or complete) in that `Purchase` state, or `unshared`, revoked as a family's share. Nil in Release or with neither set.
+    /// UNSTIR_OWNED=lens,escapement (or complete, or everypack): those owned. UNSTIR_STORE=lens:pending,complete:revoked:
+    /// each product (a pack's prefix, complete or everypack) in that `Purchase` state, or `unshared`, revoked as a family's share. Nil in Release or with neither set.
     static func purchases(_ env: [String: String], release: Bool = Build.release) -> Ledger? {
         guard !release, env["UNSTIR_OWNED"] != nil || env["UNSTIR_STORE"] != nil else { return nil }
         func product(_ name: Substring) -> String? {
-            name == "complete" ? Pack.triptychID : Pack(rawValue: String(name))?.productID
+            Offer(name: String(name))?.productID
         }
         var ledger = Ledger()
         for name in env["UNSTIR_OWNED"]?.split(separator: ",") ?? [] {
@@ -320,7 +320,7 @@ struct Harness {
         stopLook = env["UNSTIR_STOPLOOK"].flatMap(StopLook.init(rawValue:))
         purchases = Harness.purchases(env)
         amounts = ["0", "unreachable"].contains(env["UNSTIR_PRICES"]) ? [:]
-            : Dictionary(uniqueKeysWithValues: Pack.productIDs.map { ($0, Decimal(string: $0 == Pack.triptychID ? "5.99" : "2.99")!) })
+            : Dictionary(uniqueKeysWithValues: Pack.productIDs.map { ($0, Decimal(string: $0 == Pack.triptychID ? "5.99" : $0 == Pack.everyPackID ? "9.99" : "2.99")!) })
         prices = amounts.mapValues { "$\($0)" }
         pricing = env["UNSTIR_PRICES"] == "unreachable" ? .unreachable : amounts.isEmpty ? .fetching : .fetched
         failure = env["UNSTIR_FAILED"].flatMap(Failure.init(rawValue:)) ?? .other
