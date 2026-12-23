@@ -905,7 +905,8 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   the pass is owned, so a case added to `Pack` after the purchase is owned too
   (`testTheEveryPackPassOwnsEveryPackEvenOneAddedLater`), and nothing about it is stored but StoreKit's entitlement.
   The pass itself reads owned only by its own product (`Store.state(Offer)`): owning every pack out now owns none still
-  to come. It is first in `Offer.all` and on the shelf (`Offer.shelf`, once any pack is on sale), and on every card
+  to come. It is first in `Offer.all` and on the shelf (`Offer.shelf`, once any pack is on sale), its cover first on the
+  menu until it is owned (`RingsModel.covers`), and on every card
   but its own its line ("or every pack we release · price ›", `PackCard.passLine`) sits above Triptych I's; its copy
   never counts the packs, and its name, `Offer.passName`, "Every Pack", is never translated. Its card reads "PASS",
   holds the packs out now "and every pack after" (`Offer.grants`, the packs that ship), and its clip cuts between them

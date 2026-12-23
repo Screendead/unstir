@@ -616,6 +616,9 @@
     "every pack we release" : {
       "comment" : "The every-pack pass's pitch, on its card. Never a number of packs"
     },
+    "first 3 levels free" : {
+      "comment" : "The rings' foot at accessibility type sizes, under the packs' covers: each pack's"
+    },
     "made by screendead · thank you for playing" : {
       "comment" : "The credit after the last free level. screendead is the maker's name, never translated"
     },

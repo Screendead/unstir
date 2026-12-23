@@ -261,6 +261,27 @@ final class PackTests: XCTestCase {
         XCTAssertEqual(store.state(.complete), .owned)
     }
 
+    /// The rings' covers, the pass's with the packs' three, stand whole on the screen and off each other on every
+    /// iPhone's, at both type layouts.
+    @MainActor func testTheRingsCoversStandWholeOnEveryScreen() {
+        let screens: [(CGFloat, CGFloat, CGFloat, CGFloat)] = [(375, 667, 20, 0), (375, 812, 50, 34), (393, 852, 59, 34),
+                                                               (402, 874, 62, 34), (440, 956, 62, 34)]
+        for (w, h, top, bottom) in screens {
+            for type in [UIContentSizeCategory.large, .accessibilityExtraLarge] {
+                let plan = RingsPlan(size: CGSize(width: w, height: h), top: top, bottom: bottom, type: type)
+                for n in 1 ... 4 {
+                    let at = (0 ..< n).map { plan.cover($0, of: n) }
+                    for c in at {
+                        XCTAssertGreaterThanOrEqual(min(c.x, w - c.x) - RingsPaint.coverWidth / 2, 7.9, "\(w) wide, \(n) covers")
+                    }
+                    for (a, b) in zip(at, at.dropFirst()) {
+                        XCTAssertGreaterThan(hypot(b.x - a.x, b.y - a.y), RingsPaint.coverWidth, "\(w) wide, \(n) covers")
+                    }
+                }
+            }
+        }
+    }
+
     /// The supporter mark and the daily archive open on any pack owned, Triptych I or a family's share included, and on
     /// nothing pending, revoked or failed.
     @MainActor func testAnyPackOwnedHasBought() {

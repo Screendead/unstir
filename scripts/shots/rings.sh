@@ -21,6 +21,21 @@ shot rings-ax3 "The rings at rest on whirlpool at accessibility3, the mock's acc
   MENU=rings TIER=whirlpool BESTS=$ringsBests DAILIES=4 OWNED=lens TYPESIZE=accessibility3
 shot rings-ax5 "The same at accessibility5, the largest: drawn exactly as accessibility3, as the rings' text stops growing there." \
   MENU=rings TIER=whirlpool BESTS=$ringsBests DAILIES=4 OWNED=lens TYPESIZE=accessibility5
+nine=plughole:000000000
+shot rings-pass "The foot with nothing bought: the every-pack pass's cover first of four, then Lens, Escapement and Prism." \
+  MENU=rings BESTS=$nine STORE=lens:unowned
+shot rings-pass-owned "The pass owned: its cover gone, the three packs owned." MENU=rings BESTS=$nine STORE=everypack:owned
+shot rings-pass-se "The four covers on the smallest screen iOS 17 runs on, 375 by 667, none cut off." \
+  MENU=rings BESTS=$nine STORE=lens:unowned FRAME=375x667 INSETS=20,0,0,0
+shot rings-pass-mini "The four covers on a 375 by 812 screen." MENU=rings BESTS=$nine STORE=lens:unowned FRAME=375x812 INSETS=50,0,34,0
+shot rings-pass-ax3 "The four covers at accessibility3: their names in two rows, over the packs' line in its short form." \
+  MENU=rings BESTS=$nine STORE=lens:unowned TYPESIZE=accessibility3
+shot rings-pass-ax3-mini "The same on a 375 by 812 screen." \
+  MENU=rings BESTS=$nine STORE=lens:unowned TYPESIZE=accessibility3 FRAME=375x812 INSETS=50,0,34,0
+shot rings-pass-ax3-pro "The same on a 402 by 874 screen." \
+  MENU=rings BESTS=$nine STORE=lens:unowned TYPESIZE=accessibility3 FRAME=402x874 INSETS=62,0,34,0
+shot rings-pass-ax3-played "Accessibility3 with levels of each pack played: the news wraps under each name." \
+  MENU=rings BESTS=$nine,lens:00,escapement:00,prism:00 STORE=lens:unowned TYPESIZE=accessibility3
 shot rings-ax3-bead "Accessibility3, bead 09 tapped: the word stays put, the picked level's best, number, name and tap again to play stacked under it." \
   MENU=rings TIER=whirlpool BESTS=$ringsBests DAILIES=4 OWNED=lens TYPESIZE=accessibility3 RINGSPOSE=pick:9
 shot rings-ax3-shut "Accessibility3 on vortex, shut: its word and what opens it at the system's sizes." \

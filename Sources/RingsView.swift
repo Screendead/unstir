@@ -68,10 +68,12 @@ struct RingsPlan: Equatable {
     var orbit: CGFloat { (large ? 320 : 300) * k }
     var daily: CGPoint { CGPoint(x: centre.x, y: centre.y - orbit) }
 
-    /// Cover `i` of `n`, on the orbit under the ring.
+    /// Cover `i` of `n`, on the orbit under the ring, drawn together where the outer two would pass 8 points from the
+    /// screen's edges.
     func cover(_ i: Int, of n: Int) -> CGPoint {
-        let a = CGFloat.pi / 2 + 0.41 * (CGFloat(n - 1) / 2 - CGFloat(i))
-        let r = (large ? 288 : 304) * k
+        let r = (large ? 288 : 304) * k, out = CGFloat(n - 1) / 2
+        let step = out > 0 ? min(n > 3 ? 0.43 : 0.41, asin(min(1, (size.width / 2 - RingsPaint.coverWidth / 2 - 8) / r)) / out) : 0
+        let a = CGFloat.pi / 2 + step * (out - CGFloat(i))
         return CGPoint(x: centre.x + r * cos(a), y: centre.y + r * sin(a))
     }
 
@@ -111,7 +113,7 @@ final class RingsView: UIView, UIScrollViewDelegate {
     }
 
     enum Hit: Equatable {
-        case settings, daily, cover(Int), pass, bead(Int), middle, renew, nothing
+        case settings, daily, cover(Int), bead(Int), middle, renew, nothing
         /// A chevron: the ring over (-1) or under (1) the one in front.
         case step(Int)
     }
@@ -399,30 +401,65 @@ final class RingsView: UIView, UIScrollViewDelegate {
                 }
             }
         }
+        // Where the covers' words end, under accessibility type.
+        var wordsEnd: CGFloat = 0
+        let n = model.covers.count, foot = RingsPaint.coverWidth / 2
         for (i, cover) in model.covers.enumerated() {
-            let n = model.covers.count, c = plan.cover(i, of: n), foot = RingsPaint.coverWidth / 2
-            seat(.cover(cover.pack), c, in: chrome)
-            if plan.large {
-                // One line a cover, its name and its news; the middle one's lower, clear of its neighbours'.
-                let label = RingsText([cover.name, cover.line].compactMap { $0 }.joined(separator: " "), .name, plan.pt(15, .subheadline),
-                                      .ink(0.96), finish: .shadowed, wrap: n % 2 == 1 && i == n / 2 ? plan.size.width - 40 : plan.size.width / 2 - 10)
-                let drop: CGFloat = n % 2 == 1 && i == n / 2 ? 22 : 4
-                seat(.text(label), CGPoint(x: c.x, y: c.y + foot + drop + RingsPaint.measure(label).height / 2), in: chrome)
+            let c = plan.cover(i, of: n)
+            seat(.cover(cover.offer), c, in: chrome)
+            guard !plan.large else { continue }
+            seat(.text(RingsText(cover.name, .name, 16, .ink(0.96), finish: .shadowed)), CGPoint(x: c.x, y: c.y + foot + 20), in: chrome)
+            if let line = cover.line {
+                seat(.text(RingsText(line, .data, 12, cover.lit ? .gold : .ink(0.8), finish: .shadowed)),
+                     CGPoint(x: c.x, y: c.y + foot + 39), in: chrome)
+            }
+        }
+        if plan.large {
+            // One line a cover, its name and its news.
+            func label(_ i: Int, _ wrap: CGFloat) -> (text: RingsText, size: CGSize) {
+                let text = RingsText([model.covers[i].name, model.covers[i].line].compactMap { $0 }.joined(separator: " "), .name,
+                                     plan.pt(15, .subheadline), .ink(0.96), finish: .shadowed, wrap: wrap)
+                return (text, RingsPaint.measure(text))
+            }
+            let w = plan.size.width
+            if n % 2 == 1 {
+                // The middle one's lower, clear of its neighbours'.
+                for i in 0 ..< n {
+                    let mid = i == n / 2, c = plan.cover(i, of: n), l = label(i, mid ? w - 40 : w / 2 - 10)
+                    let y = c.y + foot + (mid ? 22 : 4)
+                    seat(.text(l.text), CGPoint(x: c.x, y: y + l.size.height / 2), in: chrome)
+                    wordsEnd = max(wordsEnd, y + l.size.height)
+                }
             } else {
-                seat(.text(RingsText(cover.name, .name, 16, .ink(0.96), finish: .shadowed)), CGPoint(x: c.x, y: c.y + foot + 20), in: chrome)
-                if let line = cover.line {
-                    seat(.text(RingsText(line, .data, 12, cover.lit ? .gold : .ink(0.8), finish: .shadowed)),
-                         CGPoint(x: c.x, y: c.y + foot + 39), in: chrome)
+                // Two rows under the lowest covers, the outer pair's then the inner's, each pair sharing the width.
+                var y = n > 0 ? plan.cover(n / 2, of: n).y + foot + 2 : 0
+                for i in 0 ..< n / 2 {
+                    let j = n - 1 - i
+                    let whole = [label(i, w), label(j, w)], fits = whole[0].size.width + whole[1].size.width <= w
+                    let pair = fits ? whole : [label(i, w / 2 - 10), label(j, w / 2 - 10)]
+                    // Each under its cover, kept off the screen's edges and the other.
+                    let halves = pair.map { $0.size.width / 2 }, apart = halves[0] + halves[1]
+                    var left = max(plan.cover(i, of: n).x, halves[0]), right = min(plan.cover(j, of: n).x, w - halves[1])
+                    left = max(halves[0], left - max(0, apart - (right - left)) / 2)
+                    right = min(w - halves[1], max(right, left + apart))
+                    left = min(left, right - apart)
+                    let tall = max(pair[0].size.height, pair[1].size.height)
+                    seat(.text(pair[0].text), CGPoint(x: left, y: y + pair[0].size.height / 2), in: chrome)
+                    seat(.text(pair[1].text), CGPoint(x: right, y: y + pair[1].size.height / 2), in: chrome)
+                    wordsEnd = y + tall - 8
+                    y = wordsEnd
                 }
             }
         }
-        let news: [RingsText.Run] = [(model.packsLine, RingsInk.ink(0.8)), (model.passLine, .gold)].compactMap { line, ink in
-            line.map { RingsText.Run(string: $0, voice: .data, size: plan.pt(12, .caption1), ink: ink) }
-        }
-        if !news.isEmpty {
-            var foot = RingsText(runs: news, gap: 14, stack: plan.large)
-            foot.finish = .shadowed
-            seat(.text(foot), plan.packsLine, in: chrome)
+        // Over four covers accessibility type has room for one short line, and none where the covers' news wraps.
+        if plan.large, n > 0, n % 2 == 0, let brief = model.packsBrief {
+            let line = RingsText(brief, .data, plan.pt(12, .caption1), .ink(0.8), finish: .shadowed, wrap: plan.size.width - 16)
+            // Its box and the names' each carry 8 points of the shadow's pad; settings' motes stand 9 over their middle.
+            let half = RingsPaint.measure(line).height / 2 - 8, y = max(plan.packsLine.y, wordsEnd + half)
+            if y + half <= plan.settings.y - 9 { seat(.text(line), CGPoint(x: plan.packsLine.x, y: y), in: chrome) }
+        } else if let line = model.packsLine {
+            seat(.text(RingsText(line, .data, plan.pt(12, .caption1), .ink(0.8), tracking: plan.large ? 0 : 0.4, finish: .shadowed,
+                                 wrap: plan.large ? plan.size.width - 16 : nil)), plan.packsLine, in: chrome)
         }
         seat(.settings, plan.settings, in: chrome)
 
@@ -700,8 +737,6 @@ final class RingsView: UIView, UIScrollViewDelegate {
     /// What lies under a point: a bead by the nearest on the ring's circle, each with at least a 44 pt target.
     func hit(_ point: CGPoint) -> Hit {
         guard let plan, let model else { return .nothing }
-        // The foot's line stands within settings' reach, so it is asked first; the covers keep what is above it.
-        if model.passLine != nil, passTarget(plan).contains(point) { return .pass }
         if hypot(point.x - plan.settings.x, point.y - plan.settings.y) < 26 { return .settings }
         let v = CGPoint(x: point.x - plan.centre.x, y: point.y - plan.centre.y), r = hypot(v.x, v.y)
         // A chevron's target gives way to a bead's own 44 points, and wins over a cover's padding.
@@ -728,11 +763,6 @@ final class RingsView: UIView, UIScrollViewDelegate {
         return r < plan.radius - 26 ? .middle : .nothing
     }
 
-    /// The foot's line, the screen wide, down to where settings' motes start.
-    private func passTarget(_ plan: RingsPlan) -> CGRect {
-        CGRect(x: 16, y: plan.packsLine.y - 20, width: plan.size.width - 32, height: 34)
-    }
-
     @objc private func tapped(_ tap: UITapGestureRecognizer) {
         act(hit(tap.location(in: self)))
     }
@@ -754,10 +784,6 @@ final class RingsView: UIView, UIScrollViewDelegate {
             Sound.shared.play(.ringTap)
             Log.write("card \(model.covers[i].offer.key) shown")
             onOffer(model.covers[i].offer)
-        case .pass:
-            Sound.shared.play(.ringTap)
-            Log.write("card \(Offer.everyPack.key) shown")
-            onOffer(.everyPack)
         case let .bead(i):
             guard ring.open else { return Sound.shared.play(.ringLocked) }
             if i == picked ?? ring.way { open(ring.spots[i]) } else { pick(i) }
@@ -923,12 +949,9 @@ final class RingsView: UIView, UIScrollViewDelegate {
         }
         for (i, cover) in model.covers.enumerated() {
             let c = plan.cover(i, of: model.covers.count), foot = RingsPaint.coverWidth / 2
-            element(cover.name, cover.line, CGRect(x: c.x - foot - 10, y: c.y - foot - 6, width: 2 * foot + 20, height: 2 * foot + 56)) {
+            element(cover.name, cover.line ?? (cover.offer == .everyPack ? cover.offer.pitch : nil), CGRect(x: c.x - foot - 10, y: c.y - foot - 6, width: 2 * foot + 20, height: 2 * foot + 56)) {
                 [weak self] in self?.act(.cover(i))
             }
-        }
-        if model.passLine != nil {
-            element(Offer.passName, Offer.everyPack.pitch, passTarget(plan)) { [weak self] in self?.act(.pass) }
         }
         element(String(localized: "settings", comment: "VoiceOver: the rings' settings, the motes at the foot"), nil,
                 around(plan.settings, 52, 52)) { [weak self] in self?.act(.settings) }

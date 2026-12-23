@@ -50,7 +50,6 @@ struct RingsModel: Equatable, Sendable {
 
     struct Cover: Equatable, Sendable {
         let offer: Offer
-        let pack: Pack
         let name: String
         let line: String?
         /// The line is the pack's own news ("new", "owned"), set in its light.
@@ -63,8 +62,8 @@ struct RingsModel: Equatable, Sendable {
     /// Empty until the packs show (`PackDock.shown`, Jack's call C5) and the store has settled.
     let covers: [Cover]
     let packsLine: String?
-    /// The every-pack pass's way in, after the packs' line: gone once the pass is owned.
-    let passLine: String?
+    /// `packsLine` as short as it can say it, for accessibility type.
+    let packsBrief: String?
 
     /// `endless`: its saved run, as the root reads it for the menu.
     @MainActor init(today: Date, endless: Resume?) {
@@ -111,25 +110,29 @@ struct RingsModel: Equatable, Sendable {
         }
         if PackDock.shown(), store.shelved {
             covers = Offer.shelf().compactMap { offer in
-                // Each pack that ships, as each has its cover; the bundle is a card's to offer.
+                // Each pack that ships, as each has its cover, and first the pass until it is owned (Jack, 2026-12-23,
+                // `place` = A); the bundle is a card's to offer.
+                if offer == .everyPack {
+                    let state = store.state(offer)
+                    return state == .owned ? nil : Cover(offer: offer, name: offer.name, line: store.ready ? state.tag()?.word : nil, lit: false)
+                }
                 guard let pack = offer.pack, pack.ships else { return nil }
                 let state = store.state(offer)
                 let line = Marks.line(pack, owned: state == .owned || !store.ready, fits: pack.fits(), played: pack.tastePlayed())
                 // A glyph beside the word, so owned reads without its colour.
                 let tag = store.ready ? state.tag(unshared: store.unshared(pack)).map { state == .owned ? $0.word + " \u{2713}" : $0.word } : nil
-                return Cover(offer: offer, pack: pack, name: offer.name, line: line?.words ?? tag,
+                return Cover(offer: offer, name: offer.name, line: line?.words ?? tag,
                              lit: line?.new == true || (line == nil && state == .owned))
             }
             let owned = Pack.sold().filter { store.state($0) == .owned }.count
             packsLine = covers.isEmpty || owned == Pack.sold().count ? nil
-                : String(localized: "first 3 levels free", comment: "The rings' foot, under the packs' covers: each pack's")
-            // The pass has no cover, as it is no pack, so the foot is where the menu sells it (Jack, 2026-11-30: first).
-            passLine = !Offer.shelf().contains(.everyPack) || store.state(.everyPack) == .owned ? nil
-                : String(localized: "every pack we release \u{203A}", comment: "The rings' foot: opens the every-pack pass's card. Never a number of packs")
+                : String(localized: "packs \u{00B7} first 3 levels of each free", comment: "The rings' foot, under the packs' covers")
+            packsBrief = packsLine == nil ? nil
+                : String(localized: "first 3 levels free", comment: "The rings' foot at accessibility type sizes, under the packs' covers: each pack's")
         } else {
             covers = []
             packsLine = nil
-            passLine = nil
+            packsBrief = nil
         }
     }
 
