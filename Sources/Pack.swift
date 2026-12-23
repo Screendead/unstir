@@ -829,7 +829,7 @@ extension Level {
     /// one whole key each so a translator sees both sentences together.
     private static func escapementOpener(_ chapter: Int, budget: Int) -> String {
         switch chapter {
-        case 0: String(localized: "rule.escapement.1", defaultValue: "Unstir in \(budget) ticks. A clock ticks after every move. Each let-go is a move.",
+        case 0: String(localized: "rule.escapement.1", defaultValue: "Unstir in \(budget) ticks. A clock ticks after each let-go.",
                        comment: "Escapement's note under the tank opening its first chapter: the tick budget, then the chapter's rule")
         case 1: String(localized: "rule.escapement.2", defaultValue: "Unstir in \(budget) ticks. Sometimes the first move is to wait.",
                        comment: "Escapement's note under the tank opening its second chapter: the tick budget, then the chapter's rule")

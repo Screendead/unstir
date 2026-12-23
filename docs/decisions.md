@@ -589,6 +589,8 @@ when the turned knob crosses them): neither brought back choice, as at most move
 | Pre-order dropped | 2026-12-01 | No pre-order; supersedes F9's plan that the pre-order waits on Arcade's reply. Jack: "A · Drop it". | HANDOFF |
 | Web host | 2026-12-01 | Static pages go on Cloudflare Pages. The privacy policy is already hosted on Jack's domain (its URL stays out of the repo); whether the share line needs a landing page at all is open, as Jack doubts it. Jack: "A". | HANDOFF |
 | Pitch names the town | 2026-12-01 | The Arcade pitch names Jack's town (`HANDOFF.private.md`). Jack: "B". | HANDOFF |
+| The open Duo's right half | 2026-12-07 | On the open Duo (the wide window), play's chrome (header, title, note, controls, the result or lost card) stacks in the right half and the tank stands alone in the left half at 424 pt; replaces the menu beside play (DUOMENU = B's menu on the right), and with it s5-chrome = B and s5b-glass = A's per-list glasses. Jack picked A, as built on #326. | architecture, HANDOFF, rings |
+| Four notes shortened | 2026-12-07 | Plughole 01's, 06's and 16's notes and maelstrom 01's, which wrapped to a third line in the split's right half at the type cap, are shortened so the split keeps two caption lines, as the column does, rather than room for three. Jack chose to shorten. Four more that wrapped there too (plughole 05's, the frost day's, endless's first tank's, Escapement's first rule) were shortened with them. | architecture, HANDOFF |
 
 ## Undated, no round
 

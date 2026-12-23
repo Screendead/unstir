@@ -2248,7 +2248,7 @@ final class UnstirTests: XCTestCase {
             if level.picture == .coralTwin { XCTAssertLessThanOrEqual(level.scramble.count, 6, level.id) }
             if level.picture == .neuronsTwin { XCTAssertLessThanOrEqual(level.scramble.count, 14, level.id) }
         }
-        XCTAssertEqual(levels[0].note, "One knob has seized. Turn the tank. Turns count as moves.")
+        XCTAssertEqual(levels[0].note, "A knob has seized. Turn the tank: turns are moves.")
         XCTAssertEqual(levels.filter { !$0.note.isEmpty }.map(\.id), ["M1", "M2", "M3", "M8", "M10", "M18"])
     }
 
@@ -2672,7 +2672,7 @@ final class UnstirTests: XCTestCase {
     /// The run's first tank says the brim's rule, its count in words, and only the first.
     func testEndlessSaysTheBrimsRuleOnce() {
         XCTAssertEqual(Run.room, 8, "the first tank's note and the menu's row say eight")
-        XCTAssertEqual(Level.endless(Run(seed: 7)).note, "A wrong stir fills the brim, even turned back. Eight and it spills.")
+        XCTAssertEqual(Level.endless(Run(seed: 7)).note, "Eight wrong stirs spill the brim, even turned back.")
         XCTAssertEqual(Level.endless(Run(seed: 7, tank: 1)).note, "")
     }
 

@@ -7,8 +7,8 @@ bundle=com.screendead.Unstir
 
 # UNSTIR_SIM=<udid> picks the simulator; otherwise the first Pro Max, made if there is none. UNSTIR_DISPLAY=n picks
 # which of a two-screen simulator's displays to capture (the iPhone Duo's: `simctl io <udid> screenshot` names them).
-# SHOTS_CONFIG=Release shoots the build players get, whose menu has no sandbox row (`Level.playsSandbox`), for a screen
-# that shows the menu beside play; SHOTS_ENV adds its KEY=VALUE words to every case, e.g. the bests a player has.
+# SHOTS_CONFIG=Release shoots the build players get (no sandbox, `Level.playsSandbox`); SHOTS_ENV adds its KEY=VALUE
+# words to every case, e.g. the bests a player has.
 udid=${UNSTIR_SIM:-$(xcrun simctl list devices available | grep 'Pro Max (' | head -1 | grep -oE '[0-9A-F-]{36}' || true)}
 if [[ -z "$udid" ]]; then
   type=$(xcrun simctl list devicetypes | grep 'Pro Max' | head -1 | grep -oE 'com\.apple[^)]+')
