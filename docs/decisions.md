@@ -628,3 +628,4 @@ when the turned knob crosses them): neither brought back choice, as at most move
 | The pass's name and colours | 2026-12-23 | The pass is called "Every Pack" and its title keeps the sweep from gold to green (Jack picked A). | HANDOFF |
 | Four more notes shortened | 2026-12-23 | Plughole 05's note, the frozen-knobs daily's, endless's on tank 1 and Escapement 01's are shortened too, so the open Duo's right half keeps two caption lines (Jack picked A). | HANDOFF, `duo/split-without-list` |
 | Daily number 1 | 2026-12-23 | The shared daily's number counts from Monday 18 January 2027, whatever day the game launches (Jack picked A). | HANDOFF |
+| The share link ships uncounted | 2026-12-23 | App Store Connect gives out the provider token only once the app has analytics data, so January's build links shared dailies to the plain App Store page; the first update after launch adds the token and the counting. Jack: "Ship it uncounted". | HANDOFF, "The share link" |
