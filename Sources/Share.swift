@@ -8,7 +8,7 @@ enum Share {
     /// The app's numeric App Store id, as App Store Connect's App Information shows it.
     static let appID: String? = "6836107086"
     /// App Store Connect's provider token, the `pt=` of any campaign link it generates: Apple counts a campaign's
-    /// installs only with it.
+    /// installs only with it, and generates no link until the app has been on sale, so the first build ships without.
     static let providerToken: String? = nil
     /// Daily #1, as `Level.daily`'s yyyymmdd: Monday 18 January 2027, whatever day the game launches (Jack's call,
     /// 2026-12-23). Before it the line names the date. Shared lines rest on it, so it never changes once out.
@@ -17,13 +17,15 @@ enum Share {
     /// The campaign App Store Connect files installs from shared lines under.
     static let campaign = "daily-share"
 
-    /// The line's link: the App Store page, tagged so App Store Connect counts the installs it brings; empty, and the
-    /// line linkless, until both values are set.
+    /// The line's link: the App Store page, tagged so App Store Connect counts the installs it brings once the
+    /// provider token is set.
     static let url = link(appID: appID, providerToken: providerToken)
 
     static func link(appID: String?, providerToken: String?) -> String {
-        guard let appID, let providerToken else { return "" }
-        return "https://apps.apple.com/app/id\(appID)?pt=\(providerToken)&ct=\(campaign)"
+        guard let appID else { return "" }
+        let page = "https://apps.apple.com/app/id\(appID)"
+        guard let providerToken else { return page }
+        return "\(page)?pt=\(providerToken)&ct=\(campaign)"
     }
 
     /// The result as the game's three dots, filled then empty (Jack, 2026-11-11: the move-by-move squares read as

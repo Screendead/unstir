@@ -1251,7 +1251,8 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   bring, and there is no hosted share page (Jack's call, 2026-12-07: option A; M2 = A): `Share.link` forms
   `https://apps.apple.com/app/id<appID>?pt=<providerToken>&ct=daily-share` (`Share.campaign`). Apple counts a
   campaign only with both the provider token, the account's own `pt=` from any campaign link App Store Connect
-  generates, and the campaign token; without either link value `Share.url` is empty and the line has no link.
+  generates, and the campaign token. App Store Connect generates none until the app has been on sale (seen
+  2026-12-23), so without the token the link is the plain page, uncounted.
   `firstDay` is Monday 18 January 2027, whatever day the game launches (Jack, 2026-12-23), and never moves once a line
   is shared (`testDailyNumberOneNeverMoves`).
 - **Shelf.swift** holds the shelf (Jack's pick, round 3, S2: a dock of live covers) and the cards. `Offer` is a pack or

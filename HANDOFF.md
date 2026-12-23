@@ -67,12 +67,12 @@ Claude's items for the launch, each its own later PR; this list records them. Ow
   ships); "runs smoothly on older iPhones" only once `scripts/gpu-bench.sh phone` on Jack's oldest phone shows it;
   "passed App Store review" only once that is verified (see "The Apple Developer account"). Final 2026-12-22, in
   `submissions-20261222/arcade.txt`; Jack adds his town.
-- **The forever pass:** to-do 75. Built (#332); waits on Jack's look at its name and sweep, and its price.
+- **The forever pass:** to-do 75. Merged (#332), its name and sweep kept (Jack, 2026-12-23); its price is his, early January.
 - **The share link.** No hosted page (Jack, 2026-12-07): the daily's share line links straight to the App Store page
   under a campaign, so App Store Connect counts the installs it brings (`Share.link`). Daily #1 is Monday 18 January
-  2027, whatever day the game launches (Jack, 2026-12-23). `launch/share-link` holds both and merges for January's
-  build; it wants the account's provider token (`Share.providerToken`), read from any campaign link App Store Connect
-  makes. Set aside: the hosted page on Cloudflare Pages.
+  2027, whatever day the game launches (Jack, 2026-12-23). App Store Connect makes no campaign link until the app has
+  been on sale (2026-12-23), so January's build links to the plain page, uncounted; the first update after launch sets
+  the account's provider token (`Share.providerToken`), the `pt=` of any campaign link. Set aside: the hosted page on Cloudflare Pages.
 - **Privacy policy page.** Done by Jack (2026-12-01): hosted on his own domain, `POLICY_URL` set. Its record as it
   stood: rendered from `docs/privacy-policy.md` on the same static host. As of 2026-12-01 it is a
   draft marked "not for publishing yet", hosted nowhere this session could find, with five tokens unfilled:
@@ -93,12 +93,10 @@ Claude's items for the launch, each its own later PR; this list records them. Ow
 ### Open work (2026-12-07)
 
 Jack's calls of 2026-12-07 (two calls pages; rows in `docs/decisions.md`): the rings' supporter mark A (merged,
-#325); the open Duo A with the notes shortened (#326, eight notes reworded, four beyond his four, waiting on his look
-at the wording); the share link A (#328, the launch-day draft, needing the app id, the provider token and the date).
+#325); the open Duo A with the notes shortened (#326, merged); the share link A (#328).
 Merged the same day: #327 (the calls), #329 (every pack count at 90), #330 (`AGE_RANGE` YES for every phone build).
 Open: #331 (CodeQL built both architectures under tracing, so the Swift scan ran past 30 minutes from 2026-11-02;
-`ARCHS=arm64`, timeout 60; its dispatched scan waits on a macOS runner), #332 (the every-pack pass, to-do 75: its
-name "Every Pack" and gold sweep are drafts for Jack). CI's time: the suite is about 2 of the PR job's 11-14 min; the
+`ARCHS=arm64`, timeout 60; its dispatched scan waits on a macOS runner). CI's time: the suite is about 2 of the PR job's 11-14 min; the
 simulator's boot and warm take 3.5-7.6 (`ci/sim-boot`). Jack's Mac attaches to cloud sessions: sandboxed commands
 compile only (no tests, shots, signing or Apple's API); Jack allowed unsandboxed runs on 2026-12-07.
 

@@ -27,11 +27,12 @@ final class ShareTests: XCTestCase {
         XCTAssertEqual(Share.number(2027_02_01), 15)
     }
 
-    /// The link is the App Store page under the shares' own campaign, and none until both values are set.
+    /// The link is the App Store page under the shares' own campaign, and the plain page until Apple gives the
+    /// provider token.
     func testTheLinkIsTheAppStorePageUnderTheSharesCampaign() {
         XCTAssertEqual(Share.link(appID: "123456789", providerToken: "987654"),
                        "https://apps.apple.com/app/id123456789?pt=987654&ct=daily-share")
-        XCTAssertEqual(Share.link(appID: "123456789", providerToken: nil), "")
+        XCTAssertEqual(Share.link(appID: "123456789", providerToken: nil), "https://apps.apple.com/app/id123456789")
         XCTAssertEqual(Share.link(appID: nil, providerToken: "987654"), "")
         XCTAssertEqual(Share.text(day: 2026_10_25, moves: 3, par: 3, firstTry: true, clean: true, undos: 0, resets: 0,
                                   firstDay: first, url: "https://apps.apple.com/app/id1"),
