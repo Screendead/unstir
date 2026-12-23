@@ -4,15 +4,15 @@ import Foundation
 
 /// The daily's share line.
 enum Share {
-    // Launch day sets these three (Jack's call, 2026-12-07: the App Store page itself, no hosted share page).
+    // The line links to the App Store page itself, with no hosted share page (Jack's call, 2026-12-07).
     /// The app's numeric App Store id, as App Store Connect's App Information shows it.
-    static let appID: String? = nil
+    static let appID: String? = "6836107086"
     /// App Store Connect's provider token, the `pt=` of any campaign link it generates: Apple counts a campaign's
     /// installs only with it.
     static let providerToken: String? = nil
-    /// Daily #1, as `Level.daily`'s yyyymmdd: launch day, unset until it is known, and until then the line names the
-    /// date.
-    static let firstDay: Int? = nil
+    /// Daily #1, as `Level.daily`'s yyyymmdd: Monday 18 January 2027, whatever day the game launches (Jack's call,
+    /// 2026-12-23). Before it the line names the date. Shared lines rest on it, so it never changes once out.
+    static let firstDay: Int? = 2027_01_18
 
     /// The campaign App Store Connect files installs from shared lines under.
     static let campaign = "daily-share"

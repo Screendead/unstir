@@ -19,6 +19,14 @@ final class ShareTests: XCTestCase {
         XCTAssertNil(Share.number(2026_10_24, from: first))
     }
 
+    /// Daily #1 is 18 January 2027 (Jack's call, 2026-12-23): players' shared lines rest on it.
+    func testDailyNumberOneNeverMoves() {
+        XCTAssertEqual(Share.firstDay, 2027_01_18)
+        XCTAssertNil(Share.number(2027_01_17))
+        XCTAssertEqual(Share.number(2027_01_18), 1)
+        XCTAssertEqual(Share.number(2027_02_01), 15)
+    }
+
     /// The link is the App Store page under the shares' own campaign, and none until both values are set.
     func testTheLinkIsTheAppStorePageUnderTheSharesCampaign() {
         XCTAssertEqual(Share.link(appID: "123456789", providerToken: "987654"),

@@ -68,15 +68,11 @@ Claude's items for the launch, each its own later PR; this list records them. Ow
   "passed App Store review" only once that is verified (see "The Apple Developer account"). Final 2026-12-22, in
   `submissions-20261222/arcade.txt`; Jack adds his town.
 - **The forever pass:** to-do 75. Built (#332); waits on Jack's look at its name and sweep, and its price.
-- **The share link.** Jack's call (2026-12-07): option A, no hosted share page; the share line links straight to the
-  App Store page with a campaign token, so App Store Connect counts installs from shares (M2's tracked App Store
-  link). The launch-day branch `launch/share-link` (draft PR) forms the link from the app's numeric App Store id and
-  the account's provider token (`pt=`, which Apple's campaign links need beside `ct=daily-share`), and day one from
-  the launch date: `Share.appID`, `Share.providerToken` and `Share.firstDay`, the only lines to set. Until set the
-  line behaves as before. Day one's numbering was already pinned (`testDailiesNumberFromTheFirstDay`); the branch
-  pins the link's form and keeps the line tests passing once the values are set. Waits on the id and token (in
-  `HANDOFF.private.md`) and Jack's launch date; merges on that date. Set aside: the hosted page on Cloudflare Pages
-  (Jack, 2026-12-01: "I'm not sure there needs to be a hosted share page?"; option A drops it).
+- **The share link.** No hosted page (Jack, 2026-12-07): the daily's share line links straight to the App Store page
+  under a campaign, so App Store Connect counts the installs it brings (`Share.link`). Daily #1 is Monday 18 January
+  2027, whatever day the game launches (Jack, 2026-12-23). `launch/share-link` holds both and merges for January's
+  build; it wants the account's provider token (`Share.providerToken`), read from any campaign link App Store Connect
+  makes. Set aside: the hosted page on Cloudflare Pages.
 - **Privacy policy page.** Done by Jack (2026-12-01): hosted on his own domain, `POLICY_URL` set. Its record as it
   stood: rendered from `docs/privacy-policy.md` on the same static host. As of 2026-12-01 it is a
   draft marked "not for publishing yet", hosted nowhere this session could find, with five tokens unfilled:
