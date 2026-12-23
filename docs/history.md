@@ -2223,3 +2223,10 @@ rights reserved with no licence (see "The repo is public").
 **Copyright headers.** One line at the top of every `.swift`, `.metal` and `.sh` file (after a script's shebang):
 `Copyright © 2026` and Jack's name, `All rights reserved.` CLAUDE.md gains the rule, so new files get it, and its
 personal-details rule makes an exception for this line. The header records ownership; copyright exists without it.
+
+## Moved from HANDOFF on 2026-12-23 (Store copy counts)
+
+- ~~**Store copy counts.** `docs/store-page.md`, the StoreKit descriptions and every player-facing count. The store page
+  still says Lens 25, Escapement 30, Prism 30, where `master` has 90 each and more are being added. Waits on the level
+  agents finishing.~~ Done 2026-12-07, #329: the store page, StoreKit, the featuring nomination, the shot cases and
+  architecture's examples say 90 each; the game's own counts come from `Pack.counted` and were already right.
