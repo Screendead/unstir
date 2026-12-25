@@ -300,6 +300,23 @@ final class StoreTests: XCTestCase {
         try await relaunch(owns: Set(Pack.bundled))
     }
 
+    /// The every-pack pass owns every pack through a relaunch, and its refund takes back all but one bought on its own.
+    func testThePassGrantsEveryPackUntilItIsRefunded() async throws {
+        let store = Store()
+        await store.start()
+        await store.purchase(.lens)
+        await store.purchase(Pack.everyPackID)
+        XCTAssertEqual(store.state(.everyPack), .owned)
+        XCTAssertEqual(store.ledger.owned, Set(Pack.allCases))
+        try await relaunch(owns: Set(Pack.allCases))
+        try await finished()
+        let pass = try XCTUnwrap(session.allTransactions().first { $0.productIdentifier == Pack.everyPackID })
+        try session.refundTransaction(identifier: pass.identifier)
+        try await eventually("the refund to reach the listener") { store.state(.prism) == .revoked }
+        XCTAssertEqual(store.ledger.owned, [.lens])
+        try await relaunch(owns: [.lens])
+    }
+
     func testRefundRevokesThePack() async throws {
         let store = Store()
         await store.start()
