@@ -73,12 +73,8 @@ Claude's items for the launch, each its own later PR; this list records them. Ow
   2027, whatever day the game launches (Jack, 2026-12-23). App Store Connect makes no campaign link until the app has
   been on sale (2026-12-23), so January's build links to the plain page, uncounted; the first update after launch sets
   the account's provider token (`Share.providerToken`), the `pt=` of any campaign link. Set aside: the hosted page on Cloudflare Pages.
-- **Privacy policy page.** Done by Jack (2026-12-01): hosted on his own domain, `POLICY_URL` set. Its record as it
-  stood: rendered from `docs/privacy-policy.md` on the same static host. As of 2026-12-01 it is a
-  draft marked "not for publishing yet", hosted nowhere this session could find, with five tokens unfilled:
-  `{{DEVELOPER_NAME}}`, `{{CONTACT_ADDRESS}}`, `{{EMAIL_PROVIDER}}`, `{{EMAIL_PROVIDER_COUNTRY}}` and `{{WEB_HOST}}`,
-  each filled only at publishing, off the repo (C17 = A); none can be filled from the repo. Its missing legal basis is
-  still open (loose ends). Then `POLICY_URL` points at the hosted page. Waits on the host.
+- **Privacy policy page.** Done by Jack (2026-12-01): its record moved word for word to `docs/history.md`; its missing legal
+  basis is still open (loose ends).
 - **Store copy counts.** Done 2026-12-07 (#329): moved word for word to `docs/history.md`.
 - **iPad prototype** (Jack, 2026-12-01, "iPad prototype"): build it now, with before and after shots to Jack by
   mid-December; it ships at launch only if impeccable by 8 January 2027, else as the first update (F6). It strengthens the pitch and
@@ -93,11 +89,11 @@ Claude's items for the launch, each its own later PR; this list records them. Ow
 ### Open work (2026-12-07)
 
 Jack's calls of 2026-12-07 (two calls pages; rows in `docs/decisions.md`): the rings' supporter mark A (merged,
-#325); the open Duo A with the notes shortened (#326, merged); the share link A (#328).
+#325); the open Duo A with the notes shortened (#326, merged); the share link A (#328, merged 2026-12-25).
 Merged the same day: #327 (the calls), #329 (every pack count at 90), #330 (`AGE_RANGE` YES for every phone build).
-Open: #331 (CodeQL built both architectures under tracing, so the Swift scan ran past 30 minutes from 2026-11-02;
-`ARCHS=arm64`, timeout 60; its dispatched scan waits on a macOS runner). CI's time: the suite is about 2 of the PR job's 11-14 min; the
-simulator's boot and warm take 3.5-7.6 (`ci/sim-boot`). Jack's Mac attaches to cloud sessions: sandboxed commands
+Merged since: #331 (CodeQL's Swift scan builds arm64 alone). CI's time: the suite is about 2 of the PR job's 11-14 min;
+the simulator's boot and warm take 3.5-7.6 (`ci/sim-boot`). GitHub had no macOS runner for the nightlies of 23 and 24
+December and several PR runs ("not acquired by Runner"): `gh run rerun <id> --failed`. Jack's Mac attaches to cloud sessions: sandboxed commands
 compile only (no tests, shots, signing or Apple's API); Jack allowed unsandboxed runs on 2026-12-07.
 
 ### Open work (2026-12-22)
@@ -110,8 +106,11 @@ on 2026-12-22 for internal testers and, by Jack's OK, the public link (beta revi
 settings (`docs/testflight.md`). Past Charybdis is still not in App Store Connect (read
 through its API). November's approved 1.0 (20261118.2202) was withdrawn
 on 2026-12-22 and 1.0 (20261222.315), with `docs/store-page.md`'s text and notes, approved in its place the same day,
-its four packs too, manual release still on (Jack). It is the fallback, not the launch: a January build takes in what isn't
-merged (the pass, the share link, the open Duo's layout) and needs its own review. The packs' store descriptions
+its four packs too, manual release still on (Jack). It is the fallback, not the launch. **January's build is 1.0
+(20261225.51)**, uploaded 2026-12-25 from `master` at 5656a9d4 with the full suite passed on the Mac (the slow tests skipped) and
+the 14 store tests:
+it adds the pass, the share link, the open Duo's layout and the floor's fix. It is with internal testers alone, and needs
+its own review by about 8 January, which withdraws the approved build: Jack's OK first. The packs' store descriptions
 still say 25, 30 and 30 levels: the API won't edit an approved one.
 
 ### The heat investigation (2026-11-12, live)
@@ -326,8 +325,8 @@ with letters), which become 424 for every level but endless. Review fixes: the
 trailing half is narrower than the half round the tank was (359.5 pt open, 350 like a book, against 443.5), so at the
 type cap the longest notes (plughole 01, 06, 16, maelstrom 01) took three lines; Jack chose
 (2026-12-07) to shorten them, with four more that wrapped there, so the split's caption keeps two lines. The card hangs under the header and title rather than over the whole half, which the card test now also
-places like a book at accessibility5 (the play screen holds the cap's type, so it is the cap's card). Not yet seen:
-the `duo-open-*` shots (`scripts/shots.sh duo-`) and the tests need a Mac.
+places like a book at accessibility5 (the play screen holds the cap's type, so it is the cap's card). The 17
+`duo-open-*` shots were looked at on 2026-12-23, the largest type among them: nothing cut off, no half empty; not seen on a Duo.
 
 Stage 2's loose ends: its fix for a touch held across a pose change (`touchStart`, `holding`) is checked by reading the
 code only, as no harness path drives an edge touch; a card taller than the tabletop's upright half (large Dynamic Type)
