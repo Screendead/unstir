@@ -45,7 +45,7 @@ struct Ledger: Equatable, Sendable {
         if state == .revoked && shared { unshared.insert(id) } else { unshared.remove(id) }
     }
 
-    /// The product itself waits on Ask to Buy, not only Triptych I that would grant it.
+    /// The product itself waits on Ask to Buy, not only Triptych I or the pass that would grant it.
     func asked(_ id: String) -> Bool { products[id] == .pending }
 
     /// Requests made on an earlier launch, still open, wait again, unless StoreKit has said more of the product since.
@@ -53,19 +53,25 @@ struct Ledger: Equatable, Sendable {
         for id in asked where products[id] == nil || products[id] == .unowned { products[id] = .pending }
     }
 
-    /// Revoked because the family stopped sharing it, through its own product or Triptych I.
+    /// Revoked because the family stopped sharing it, through its own product, Triptych I or the every-pack pass.
     func unshared(_ pack: Pack) -> Bool {
         guard state(pack) == .revoked else { return false }
-        return unshared.contains(products[pack.productID] == .revoked ? pack.productID : Pack.triptychID)
+        let via = products[pack.productID] == .revoked ? pack.productID
+            : Pack.bundled.contains(pack) && products[Pack.triptychID] == .revoked ? Pack.triptychID : Pack.everyPackID
+        return unshared.contains(via)
     }
 
-    /// Owned through its own product or Triptych I; otherwise its own product's state, else Triptych I's.
+    /// Owned through its own product, Triptych I or the every-pack pass; otherwise its own product's state, else
+    /// Triptych I's, else the pass's. The pass grants every pack by rule, so one added after its purchase is owned too.
     func state(_ pack: Pack) -> Purchase {
         let own = products[pack.productID] ?? .unowned
         let complete = Pack.bundled.contains(pack) ? products[Pack.triptychID] ?? .unowned : .unowned
-        if own == .owned || complete == .owned { return .owned }
-        // Triptych I's failed attempt was made on Triptych I's card, and says nothing about this pack.
-        return own != .unowned ? own : complete == .failed ? .unowned : complete
+        let every = products[Pack.everyPackID] ?? .unowned
+        if own == .owned || complete == .owned || every == .owned { return .owned }
+        if own != .unowned { return own }
+        // A failed attempt at Triptych I or the pass was made beside its own button, and says nothing about this pack.
+        if complete != .unowned && complete != .failed { return complete }
+        return every == .failed ? .unowned : every
     }
 
     var owned: Set<Pack> { Set(Pack.sold().filter { state($0) == .owned }) }

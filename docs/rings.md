@@ -38,7 +38,7 @@ The mock-up is the source of truth for the look: `design/negative-space/world/ri
   tour's path, with the same sound and frame rate, from the ring the pager is bound for, so a second tap mid-glide
   goes one further. They are baked like the rest (`RingsPiece.chevron`) and sit in a ring's words, so they fade with
   it and the first ring has no up chevron, the last no down one. Under accessibility type the names go but the
-  chevrons stay, the down one outside the ring over the middle cover, as a shut ring's wrapped words reach the
+  chevrons stay, the down one outside the ring over the middle of the covers, as a shut ring's wrapped words reach the
   horizon (`RingsView.chevron`). Added 2026-11-30, after Jack tried the rings on the
   phone, for a control to see and tap besides the swipe.
 - **The archive's ring** (today) stands above plughole once the daily shows: a bead for each past daily, no
@@ -55,10 +55,12 @@ The mock-up is the source of truth for the look: `design/negative-space/world/ri
   play mark deal one, its seed drawn as it plays, so the model stays the same between reads.
 - **The daily** is an evening star on an arc over the ring, "Daily · Fri 27 Nov" and "4 days running" set along the
   arc either side. It shows once the old menu would show it (plughole 23 solved, `MenuRules.lead`).
-- **The packs** are three covers on an arc under the ring, each with its name and its line ("new", "2/3 free",
+- **The packs** are covers on an arc under the ring, each with its name and its line ("new", "2/3 free",
   "owned ✓"), over "packs · first 3 levels of each free". They show once the old menu's dock would (plughole 09
   solved or a pack owned, `PackDock.shown`), after the store's first read has settled. A cover opens the pack's
   existing card. Triptych I has no cover: a pack's card offers it.
+  The every-pack pass's cover, "Every Pack", stands first of four until the pass is owned (Jack, 2026-12-23), a wedge
+  of each pack out now; four covers draw together so the outer two keep 8 points off the screen's edges.
 - **Settings** is seven motes at the foot, opening the existing sheet. The wordmark is chrome, at the top.
 - **The supporter mark** (Jack's call M6, round 14, to-do 48) follows the wordmark once a pack is owned and the
   settings' "supporter mark" switch is on (`Settings.supporterShown`, the rule the share line's ✦ follows too): the
@@ -157,7 +159,7 @@ at rest.
   drawing code here. The ground is a list of `RingsGround` layers, each with how far it slides a ring, whether it
   stands in front of the suns, and for a floor its eye, repeat and stretch, so a look can add a layer without
   touching the engine. The covers are the promoted-purchase images cut to discs, in the asset catalog as
-  `RingsCover-<pack>`; a pack without one draws a plain disc.
+  `RingsCover-<offer>` (`scripts/rings-covers.sh`); an offer without one draws a plain disc.
 - **RingsView.swift** the engine: `RingsPlan` (where everything stands, from the screen's size and insets: a
   screen smaller than the mock's 440 by 956 draws the ring, sun and orbits in and leaves words and beads their
   size), `RingsPose`, `RingsView`.
@@ -230,7 +232,9 @@ as the old dock's do (`Marks.line`).
 - **Dynamic Type.** Up to xxxLarge the mock's sizes hold. At accessibility sizes the plan takes the mock's own layout
   for them (`launch-ax.png`): the ring 34 pt higher, the sun whole over a horizon 150 pt under its middle, without
   bands, the mountains low, the rings a swipe away unnamed and no play mark; the daily's words flat under its star;
-  one line under each cover, its name and its news; the packs' line wrapped. Every word is the size the system gives
+  one line under each cover, its name and its news; the packs' line wrapped. Four covers name themselves in two rows
+  under the lowest, the outer pair's then the inner's, over the packs' line in its short form ("first 3 levels free"),
+  which goes where a small screen or the packs' own news leaves it no room (`rings-pass-ax3*`). Every word is the size the system gives
   its role at that setting (`RingsPlan.pt`: `UIFontMetrics` for title1, headline, footnote, subheadline, callout or
   caption1 from the mock's size), never smaller, and the middle's words are measured (`RingsPaint.measure`, line
   layout without drawing) and stacked centred on the sun, the count in its short form ("14/27 · 11 par"). At
@@ -239,6 +243,14 @@ as the old dock's do (`Marks.line`).
   accessibility3, so `rings-ax5` draws as `rings-ax3`. Drawn at their own sizes they did not fit (the level's name
   ran past the sun, the covers' labels into the packs' line). An exception to "text never shrinks" for the rings
   alone: the settings sheet, the cards over the menu and the play screen still follow the setting.
+
+## The open Duo
+
+The rings are a whole screen in every window, the open Duo's wide one too, and never stand beside play: a level there
+plays alone, the tank in the leading half and its chrome in the trailing half (`PlayLayout`'s split). A second live
+`RingsView` beside a playing tank would bake its scene again at the half's size and keep both sets resident, and need
+the switch between levels the list had. Jack's call (2026-12-07, "The open Duo's right half" in `docs/decisions.md`)
+took this, as built, over DUOMENU = B's menu on the right.
 
 ## Step two, what is left
 

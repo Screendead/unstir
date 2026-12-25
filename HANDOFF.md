@@ -67,22 +67,19 @@ Claude's items for the launch, each its own later PR; this list records them. Ow
   ships); "runs smoothly on older iPhones" only once `scripts/gpu-bench.sh phone` on Jack's oldest phone shows it;
   "passed App Store review" only once that is verified (see "The Apple Developer account"). Final 2026-12-22, in
   `submissions-20261222/arcade.txt`; Jack adds his town.
-- **The forever pass:** to-do 75. Built (#332); waits on Jack's look at its name and sweep, and its price.
-- **The share landing page.** Open whether it is wanted at all (Jack, 2026-12-01: "I'm not sure there needs to be a
-  hosted share page?"); if it is, on Cloudflare Pages. A static page: the name, one looping clip, the App Store badge once the link exists, a
-  line on the daily. Plus a launch-day branch that sets `Share.url` and `Share.firstDay` from one value, with a pinned
-  test that day one numbers correctly (a stored value players' shares rest on). Waits on Jack choosing the host and
-  the launch date. M2's tracked App Store link is the same line.
+- **The forever pass:** to-do 75. Merged (#332), its name and sweep kept (Jack, 2026-12-23); its price is his, early January.
+- **The share link.** No hosted page (Jack, 2026-12-07): the daily's share line links straight to the App Store page
+  under a campaign, so App Store Connect counts the installs it brings (`Share.link`). Daily #1 is Monday 18 January
+  2027, whatever day the game launches (Jack, 2026-12-23). App Store Connect makes no campaign link until the app has
+  been on sale (2026-12-23), so January's build links to the plain page, uncounted; the first update after launch sets
+  the account's provider token (`Share.providerToken`), the `pt=` of any campaign link. Set aside: the hosted page on Cloudflare Pages.
 - **Privacy policy page.** Done by Jack (2026-12-01): hosted on his own domain, `POLICY_URL` set. Its record as it
   stood: rendered from `docs/privacy-policy.md` on the same static host. As of 2026-12-01 it is a
   draft marked "not for publishing yet", hosted nowhere this session could find, with five tokens unfilled:
   `{{DEVELOPER_NAME}}`, `{{CONTACT_ADDRESS}}`, `{{EMAIL_PROVIDER}}`, `{{EMAIL_PROVIDER_COUNTRY}}` and `{{WEB_HOST}}`,
   each filled only at publishing, off the repo (C17 = A); none can be filled from the repo. Its missing legal basis is
   still open (loose ends). Then `POLICY_URL` points at the hosted page. Waits on the host.
-- ~~**Store copy counts.** `docs/store-page.md`, the StoreKit descriptions and every player-facing count. The store page
-  still says Lens 25, Escapement 30, Prism 30, where `master` has 90 each and more are being added. Waits on the level
-  agents finishing.~~ Done 2026-12-07, #329: the store page, StoreKit, the featuring nomination, the shot cases and
-  architecture's examples say 90 each; the game's own counts come from `Pack.counted` and were already right.
+- **Store copy counts.** Done 2026-12-07 (#329): moved word for word to `docs/history.md`.
 - **iPad prototype** (Jack, 2026-12-01, "iPad prototype"): build it now, with before and after shots to Jack by
   mid-December; it ships at launch only if impeccable by 8 January 2027, else as the first update (F6). It strengthens the pitch and
   featuring. Mac stays unpromised: pointer input needs a rethink.
@@ -96,12 +93,10 @@ Claude's items for the launch, each its own later PR; this list records them. Ow
 ### Open work (2026-12-07)
 
 Jack's calls of 2026-12-07 (two calls pages; rows in `docs/decisions.md`): the rings' supporter mark A (merged,
-#325); the open Duo A with the notes shortened (#326, eight notes reworded, four beyond his four, waiting on his look
-at the wording); the share link A (#328, the launch-day draft, needing the app id, the provider token and the date).
+#325); the open Duo A with the notes shortened (#326, merged); the share link A (#328).
 Merged the same day: #327 (the calls), #329 (every pack count at 90), #330 (`AGE_RANGE` YES for every phone build).
 Open: #331 (CodeQL built both architectures under tracing, so the Swift scan ran past 30 minutes from 2026-11-02;
-`ARCHS=arm64`, timeout 60; its dispatched scan waits on a macOS runner), #332 (the every-pack pass, to-do 75: its
-name "Every Pack" and gold sweep are drafts for Jack). CI's time: the suite is about 2 of the PR job's 11-14 min; the
+`ARCHS=arm64`, timeout 60; its dispatched scan waits on a macOS runner). CI's time: the suite is about 2 of the PR job's 11-14 min; the
 simulator's boot and warm take 3.5-7.6 (`ci/sim-boot`). Jack's Mac attaches to cloud sessions: sandboxed commands
 compile only (no tests, shots, signing or Apple's API); Jack allowed unsandboxed runs on 2026-12-07.
 
@@ -314,6 +309,25 @@ decided stage 5's placement (DUOMENU = B: the tank left, the menu right) and the
 duocap2 = D and duocap-step = A: the upright glass at 1471 px with iPhone stacks and a four-tap limit of 17 there (#137,
 held), which #140's controller replaces, its phone test passed on 2026-11-04 (Round 16's third picks). The headroom numbers are under Round 16's
 build, above; stage 6 benches a real Duo.
+
+Where it stands (2026-12-01): #322 took the list menu out, and with it stage 5's menu beside play, so the open split
+played in its leading half beside an empty trailing half. Branch `duo/split-without-list` fills it: the tank alone in
+the leading half, centred, at stage 1's glass (424 pt, 1273 px, every level but endless's 348; the four-tap limit a
+phone's), and the header, title, note, controls and the result or lost card stacked in the trailing half, as the
+tabletop stacks its upright half. **Jack's call (2026-12-07): A, as built**, as Claude recommended over the rings menu beside play. The
+rings are a full-screen scene (sky, sun, floor, about 23 to 31 MB of baked art at one size), so a second live
+`RingsView` in the half would bake a second set at the half's size and keep it resident beside the tank, need its
+own model reads, opening and swipe sounds held quiet beside play, and bring back the switch between levels (saving the
+playing try, letting go of a finger, parking cards) that #322 just removed; none of it can be judged without a Duo.
+It touches DUOMENU = B (the menu on the right): the tank stays left at stage 1's glass, and the right half is the
+level's own chrome, as D-layout = 3 first had it. Two calls change with it: s5-chrome = B (chrome
+round the tank, "beside the menu"), and s5b-glass = A's per-list glasses (419 maelstrom, 415 Escapement, 394 Prism
+with letters), which become 424 for every level but endless. Review fixes: the
+trailing half is narrower than the half round the tank was (359.5 pt open, 350 like a book, against 443.5), so at the
+type cap the longest notes (plughole 01, 06, 16, maelstrom 01) took three lines; Jack chose
+(2026-12-07) to shorten them, with four more that wrapped there, so the split's caption keeps two lines. The card hangs under the header and title rather than over the whole half, which the card test now also
+places like a book at accessibility5 (the play screen holds the cap's type, so it is the cap's card). Not yet seen:
+the `duo-open-*` shots (`scripts/shots.sh duo-`) and the tests need a Mac.
 
 Stage 2's loose ends: its fix for a touch held across a pose change (`touchStart`, `holding`) is checked by reading the
 code only, as no harness path drives an edge touch; a card taller than the tabletop's upright half (large Dynamic Type)
@@ -1003,8 +1017,7 @@ Closed: moved word for word to `docs/history.md`.
    TestFlight prep merged 2026-10-25 (PR #23); the icon is candidate 1, the neon grid (Jack, 2026-10-25, I1).
 58. Apple's featuring nomination, then launch. Dated (2026-11-30): the App Launch nomination by 2026-12-18 for the
     18-29 January 2027 window, after the Arcade check; see "Launch: Arcade pitch, then the App Store".
-59. ~~Prism: per-channel `same`, `commutes` and `looksSolved` on each channel's restricted word, with tests that
-    overlapping entries with disjoint masks commute.~~ Done: PR #59, merged 2026-10-29.
+59. Done: moved word for word to `docs/history.md`, "Moved from HANDOFF on 2026-12-07".
 60. Prism: the shader's per-channel chains (built, #59), their cost (assumed 2 plus a map per channel held) benched on
     the phone. Depth is capped at 8 (PK1), so every specimen costs at most 18 entries against the 30 the plain shader
     holds four taps at. The GPU bench is built (`prism-bench`, `scripts/gpu-bench.sh`): on the simulator (the Mac's GPU,
@@ -1018,17 +1031,8 @@ Closed: moved word for word to `docs/history.md`.
     Lens bake lines, so the halftone's bake on a phone is still unmeasured. For the pitch: this shows 120 Hz on a 2021
     Pro Max with the adaptive budget, not on older or non-Pro iPhones, so "runs smoothly on older iPhones" stays out
     (recommended, not decided).
-61. ~~Prism: a colour-blind simulation, the line styles under Differentiate Without Colour, and the swatch that shows
-    one channel.~~ Done 2026-10-29 (`prism-colourblind`). The simulation (`scripts/colour-blind.py`) showed the default
-    read fails for protanopes and deuteranopes: red, green and yellow ghosts all turn one olive, and cyan nearly white,
-    so tray 1's cyan ghosts vanish into the aligned lines. Under Differentiate Without Colour each knob spells out its
-    primaries (R, GB, RGB) and R, G and B swatches sit under the caption: holding one draws that channel alone in white
-    (in its own colour since round 15, white only under Differentiate Without Colour), an exact read for every kind of colour blindness. Line styles per channel were set aside: Prism samples one layer
-    per channel, so a styled picture must differ in its R, G and B planes, and the inks then read as the union of two
-    styles (red's solid line hides whatever it is paired with), so magenta, yellow and red stay alike; the swatch has
-    no such gap. Off Differentiate Without Colour neither shows, so the pack reads by colour as designed.
-62. ~~Prism: the engravings, tinted knobs and 30 specimens, solver-checked.~~ Done 2026-10-29: five plates, 30
-    specimens in five trays at depth 8 or less, par the solver's optimum on every one (`docs/prism-design.md`).
+61. Done: moved word for word to `docs/history.md`, "Moved from HANDOFF on 2026-12-07".
+62. Done: moved word for word to `docs/history.md`, "Moved from HANDOFF on 2026-12-07".
 63. Music Box: the render-thread scheduler for sample-accurate plucks (a render callback reading a lock-free snapshot
     of pin positions each buffer; assumed `AVAudioSourceNode`).
 64. Music Box: the ear-test protocol (cold readers, sound on against sound off, the time to find each seam), run
@@ -1037,9 +1041,7 @@ Closed: moved word for word to `docs/history.md`.
     sketch rounds.
 66. Music Box: the Composer: tune links, a web domain, report and block tools for titles and links, and the
     age-rating effect of user content.
-67. ~~The Well: cups baked to textures, nested `Game`s, the round-glass test, the cup knob kind and the dive.~~ Cut (R9).
-68. ~~The Well: every tank's game saved between launches.~~ Cut (R9).
-69. ~~The Well: the deadlock checker and its table to Jack.~~ Cut (R9).
+67 to 69. Cut (R9): moved word for word to `docs/history.md`, "Moved from HANDOFF on 2026-12-07".
 70. Albums: a route (a distributor and its account) for releasing each pack's music, the account kept in
     `HANDOFF.private.md`.
 71. Vortex and charybdis, free: the lab's swirl played on the phone (does a swirl seam read through the cores?), then
@@ -1078,7 +1080,7 @@ Closed: moved word for word to `docs/history.md`.
    F31, F32 and F33. Two lines depart from the inventory's words: endless's first tank says "Eight and it spills."
    (the inventory had "Eight spills."), and after the merge of N1's notes F31's and F32's sentences went in only where
    they add a rule, so M1 reads "One knob has seized. Turn the tank. Turns count as moves." and Escapement chapter 1's
-   rule "A clock ticks after every move. Each let-go is a move." Two calls for Jack came out of the review:
+   rule "A clock ticks after every move. Each let-go is a move." All three were shortened 2026-12-07. Two calls for Jack came out of the review:
    - The daily's "again" (from F18). A retry from the daily's card would save a second solve over its one counted
      try, so the PR leaves "again" off the daily's card, which keeps the daily as it was. The other ways: a retry
      from the card that plays as practice, saving nothing, or one that counts. Recommendation: off, as built. Jack's call P1 = B (2026-11-01): practice, saving nothing; built on `daily-again`, PR #105.
@@ -1100,7 +1102,11 @@ Closed: moved word for word to `docs/history.md`.
     the logic that grants every current and future pack; a store card shown first; store copy; one pinned test that
     the entitlement loads under its stored key and unlocks a pack added after the purchase; then the App Store
     Connect product to add. Its price rises at 6 and at 9 packs in total (Jack triggers them after launch). The packs
-    and Complete keep their prices. Not started. Its product id is `com.screendead.Unstir.everypack` (Jack, 2026-12-01); its price is set in
+    and Complete keep their prices. Built on `store/every-pack-pass` (2026-12-07): the product in the `.storekit` file
+    at a test price, the grant by rule (`Ledger.state`), the pass first on the shelf and its line above Triptych I's on
+    every card, its card and copy, and the pinned test (`testTheEveryPackPassOwnsEveryPackEvenOneAddedLater`); its cover
+    first on the menu, its name and colours kept (Jack, 2026-12-23). Left: the App Store Connect product, the Texas
+    notice, and the price. Its product id is `com.screendead.Unstir.everypack` (Jack, 2026-12-01); its price is set in
     early January from TestFlight (candidates in `HANDOFF.private.md`). Its strongest evidence for a higher start is
     Complete's conversion on TestFlight (`docs/testflight.md`).
 76. Later packs (Jack, 2026-11-30): 6 to 12 over at least two years of support. Each gets a "New Content" featuring
