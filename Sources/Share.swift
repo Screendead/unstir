@@ -4,11 +4,29 @@ import Foundation
 
 /// The daily's share line.
 enum Share {
-    /// Empty until the domain is set.
-    static let url = ""
-    /// Daily #1, as `Level.daily`'s yyyymmdd: launch day, unset until it is known, and until then the line names the
-    /// date.
-    static let firstDay: Int? = nil
+    // The line links to the App Store page itself, with no hosted share page (Jack's call, 2026-12-07).
+    /// The app's numeric App Store id, as App Store Connect's App Information shows it.
+    static let appID: String? = "6836107086"
+    /// App Store Connect's provider token, the `pt=` of any campaign link it generates: Apple counts a campaign's
+    /// installs only with it, and generates no link until the app has been on sale, so the first build ships without.
+    static let providerToken: String? = nil
+    /// Daily #1, as `Level.daily`'s yyyymmdd: Monday 18 January 2027, whatever day the game launches (Jack's call,
+    /// 2026-12-23). Before it the line names the date. Shared lines rest on it, so it never changes once out.
+    static let firstDay: Int? = 2027_01_18
+
+    /// The campaign App Store Connect files installs from shared lines under.
+    static let campaign = "daily-share"
+
+    /// The line's link: the App Store page, tagged so App Store Connect counts the installs it brings once the
+    /// provider token is set.
+    static let url = link(appID: appID, providerToken: providerToken)
+
+    static func link(appID: String?, providerToken: String?) -> String {
+        guard let appID else { return "" }
+        let page = "https://apps.apple.com/app/id\(appID)"
+        guard let providerToken else { return page }
+        return "\(page)?pt=\(providerToken)&ct=\(campaign)"
+    }
 
     /// The result as the game's three dots, filled then empty (Jack, 2026-11-11: the move-by-move squares read as
     /// nothing to a player who had finished every level): one solved, two at par, three clean.
@@ -38,7 +56,7 @@ enum Share {
     static let supporter = "\u{2726}"
 
     static func text(day: Int, moves: Int, par: Int, firstTry: Bool, clean: Bool, undos: Int, resets: Int,
-                     supporter: Bool = false, firstDay: Int? = firstDay) -> String {
+                     supporter: Bool = false, firstDay: Int? = firstDay, url: String = url) -> String {
         let name = (number(day, from: firstDay).map { "Unstir #\($0)" }
             ?? String(format: "Unstir %04d-%02d-%02d", day / 10000, day / 100 % 100, day % 100))
             + (supporter ? " \(Self.supporter)" : "")

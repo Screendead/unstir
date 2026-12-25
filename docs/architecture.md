@@ -1186,13 +1186,13 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   `LevelView`'s header, title, caption, swatches and controls stacked in the trailing half as the tabletop's upright
   half stacks them, the result or lost card hung from the caption and headed by "unstirred." (Jack's calls D-layout = 3
   and DUOMENU = B, round 16: the tank on the left at stage 1's glass, and d2-cardpos = A: caption and card centred
-  together). Neither half stands empty. This layout is Claude's recommendation for Jack, built but not decided
-  (`HANDOFF.md`, "iPhone Duo (F10): the staged plan"): stage 5 put the list menu in the trailing half and the chrome
+  together). Neither half stands empty. This layout is Jack's call (2026-12-07, "The open Duo's right half";
+  `HANDOFF.md`, "iPhone Duo (F10): the staged plan"): stage 5 put the list menu in the trailing half and the chrome
   round the tank (s5-chrome = B, "beside the menu"), and #322 took the list out (Jack, 2026-12-01), leaving that half
-  empty. Over the rings menu in the trailing half the recommendation keeps the rings a screen of their own, not a second
+  empty. Over the rings menu in the trailing half it keeps the rings a screen of their own, not a second
   live `RingsView` beside play (its scene baked again at the half's size, its art resident with the tank's, the switch
-  between levels the list needed rebuilt for it), and gives the chrome the half the menu left. It changes what two of
-  Jack's calls decided, and stands only if he accepts it: s5-chrome = B's chrome round the tank, and s5b-glass = A's
+  between levels the list needed rebuilt for it), and gives the chrome the half the menu left. It replaces two of
+  Jack's earlier calls: s5-chrome = B's chrome round the tank, and s5b-glass = A's
   one glass a list beside the menu (424 pt most, 419 maelstrom, 415 Escapement, 394 Prism with letters, 348 endless),
   as here every level's glass is 424 pt but endless's 348, and no chrome resizes it. DUOMENU = B's tank on the left
   at stage 1's glass holds; its menu on the right does not. The fold is the system's division region (`GeometryProxy.reservedRegions(kind: .division)`, iOS 27.1, active only while
@@ -1231,7 +1231,7 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   cards fit each pane. The fold is read in one place (`PlayLayout.fold`, the harness's or the system's). The menu
   no longer sits beside play or splits with it: the list that did, with its cards and archive beside it, is gone
   (Jack, 2026-12-01), so the menu is the rings at every size, and where play splits the trailing half holds the
-  level's chrome and its cards (the recommendation above, pending Jack's call). `PlayLayout.Chrome` is now only the column's measure of a plain level's chrome at a
+  level's chrome and its cards (above). `PlayLayout.Chrome` is now only the column's measure of a plain level's chrome at a
   type size (`reserve`).
 - **Archive.swift** holds the daily archive (to-do 47): `Archive.days`, the past dailies from 30 days (`backFill`)
   before daily #1 (`Share.firstDay`, or today while it is unset) to yesterday, local Gregorian days as the ids are, so
@@ -1244,6 +1244,17 @@ How each part of the code works, moved out of `CLAUDE.md` so it loads only when 
   `archived`, again is no practice, and it has no share line or next daily's time; but a day that kept a best on its
   day keeps it, the archive replaying it as practice (`Game.counts`), so the archive never moves `Daily.run`.
   `Resume.known` holds its days, so a try left there survives a launch.
+- **Share.swift** holds the daily's share line (`Share.text`, which `Game.shareText` calls on the daily's own day):
+  the name, "Unstir #n" counted in whole UTC calendar days from daily #1 (`Share.number`), or the date before it or
+  while it is unset; ✦ for a supporter; the three dots; the words; and the link on its own last line. The link is the
+  App Store page itself, tagged with App Store Connect's campaign tokens so its analytics count the installs shares
+  bring, and there is no hosted share page (Jack's call, 2026-12-07: option A; M2 = A): `Share.link` forms
+  `https://apps.apple.com/app/id<appID>?pt=<providerToken>&ct=daily-share` (`Share.campaign`). Apple counts a
+  campaign only with both the provider token, the account's own `pt=` from any campaign link App Store Connect
+  generates, and the campaign token. App Store Connect generates none until the app has been on sale (seen
+  2026-12-23), so without the token the link is the plain page, uncounted.
+  `firstDay` is Monday 18 January 2027, whatever day the game launches (Jack, 2026-12-23), and never moves once a line
+  is shared (`testDailyNumberOneNeverMoves`).
 - **Shelf.swift** holds the shelf (Jack's pick, round 3, S2: a dock of live covers) and the cards. `Offer` is a pack or
   the bundle, with its card's words and colours. The packs show on the rings once plughole 09 is solved, a pack is
   owned or asked for, or under the developer unlock (`PackDock.shown`, Jack's call C5, round 13), each offer on
