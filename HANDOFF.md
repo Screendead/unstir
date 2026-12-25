@@ -103,16 +103,15 @@ compile only (no tests, shots, signing or Apple's API); Jack allowed unsandboxed
 ### Open work (2026-12-22)
 
 On the 13 Pro Max, master's rings: nothing runs at rest, glides hold 120 Hz with about one doubled frame each, a level's
-first frame comes 54-75 ms after the tap, then one 33-62 ms hold about 0.2 s in (scripted, muted; no finger). **Open:**
-in 1 launch of 21 the floor's lines along it drew partly grey, in stepped bands, the cross lines still pink (a probe
-build under `RINGSPOSE`; 0 of 12 on the plain build; cause unknown, perhaps kin to the pale band in `docs/rings.md`).
-Captures: the tools folder's `rings-phone-20261222`. Build 1.0 (20261222.315), `master`'s app code, went to TestFlight
+first frame comes 54-75 ms after the tap, then one 33-62 ms hold about 0.2 s in (scripted, muted; no finger). The floor's
+grey lines (1 launch of 21) were Core Graphics mixing colours between bitmaps drawn at once: they are drawn one at a
+time now (`docs/rings.md`), not yet looked at on the phone. Build 1.0 (20261222.315), `master`'s app code, went to TestFlight
 on 2026-12-22 for internal testers and, by Jack's OK, the public link (beta review passed at once). Its What to Test text now points at the rings' dots for
 settings (`docs/testflight.md`). Past Charybdis is still not in App Store Connect (read
 through its API). November's approved 1.0 (20261118.2202) was withdrawn
-on 2026-12-22 and 1.0 (20261222.315) sent to App Review in its place, manual release still on, with `docs/store-page.md`'s
-text and notes (Jack). An approval is a fallback, not a launch: a January build takes in what isn't merged (the pass, the share
-link, `fix/daily-achievements-archive`, pushed with no PR) and needs its own review. The packs' store descriptions
+on 2026-12-22 and 1.0 (20261222.315), with `docs/store-page.md`'s text and notes, approved in its place the same day,
+its four packs too, manual release still on (Jack). It is the fallback, not the launch: a January build takes in what isn't
+merged (the pass, the share link, the open Duo's layout) and needs its own review. The packs' store descriptions
 still say 25, 30 and 30 levels: the API won't edit an approved one.
 
 ### The heat investigation (2026-11-12, live)

@@ -1,5 +1,6 @@
 // Copyright © 2026 Jack Lusher. All rights reserved.
 
+import os
 import StoreKit
 import UIKit
 import XCTest
@@ -300,6 +301,23 @@ final class PackTests: XCTestCase {
         one.record(Pack.escapement.productID, .owned)
         store.pretend(one)
         XCTAssertTrue(store.bought)
+    }
+
+    /// Core Graphics mixes see-through colours up between bitmaps drawn at once, which drew the menu's floor lines white
+    /// on some launches: the floor stays the same drawn beside the stars on other threads.
+    func testPicturesDrawnAtOnceKeepTheirColours() throws {
+        let ground = RingsLook.ground(width: 440, height: 956, horizon: 560)
+        let floor = try XCTUnwrap(ground.first { $0.name == "floor" }), stars = try XCTUnwrap(ground.first { $0.name == "stars" })
+        func bytes() -> Data? { RingsPaint.draw(.ground(floor), scale: 3)?.image.dataProvider?.data as Data? }
+        let alone = try XCTUnwrap(bytes())
+        for _ in 0 ..< 10 {
+            let floors = OSAllocatedUnfairLock(initialState: [Data?]())
+            DispatchQueue.concurrentPerform(iterations: 8) { i in
+                if i == 0 { let drawn = bytes(); floors.withLock { $0.append(drawn) } }
+                else { for _ in 0 ..< 6 { _ = RingsPaint.draw(.ground(stars), scale: 3) } }
+            }
+            XCTAssertEqual(floors.withLock { $0 }, [alone])
+        }
     }
 
     /// The rings' title carries the supporter mark only with a pack owned and the switch on, and the mark is drawn after

@@ -83,10 +83,13 @@ Jack rejected two menus for hitching. The rule: all art is drawn once, off the m
 only Core Animation transform and opacity on the layers that hold them; nothing is drawn per frame and nothing runs
 at rest.
 
-- **Bake once.** `RingsArt` (RingsArt.swift) draws every picture on a thread of the pool into a `CGImage` and
-  keeps it by its `RingsPiece`, a key made of everything that decides its pixels. The cache is static, so the menu
+- **Bake once.** `RingsArt` (RingsArt.swift) draws every picture off the main thread, one at a time, into a `CGImage`
+  and keeps it by its `RingsPiece`, a key made of everything that decides its pixels. The cache is static, so the menu
   the root builds again on each return from a level fills from it in one commit, with no bake. A launch's first
   bake lands as one commit too, and the scene fades in once over the sky's top colour.
+- **One at a time.** Core Graphics leaks a see-through colour between two bitmaps drawn at once on two threads: the
+  stars' white got into the floor's lines (the grey, stepped bands seen on some launches) and into words. So
+  `RingsPaint.draw` holds a lock; never draw a piece round it (`testPicturesDrawnAtOnceKeepTheirColours`).
 - **Sprites, not sheets.** A ring is 27 bead layers, 27 numeral layers and 27 short threads between beads, all
   sharing a few bitmaps: four beads a tier colour, one numeral per number and ink, one thread a colour. No ring is
   one bitmap. Soft or large art is baked under the screen's scale: the suns and the floor at 2x, the sky as a strip
