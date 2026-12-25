@@ -2251,3 +2251,12 @@ personal-details rule makes an exception for this line. The header records owner
   still says Lens 25, Escapement 30, Prism 30, where `master` has 90 each and more are being added. Waits on the level
   agents finishing.~~ Done 2026-12-07, #329: the store page, StoreKit, the featuring nomination, the shot cases and
   architecture's examples say 90 each; the game's own counts come from `Pack.counted` and were already right.
+
+## Moved from HANDOFF on 2026-12-25 (Privacy policy page)
+
+- **Privacy policy page.** Done by Jack (2026-12-01): hosted on his own domain, `POLICY_URL` set. Its record as it
+  stood: rendered from `docs/privacy-policy.md` on the same static host. As of 2026-12-01 it is a
+  draft marked "not for publishing yet", hosted nowhere this session could find, with five tokens unfilled:
+  `{{DEVELOPER_NAME}}`, `{{CONTACT_ADDRESS}}`, `{{EMAIL_PROVIDER}}`, `{{EMAIL_PROVIDER_COUNTRY}}` and `{{WEB_HOST}}`,
+  each filled only at publishing, off the repo (C17 = A); none can be filled from the repo. Its missing legal basis is
+  still open (loose ends). Then `POLICY_URL` points at the hosted page. Waits on the host.
